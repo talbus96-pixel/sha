@@ -15,23 +15,29 @@ js/research.js        studies for the Learn page (owner-supplied) (global: Resea
 js/tour.js            the guided tour                         (global: Tour)
 js/quotes.js          the wisdom quotes, picked at random       (global: Quotes)
 js/notice.js          the "Notice your surroundings" exercise  (global: Notice)
-js/app.js             session clock, panels, settings        (runs once on load)
+js/dialogs.js         keyboard / screen-reader focus for pop-up windows  (global: Dialogs)
+js/app-settings.js    the app, part 1: settings, constants, helpers   ┐
+js/app-session.js     part 2: session clock, drawing, vibration, calm mode │ the app itself: six files that
+js/app-sheets.js      part 3: panels, menu folds, mute, keys            │ share their names and load
+js/app-breathing.js   part 4: techniques, Custom, Wim Hof check, My practices │ in this order
+js/app-menu.js        part 5: sounds, look, options, language, reminders │ (see "The app's six files")
+js/app.js             part 6: welcome, Notice, tour hooks, start-up     ┘
 sounds/*.mp3          ambient recordings (MP3, 96 kbps, loudness-matched)
 service-worker.js     offline cache
 manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed id)
 ```
 
 ## css/style.css
-- **Themes** are sets of colour variables at the top (`day` is the default, plus `sunrise`, `meadow`, `lavender`, `lagoon`, `night`, `dusk`, `forest`). Colours must be written as `#rrggbb`, because the drawing code adds see-through versions of them. `app.js` sets `data-theme` on `<body>`. To add a theme, copy one of these blocks and add a matching entry to `THEMES` in `app.js`.
-- **Dot color** is independent of the theme: `settings.ballColor` is `null` (use the theme's own `--ball`) or a hex from a curated list (`BALL_COLORS` in `app.js`). `applyTheme()` sets or clears a `--ball` override directly on `<body>`'s inline style, which wins over the theme's own value.
+- **Themes** are sets of colour variables at the top (`day` is the default, plus `sunrise`, `meadow`, `lavender`, `lagoon`, `night`, `dusk`, `forest`). Any CSS colour format works (the drawing code reads them through the browser to add see-through versions). `app-menu.js` sets `data-theme` on `<body>`. To add a theme, copy one of these blocks and add a matching entry to `THEMES` in `app-settings.js`.
+- **Dot color** is independent of the theme: `settings.ballColor` is `null` (use the theme's own `--ball`) or a hex from a curated list (`BALL_COLORS` in `app-menu.js`). `applyTheme()` sets or clears a `--ball` override directly on `<body>`'s inline style, which wins over the theme's own value.
 - The layout is built for phones first. `@media (min-width: 700px)` turns the bottom sheets into centred dialogs on larger screens, and `@media (max-height: 520px)` puts the visual and the controls side by side when a phone is held sideways.
-- `body.zen` hides everything marked `.fade-ui` (calm mode). `body.running` is set while a session runs. `#session-meta` (the time-left line) carries `.fade-ui` only when `settings.zenShowTime` is off, so it can be excluded on its own (`applyZenShowTime()` in `app.js`).
+- `body.zen` hides everything marked `.fade-ui` (calm mode). `body.running` is set while a session runs. `#session-meta` (the time-left line) carries `.fade-ui` only when `settings.zenShowTime` is off, so it can be excluded on its own (`applyZenShowTime()` in `app-menu.js`).
 
 ## js/i18n.js (`I18n`)
 - Every piece of text lives in `STRINGS.en`, `STRINGS.he` and `STRINGS.ru`. If a key is missing in a language, the English text is shown. Russian plurals (1 вдох, 2 вдоха, 5 вдохов) use `ruPlural()`. `detect()` picks the first of the phone's preferred languages that the app knows.
 - In the page, `data-i18n="key"` sets an element's text, `data-i18n-html` is for text containing a link, and `data-i18n-aria` sets a button's spoken label. In code, `I18n.t('timeLeft', { t: '4:53' })` fills in `{t}`. Some entries are small functions, for plurals (`breathCount`).
 - `setLanguage(code)` switches the text and sets `dir="rtl"` for Hebrew. The CSS uses start/end spacing (`padding-inline`, `margin-inline-start`), so most of the layout mirrors by itself. The `[dir="rtl"]` rules at the end of `style.css` handle the rest: arrows, switches and slider fill.
-- **To add a language:** copy the `en` block under a new code (e.g. `fr`), translate it, add it to `LANGUAGES` (with its name in its own script), and teach `detect()` its code. The picker in the menu's corner (`renderLanguagePicker()` in `app.js`) lists it automatically.
+- **To add a language:** copy the `en` block under a new code (e.g. `fr`), translate it, add it to `LANGUAGES` (with its name in its own script), and teach `detect()` its code. The picker in the menu's corner (`renderLanguagePicker()` in `app-menu.js`) lists it automatically.
 
 ## js/programs.js (`Programs`)
 - A breathing program is a list of **steps**. Each step has:
@@ -54,7 +60,21 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 - `drawWave(ctx, box, levelAt, t, windowSecs)` draws the scrolling curve. The dot stays 30% from the left, so the part to its right shows what's coming.
 - Colours come from the theme's CSS variables (`--accent`, `--hold`, `--ball`…). `readColors()` refreshes them after a theme change.
 
-## js/app.js
+## The app's six files
+The app used to be one long `js/app.js`. It is now six files, each about one area, that **load in order** (see the `<script>` tags at the end of `index.html`) and share their names with each other: there is no wrapper around them, so a function in `app-menu.js` can call one in `app-session.js` directly. Two rules follow, and `node tests/check.mjs` checks both:
+- A name declared at the top of one file (`const`, `let`, `function`) must not be declared again in another, or the browser refuses to run the later file.
+- Don't use a name the browser already has for itself (`stop`, `close`, `name`, `top`…). That is why the session's stop function is called `stopSession()`.
+- Code that **runs immediately** when a file loads (not inside a function or a button's click) can only use things from that file or earlier ones. Calls inside functions and click handlers can use anything, because by then every file has loaded. Start-up calls go at the end of `app.js`.
+
+| File | What's in it |
+|---|---|
+| `app-settings.js` | `DEFAULTS`, loading/saving `settings`, constants (`THEMES`, `AMBIENTS`, `LENGTHS`, `ZEN_DELAY`…), the `$`/`t` helpers, the main screen's elements. |
+| `app-session.js` | `program`, `session`, `start()` / `pause()` / `resume()` / `stopSession()`, `tick()`, `render()` and the wave/shape helpers, vibration, the screen wake lock, calm mode. |
+| `app-sheets.js` | `openSheet()` / `closeSheet()`, the menu's folds and summaries, the ambience gate, mute, swipe-to-close and keyboard shortcuts. |
+| `app-breathing.js` | The Breathing panel: technique list and page, Custom, the Wim Hof safety question, My practices. |
+| `app-menu.js` | The menu sections: sounds, look (themes, dark mode, dot color), options, language picker, reminders. |
+| `app.js` | The first-visit welcome, "Notice your surroundings", the tour's hooks, start-up, offline support and updates. |
+
 | Piece | What it does |
 |---|---|
 | `settings` / `DEFAULTS` | Everything the user chooses. Saved to `localStorage` under `breathe.settings.v2`. |
@@ -81,21 +101,21 @@ The ringing instruments (Bowl, Chime, Kalimba, Marimba, Harp) have a **Ring leng
 - `Sound.cue(kind, secs)` takes the step length. Steps with no known length (Wim Hof's open hold) and the quick power breaths always sound naturally.
 - Three earlier ideas were tried and removed because they didn't work: a gliding "alarm-like" tone, a noise "wave", and a held "swell" (loudness following the breath).
 
-**Vibration:** the existing "Vibrate on each phase" is one tap per step. The extra switch "Pulse through the whole breath" (`settings.vibrateFollow`, shown only when vibration is on and supported) sends one pulse per second: breathing in = single pulses that get longer, breathing out = double pulses that get shorter, holds = still. `breathPulses(step)` in `app.js` builds the pattern; pausing or stopping calls `navigator.vibrate(0)`. Browsers on iPhone don't support vibration at all.
+**Vibration:** the existing "Vibrate on each phase" is one tap per step. The extra switch "Pulse through the whole breath" (`settings.vibrateFollow`, shown only when vibration is on and supported) sends one pulse per second: breathing in = single pulses that get longer, breathing out = double pulses that get shorter, holds = still. `breathPulses(step)` in `app-session.js` builds the pattern; pausing or stopping calls `navigator.vibrate(0)`. Browsers on iPhone don't support vibration at all.
 
 ## Ambience, independent of any breathing session
-Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your mix — it doesn't start playing by itself. The mix actually plays when either of two things is true: a breathing session is prepping or running (same as always), or `settings.ambientPlaying` ("Keep playing in the background") is on. `syncAmbientGate()` in `app.js` checks both and opens or closes the master ambient gate accordingly; it's called from `afterResume()`, `pause()`, `stop()`, and the "Keep playing in the background" toggle. Opening the Sounds fold temporarily forces the gate open too, so you can hear your mix while you build it (`openFold()`), and that's undone when you leave it (`closeSheet()`).
+Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your mix — it doesn't start playing by itself. The mix actually plays when either of two things is true: a breathing session is prepping or running (same as always), or `settings.ambientPlaying` ("Keep playing in the background") is on. `syncAmbientGate()` in `app-sheets.js` checks both and opens or closes the master ambient gate accordingly; it's called from `afterResume()`, `pause()`, `stopSession()`, and the "Keep playing in the background" toggle. Opening the Sounds fold temporarily forces the gate open too, so you can hear your mix while you build it (`openFold()`), and that's undone when you leave it (`closeSheet()`).
 
 ## js/reminders.js (`Reminders`)
 - Web pages can't schedule their own notifications while closed, so reminders become **repeating calendar events**.
 - `googleLink(time, days, minutes)` builds a Google Calendar "new event" link that repeats daily or on weekdays. `icsFile()` / `downloadIcs()` build one standard calendar file (.ics) holding every time, each with an alert at the start.
 - Times are written without a time zone ("floating"), so 9:00 means 9:00 wherever the phone is. The event links back to the app (the public site address when the page isn't hosted there).
-- Settings live in `settings.reminders` (`times`, `days`). The sheet is built in `renderReminders()` in `app.js`.
+- Settings live in `settings.reminders` (`times`, `days`). The sheet is built in `renderReminders()` in `app-menu.js`.
 
 ## js/stats.js (`Stats`)
-- Each finished session (completed, or stopped after at least 30 seconds) is added to a log in `localStorage` (`breathe.history.v1`): time, technique, breaths, Wim Hof holds. Nothing leaves the phone. A session that's abandoned mid-way (the app is closed, not just backgrounded) is still logged the same way, via a `pagehide` listener in `app.js` — best effort, since no web page can catch every way a tab can die.
+- Each finished session (completed, or stopped after at least 30 seconds) is added to a log in `localStorage` (`breathe.history.v1`): time, technique, breaths, Wim Hof holds. Nothing leaves the phone. A session that's abandoned mid-way (the app is closed, not just backgrounded) is still logged the same way, via a `pagehide` listener in `app-session.js` — best effort, since no web page can catch every way a tab can die.
 - Every time shown on this page is exact (`fmtTime`, m:ss), never rounded to the nearest minute.
-- Each session's actual start time is captured in `app.js` (`session.startedAt`, set once in `start()`) and saved as `entry.start`, kept apart from `at` (when it was logged) and `secs` (how long it lasted). The **Recent sessions** list shows the last 15, each row split into a day + clock-time line (when) above a muted technique + pace/pattern line, with the duration on the right — so "when" and "how long" can't be confused. Older entries saved before `start` existed fall back to an estimate (`at - secs`) for display only; nothing is rewritten.
+- Each session's actual start time is captured in `app-session.js` (`session.startedAt`, set once in `start()`) and saved as `entry.start`, kept apart from `at` (when it was logged) and `secs` (how long it lasted). The **Recent sessions** list shows the last 15, each row split into a day + clock-time line (when) above a muted technique + pace/pattern line, with the duration on the right — so "when" and "how long" can't be confused. Older entries saved before `start` existed fall back to an estimate (`at - secs`) for display only; nothing is rewritten.
 - `fixMissingDetail()` runs once per phone: an earlier bug dropped every entry's `detail` field. It fills in the two cases we could state with confidence from the owner (Box at 5 s; the old Custom-built Coherent pattern, now reclassified as `coherent` at 5.5 s) and leaves everything else alone, guarded by a one-time flag (`breathe.history.detailFixed.v1`).
 - `render(root)` draws the Breath journal page: a headline for this week, a 5-week calendar where practised days glow (3 shades by minutes), totals, and time per technique. Missed days are never marked. Each technique's row also shows how it was last set up (box: seconds per side; cyclic sighing / Wim Hof / coherent / wind-down: their usual summary; custom: the quick-pattern name or the stage lengths), taken from the most recent session of that kind.
 
@@ -111,15 +131,15 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - **To add a step:** add an entry to `STEPS`, then add its two texts in both languages.
 
 ## My practices, the first-visit welcome, "Notice your surroundings", and the quotes
-- **My practices** (`app.js`, section "my practices"): a practice is `{ tech, params, minutes, cue, ambient: { id: level } }`, a snapshot of the method, its pace, the session length, the cue sound and the ambience mix (`snapshotPractice()`). `start()` stores the snapshot of every session as `settings.lastPractice`, which is what "Repeat last practice" replays. Up to `MAX_PRACTICES` (5) more are kept in `settings.practices`, saved by hand with "Save as my practice" (on a technique's page, on the Custom tab, and on the "Well done" card). Names are built from the set-up (`describePractice()`), so they follow the language. Broken or outdated entries are dropped on load (`validPractice()`). They are listed at the top of the Techniques tab (`renderPractices()`); one tap runs `startPractice()`, which restores everything and starts. **Wim Hof never skips its safety question:** its practices go through `openWimhof()`, and are greyed out while the check says "blocked".
-- **First visit** (`showWelcome()`): instead of opening the 21-step tour, a new person sees one instruction and a button. It runs a one-minute practice with `start({ minutes: 1 })`. `session.limit` holds that length for this session only, so the saved session length is untouched (`sessionMinutes()` reads it). "Take the full tour" and "Not now" are below the button.
+- **My practices** (`app-breathing.js`, section "my practices"): a practice is `{ tech, params, minutes, cue, ambient: { id: level } }`, a snapshot of the method, its pace, the session length, the cue sound and the ambience mix (`snapshotPractice()`). `start()` stores the snapshot of every session as `settings.lastPractice`, which is what "Repeat last practice" replays. Up to `MAX_PRACTICES` (5) more are kept in `settings.practices`, saved by hand with "Save as my practice" (on a technique's page, on the Custom tab, and on the "Well done" card). Names are built from the set-up (`describePractice()`), so they follow the language. Broken or outdated entries are dropped on load (`validPractice()`). They are listed at the top of the Techniques tab (`renderPractices()`); one tap runs `startPractice()`, which restores everything and starts. **Wim Hof never skips its safety question:** its practices go through `openWimhof()`, and are greyed out while the check says "blocked".
+- **First visit** (`showWelcome()`): instead of opening the 25-step tour, a new person sees one instruction and a button. It runs a one-minute practice with `start({ minutes: 1 })`. `session.limit` holds that length for this session only, so the saved session length is untouched (`sessionMinutes()` reads it). "Take the full tour" and "Not now" are below the button.
 - **Notice your surroundings** (`js/notice.js`): a full-screen overlay (`#notice`, not a card) with three stages. **Set-up** (`#notice-setup`): the sound between prompts (`bowl` | `chime` | `off`) and whether the background sounds play, both saved in `settings.notice` and passed in by `openNotice()` in `app.js`; the switch is greyed out while no ambience is chosen. **Prompts** (`#notice-run`): four short prompts about what you can see, hear and feel. Each moves on by itself after 20 seconds (`STEP_MS`) or sooner with Next, and each new one plays `Sound.bell(style)` (one natural strike of the bowl or chime, whatever the breathing cue is) and a 60 ms vibration if vibration is on. The pause button freezes the timer and the progress bar and keeps the remaining time. Tapping outside does nothing; only ✕ (or Escape) closes it. Background sounds play through the same gate as a session: `syncAmbientGate()` also opens it while `noticeAmbience` is true. The screen is kept awake while it runs. **End** (`#notice-end`): `notice.finish`, a random quote, Done, and "Continue to breathing" (starts the current technique) or "Back to breathing" (resumes the paused session). There is no breathing in it and it is not worded as a treatment. It is offered in two places: a quiet link under the controls while a session is prepared, running or paused (`#btn-notice`, shown by `updateNoticeLink()`; it fades with calm mode and comes back on touch), and a row at the very top of the Breathing sheet, above the tabs (`#btn-open-notice`). Opening it pauses a running session; closing it leaves the session paused, so nothing is lost. The prompts are `notice.steps` in `i18n.js`. If it was on screen for at least 50 seconds (`COUNTS_AFTER`, measured quietly, never shown, set-up not counted), closing it logs a session with `tech: 'notice'`, so it counts as practice in the journal like any other. A week with 4 or more sessions (`GOOD_WEEK` in `stats.js`) lights its unpractised days in a softer second colour (`.stats-day.rest`, the theme's `--hold`), only up to today, and never writes anything about them.
-- **Wisdom quotes** (`js/quotes.js`): a list of `{ he, en, ru }`, each `[quote, short source]`. `Quotes.random(I18n.lang)` picks one with `Math.random()`, nothing remembered. `Notice.fillQuote(figure)` fills a `<figure class="quote">` (a `<blockquote>` and a `<figcaption>`); it is used on the "Well done" card (`#done-quote`, filled in `stop()`) and at the end of the surroundings exercise. Quotation marks come from CSS per language (“ ” English, « » Russian, plain " Hebrew, not italic in Hebrew).
+- **Wisdom quotes** (`js/quotes.js`): a list of `{ he, en, ru }`, each `[quote, short source]`. `Quotes.random(I18n.lang)` picks one with `Math.random()`, nothing remembered. `Notice.fillQuote(figure)` fills a `<figure class="quote">` (a `<blockquote>` and a `<figcaption>`); it is used on the "Well done" card (`#done-quote`, filled in `stopSession()`) and at the end of the surroundings exercise. Quotation marks come from CSS per language (“ ” English, « » Russian, plain " Hebrew, not italic in Hebrew).
 - **Technique names**: `<id>.name` is the everyday name ("Let the stress go"), and `<id>.pro` is the professional one ("Cyclic sighing"), shown small under the name in the technique list (instead of the old tagline) and under the title on a technique's page (`#tech-pro`). The `<id>.tagline` texts are no longer shown.
 
 ## notes.html (temporary owner's notebook)
 - A single self-contained page for the owner's notes about the app and for collecting scientific material (title, topic, text, source link; search; backup to a file or as text). Notes live only in the browser (`localStorage` key `sha.notes.v1`), so nothing is shared, and the page is marked `noindex`. It is opened from a temporary "Notes" card in the menu (`#btn-open-notes`, with the `i-note` icon and `notes.*` texts) and from a pencil button in the top bar (`#btn-notes`), and has a link back to the app. The page follows the app's language: its own words are in English, Hebrew and Russian (a table at the top of its script), the layout reads right-to-left only in Hebrew, and each note's text lines up with the language it is written in (picked from its first letter). The "New note" button floats at the end side of the screen.
-- **Delete before the public release:** remove `notes.html`, the menu card and the top-bar `#btn-notes` button marked TEMPORARY in `index.html` (and their click handler in `app.js`, the `notes.*` texts and the `i-note` icon), and this section. If part of it turns out useful to users, it can be reworked instead. (Anything still wanted should be saved first with the page's backup button.)
+- **Delete before the public release:** remove `notes.html`, the menu card and the top-bar `#btn-notes` button marked TEMPORARY in `index.html` (and their click handler in `app-sheets.js`, the `notes.*` texts and the `i-note` icon), and this section. If part of it turns out useful to users, it can be reworked instead. (Anything still wanted should be saved first with the page's backup button.)
 
 ## js/audio.js (`Sound`)
 - `Sound.ensure()` creates the audio system. Browsers only allow this after a tap or click, so it's called from button handlers. On iPhone it also asks to play even when the silent switch is on (Safari 17+).
@@ -143,11 +163,11 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - **Add a technique:**
   1. Add an entry to `TECHNIQUES` in `js/programs.js`, with its texts, `controls` and `summary`.
   2. Add a branch to `build()` that turns its settings into steps.
-  3. Add its default settings to `DEFAULTS` in `js/app.js`.
+  3. Add its default settings to `DEFAULTS` in `js/app-settings.js`.
 - **Add an ambient sound:**
   1. Put a looping `.mp3` file in `sounds/`.
   2. Add it to `AMBIENT_FILES` in `js/audio.js`.
-  3. Add it to `AMBIENTS` in `js/app.js`, with an icon (`<symbol id="i-…">` in `index.html`).
+  3. Add it to `AMBIENTS` in `js/app-settings.js`, with an icon (`<symbol id="i-…">` in `index.html`).
   4. Add it to the list in `service-worker.js`.
 
   To convert and loudness-match a recording:
@@ -155,5 +175,5 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
   ffmpeg -i input.wav -t 90 -af "loudnorm=I=-24:TP=-3:LRA=11" -c:a libmp3lame -b:a 96k sounds/name.mp3
   ```
 - **Change cue notes:** `BOWL_NOTES` / `CHIME_NOTES` in `js/audio.js`.
-- **Change calm-mode delay:** `ZEN_DELAY` in `js/app.js`.
-- **After any change:** bump `CACHE_VERSION` in `service-worker.js` (e.g. `breathe-v3` → `breathe-v4`), so phones that installed the app pick up the new version.
+- **Change calm-mode delay:** `ZEN_DELAY` in `js/app-settings.js`.
+- **After any change:** run `node tools/bump-version.mjs` (it raises `CACHE_VERSION` in `service-worker.js` by one), so phones that installed the app pick up the new version. Then run `node tests/check.mjs`. GitHub runs the same checks on every change and on pull requests also complains if the version wasn't bumped.

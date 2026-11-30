@@ -106,7 +106,7 @@ In Wim Hof's quick breathing, the cue on each breath in is only a soft tick, bec
 
 ## The menu
 
-In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **guided tour**: 21 short steps that light up each part of the app and explain it. On some steps the person taps the highlighted button themselves (the technique name, Cyclic sighing, and the Menu button), so the tour opens the real screens and explains what's inside. Next / Back / Skip at any time.
+In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **guided tour**: 25 short steps that light up each part of the app and explain it. On some steps the person taps the highlighted button themselves (the technique name, Cyclic sighing, and the Menu button), so the tour opens the real screens and explains what's inside. Next / Back / Skip at any time.
 
 Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The **shape/wave** view is chosen with two small buttons under the main screen, not in the menu.
 - **Sounds**: breathing cue, cue volume, and the ambience mix (see above). Ambient sounds play as soon as you switch them on — no need to start a breathing session, and they keep playing after a session ends until you switch them off.
@@ -153,8 +153,9 @@ It can come back later if you miss it.
 | `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |
 | `js/quotes.js` | The 46 wisdom quotes in three languages, shown at the end of every practice. |
+| `js/dialogs.js` | Moves keyboard and screen-reader focus into a pop-up window when it opens, keeps Tab inside it, and returns focus to the opening button when it closes. |
 | `js/reminders.js` | Builds the calendar reminders (Google Calendar links and the .ics calendar file). |
-| `js/app.js` | Ties it together: the session clock, the buttons and panels, saving your settings. |
+| `js/app-settings.js`, `app-session.js`, `app-sheets.js`, `app-breathing.js`, `app-menu.js`, `app.js` | The app itself, in six files by topic (settings; the breathing session; panels; the Breathing panel; the menu; start-up). They load in that order and share their names; see docs/HOW-IT-WORKS.md. |
 | `js/audio.js` | All the sound: the bowl, chime, plucked and tone cues, their ring length, and playing the nature recordings. |
 | `sounds/` | The nature recordings. |
 | `design/` | The saved logo options and an icon preview. |
