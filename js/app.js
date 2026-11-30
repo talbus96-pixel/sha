@@ -19,10 +19,11 @@ $('btn-welcome-tour').addEventListener('click', () => {
 $('btn-welcome-skip').addEventListener('click', () => { $('welcome').hidden = true; });
 $('welcome').addEventListener('click', e => { if (e.target === $('welcome')) $('welcome').hidden = true; });
 
-// "Notice your surroundings" (js/notice.js): offered quietly during a session and in the
-// technique list. Opening it pauses a session, so nothing is lost.
+// "Notice your surroundings" (js/notice.js): a quiet link always under the controls on the main
+// screen. While idle it reads "Notice your surroundings"; during a session (prepared, running or
+// paused) it reads "Prefer not to focus on your breath?". Opening it pauses a session, so nothing is lost.
 function updateNoticeLink() {
-    $('btn-notice').hidden = session.state === 'idle';
+    $('btn-notice').classList.toggle('in-session', session.state !== 'idle');
 }
 function openNotice() {
     if (sessionActive()) pause();
@@ -54,7 +55,6 @@ function openNotice() {
     });
 }
 $('btn-notice').addEventListener('click', openNotice);
-$('btn-open-notice').addEventListener('click', openNotice);
 
 // Lets the tour put the app on the panel a step needs: null (main screen), 'breathing'
 // (technique list), 'technique' (cyclic sighing's page) or 'menu'. Returns true if it changed.

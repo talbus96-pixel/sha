@@ -531,10 +531,10 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .quote figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
 .complete-card .quote { margin: 30px 4px; }
 .complete-card .quote blockquote { font-size: 1.1rem; }
-.notice-link { font-size: 0.8rem; color: var(--muted); text-decoration: underline; padding: 4px 10px; margin-top: -6px; }
+.notice-link { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); padding: 6px 12px; margin-top: -6px; }
 .notice-link:hover { color: var(--text); }
-.preset.notice-entry { width: 100%; margin-bottom: 14px; background: transparent; border: 1px solid var(--accent); }
-.preset.notice-entry:hover { background: var(--surface); }
+.notice-link .when-session, .notice-link.in-session .when-idle { display: none; }
+.notice-link.in-session .when-session { display: inline; }
 
 /* My practices (saved set-ups) */
 .practices { margin-bottom: 4px; }
