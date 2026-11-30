@@ -13,6 +13,7 @@ Ideas and decisions saved for later, in the owner's order.
 3. **Wisdom quotes**, shown at the end of sessions and in other fitting places (the complete card, maybe the empty Breath journal, maybe the tour). Drawn from old traditions and wisdom literature: Judaism, Buddhism, Hinduism, Confucianism and other Eastern traditions and schools (White Lotus and others), Sufism, Stoicism, and any others worth including.
    - **Before any code is written**, this needs real research: hand-pick and verify every quote (correct attribution, a real primary or reliably-translated source, not a misattributed "internet quote"), check it reads naturally in Hebrew, English and Russian, and only then decide how and where it's shown.
    - This is a research task on its own, not a coding task — do it as a dedicated pass before building the feature.
+   - A 169-quote candidate list (about two thirds Jewish sources, themed on breath and positive psychology) is in `docs/wisdom-quotes-he-v2.docx`. It is from memory and unverified; the owner's picks still have to be chosen from it.
 
 ## Small follow-ups for the new features
 - Naming a saved practice yourself (today the name is built from its set-up).
