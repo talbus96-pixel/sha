@@ -48,6 +48,7 @@
         vibrate: true,
         vibrateFollow: false, // pulses all through each breath, not just one tap at the start
         wakeLock: true,
+        autoDark: false,      // follow the phone's dark mode (on for new users, see below)
         zenShowTime: false,   // show the time left (session-meta) even while calm mode fades the rest
         ambientPlaying: false, // "Keep playing in the background": ambience plays even without a session
         reminders: { times: ['09:00'], days: 'daily' },  // days: daily | sunthu | weekdays (Mon–Fri)
@@ -105,6 +106,7 @@
     }
 
     const settings = loadSettings();
+    if (firstVisit) settings.autoDark = true;   // new users follow the phone's light/dark setting
     I18n.setLanguage(settings.lang);
 
     // ---------- helpers ----------
@@ -1296,8 +1298,26 @@
         render();
     }
 
+    // "Match the phone's dark mode": switches to the last dark theme when the phone goes dark,
+    // and back to the last light theme when it goes light.
+    const darkQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    function followPhone() {
+        if (!settings.autoDark || !darkQuery || darkQuery.matches === isDark(settings.theme)) return;
+        settings.theme = darkQuery.matches ? settings.lastDark : settings.lastLight;
+        applyTheme();
+        saveSettings();
+        renderSettingsSheet();
+    }
+    if (darkQuery) darkQuery.addEventListener('change', followPhone);
+    // Picking a look that goes against the phone means "I want this": stop following the phone,
+    // or the app would switch it back the next time it opens.
+    function stopFollowingIfOpposite() {
+        if (settings.autoDark && darkQuery && darkQuery.matches !== isDark(settings.theme)) settings.autoDark = false;
+    }
+
     $('btn-theme').addEventListener('click', () => {
         settings.theme = isDark(settings.theme) ? settings.lastLight : settings.lastDark;
+        stopFollowingIfOpposite();
         applyTheme();
         saveSettings();
         renderSettingsSheet();
@@ -1331,6 +1351,7 @@
             b.lastElementChild.textContent = t('theme.' + theme.id);
             b.addEventListener('click', () => {
                 settings.theme = theme.id;
+                stopFollowingIfOpposite();
                 applyTheme();
                 saveSettings();
                 renderSettingsSheet();
@@ -1360,6 +1381,7 @@
         $('row-vibrate-follow').hidden = !canVibrate || !settings.vibrate;
         $('opt-wake').checked = settings.wakeLock;
         $('opt-zen-time').checked = settings.zenShowTime;
+        $('opt-auto-dark').checked = settings.autoDark;
         updateSummaries();
     }
 
@@ -1414,6 +1436,13 @@
             saveSettings();
         });
     });
+
+    $('opt-auto-dark').addEventListener('change', e => {
+        settings.autoDark = e.target.checked;
+        saveSettings();
+        followPhone();
+    });
+    if (!darkQuery) $('row-auto-dark').hidden = true;
 
     if (!canVibrate) { $('row-vibrate').hidden = true; $('row-vibrate-follow').hidden = true; }
     if (!('wakeLock' in navigator)) $('row-wake').hidden = true;
@@ -1594,6 +1623,7 @@
         if (s.on) Sound.setAmbient(a.id, true, s.level);
     });
     applyTheme();
+    followPhone();
     applyMute();
     applyZenShowTime();
     updateChip();

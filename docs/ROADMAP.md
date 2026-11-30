@@ -45,6 +45,7 @@ These are open questions the owner wants to keep thinking about. No code for the
 - **Notice your surroundings:** a short exercise (see, hear, feel) with no breathing to follow, offered as a quiet link during sessions and as a row in the technique list.
 - Shape / wave choice moved to two small buttons on the main screen.
 - Menu: Reminders below Options; About is a small underlined link.
+- **Match the phone's dark mode** (Menu → Look): the app follows the phone's light/dark setting, using the last light and dark theme you picked. On for new users, off for existing ones. Picking a look that goes against the phone turns it off, so the app doesn't switch it back.
 - Default theme is now **Lagoon** (new users only; existing users keep their choice). Light/dark switch in the top bar; dark is **Night**, and the switch remembers the last light and dark theme you picked.
 - Three more breathing cues: Kalimba, Marimba, Harp (Bowl and Chime unchanged). "Chime" is now פעמונית in Hebrew and Перезвон in Russian.
 - "Your practice" page (menu → Breath journal): a calm 5-week calendar, totals, time per technique (plus how it was last set up — pace, seconds, or pattern), and the longest Wim Hof hold. Stored only on the phone.
