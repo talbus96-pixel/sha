@@ -1189,3 +1189,12 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 .fold[data-fold="about"] .fold-body { font-size: 0.88rem; color: var(--muted); line-height: 1.5; }
 .fold[data-fold="about"] ul { padding-inline-start: 18px; margin: 6px 0; }
 .fold[data-fold="about"] a { color: var(--accent); }
+
+/* The phone's "reduce motion" setting: panels fade in instead of sliding, the tour's highlight
+   jumps instead of gliding and stops pulsing. The breathing dot itself still moves: it is the guide. */
+@media (prefers-reduced-motion: reduce) {
+    .sheet { animation: fade-in 0.2s ease; }
+    .tour-spot, .tour-card { transition: none; }
+    .tour-spot.tap::after { animation: none; opacity: 0.9; }
+    .play-btn, .fold-chev { transition: none; }
+}

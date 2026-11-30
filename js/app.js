@@ -24,6 +24,8 @@
     const ZEN_DELAY = 4000;
     const TRAIL_LENGTH = 22;
     const STORAGE_KEY = 'breathe.settings.v2';
+    // the phone's "reduce motion" setting (see the end of css/style.css)
+    const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     const DEFAULTS = {
         technique: 'sigh',           // sigh | box | wimhof | custom
@@ -625,7 +627,7 @@
             f.classList.toggle('open', on);
             f.querySelector('.fold-head').setAttribute('aria-expanded', on);
             f.querySelector('.fold-body').hidden = !on;
-            if (on) setTimeout(() => f.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 50);
+            if (on) setTimeout(() => f.scrollIntoView({ block: 'nearest', behavior: reduceMotion() ? 'auto' : 'smooth' }), 50);
         });
         // let the person hear their ambience mix while choosing sounds; otherwise just
         // reflect whether a session or "keep playing" is actually meant to be audible
