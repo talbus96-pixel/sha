@@ -82,7 +82,7 @@ Once it's on your home screen, it opens full-screen like a normal app, with its 
   - when you open it, or come back to it from the background, it checks for a new version
   - while it's open, it checks every hour
   - when it finds one, it reloads itself once, but never in the middle of a breathing session, or while a menu, the tour or the "Well done" card is open (it waits until you're done)
-  - Developer note: when you change files, also bump `CACHE_VERSION` in `service-worker.js` (for example `breathe-v1` → `breathe-v2`). This makes sure phones drop the old copy they saved for offline use.
+  - Developer note: when you change files, run `node tools/bump-version.mjs` (it bumps `CACHE_VERSION` in `service-worker.js`). This makes sure phones drop the old copy they saved for offline use.
 
 ## For developers: running a local server
 

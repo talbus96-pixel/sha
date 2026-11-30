@@ -24,10 +24,26 @@ const Visual = (() => {
         return { ctx, w: r.width, h: r.height };
     }
 
+    // Turns any CSS colour (#rgb, #rrggbb, rgb(), a name…) into [r, g, b]. The browser does the
+    // reading: a canvas hands back what it was given as #rrggbb or rgba(…), so a theme written
+    // in another colour format still draws instead of silently breaking.
+    const rgbCache = {};
+    let probe;
+    function toRgb(color) {
+        if (rgbCache[color]) return rgbCache[color];
+        if (!probe) probe = document.createElement('canvas').getContext('2d');
+        probe.fillStyle = '#000';
+        probe.fillStyle = color;
+        const s = probe.fillStyle;
+        const rgb = s[0] === '#'
+            ? [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16))
+            : (s.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
+        return (rgbCache[color] = rgb);
+    }
+
     function withAlpha(color, alpha) {
-        // works for #rrggbb colours, which is what the themes use
-        const n = parseInt(color.slice(1), 16);
-        return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+        const [r, g, b] = toRgb(color);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
     }
 
     const edgeColor = kind => (kind === 'holdIn' || kind === 'holdOut' ? colors.hold : colors.accent);
