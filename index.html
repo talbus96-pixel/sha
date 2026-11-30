@@ -125,6 +125,7 @@
                 <div><span id="done-breaths">0</span><small data-i18n="done.breaths">breaths</small></div>
             </div>
             <div class="complete-extra" id="done-extra" hidden></div>
+            <figure class="quote" id="done-quote"><blockquote></blockquote><figcaption></figcaption></figure>
             <button class="secondary-btn done-save" id="btn-done-save" hidden></button>
             <button class="primary-btn" id="btn-done" data-i18n="done.button">Done</button>
         </div>
@@ -144,14 +145,48 @@
     </div>
 
     <!-- Notice your surroundings: a short exercise with no breathing to follow -->
-    <div class="complete notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
-        <div class="complete-card notice-card">
+    <!-- A full, calm screen with three stages: a short set-up, the prompts, and the end. -->
+    <div class="notice" id="notice" role="dialog" aria-modal="true" aria-labelledby="notice-title" hidden>
+        <header class="notice-head">
             <button class="icon-btn notice-close" id="btn-notice-close" data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
             <div class="notice-title" id="notice-title" data-i18n="notice.title">Notice your surroundings</div>
+        </header>
+
+        <!-- 1. Set-up: two quick choices, remembered for next time -->
+        <div class="notice-stage" id="notice-setup">
+            <p class="notice-intro" data-i18n="notice.intro">A few gentle prompts about what you can see, hear and feel. Nothing to get right.</p>
+            <div class="notice-choice">
+                <div class="notice-label" id="notice-sound-label" data-i18n="notice.soundLabel">A sound between prompts</div>
+                <div class="segmented" id="notice-sound" role="group" aria-labelledby="notice-sound-label">
+                    <button data-value="bowl" data-i18n="notice.sound.bowl">Bowl</button>
+                    <button data-value="chime" data-i18n="notice.sound.chime">Soft bell</button>
+                    <button data-value="off" data-i18n="notice.sound.off">No sound</button>
+                </div>
+            </div>
+            <label class="toggle-row notice-ambience">
+                <span><span data-i18n="notice.ambience">Background sounds</span><small id="notice-ambience-mix"></small></span>
+                <input type="checkbox" id="opt-notice-ambience"><span class="switch"></span>
+            </label>
+            <button class="primary-btn" id="btn-notice-start" data-i18n="notice.start">Start</button>
+        </div>
+
+        <!-- 2. The prompts -->
+        <div class="notice-stage" id="notice-run" hidden>
             <p class="notice-text" id="notice-text" aria-live="polite"></p>
             <div class="notice-dots" id="notice-dots" aria-hidden="true"></div>
-            <div class="notice-bar" id="notice-bar" aria-hidden="true"><span id="notice-bar-fill"></span></div>
-            <button class="primary-btn" id="btn-notice-next" data-i18n="notice.next">Next</button>
+            <div class="notice-bar" aria-hidden="true"><span id="notice-bar-fill"></span></div>
+            <div class="notice-controls">
+                <button class="icon-btn notice-pause" id="btn-notice-pause" data-i18n-aria="aria.pause" aria-label="Pause"><svg><use href="#i-pause" id="notice-pause-icon"/></svg></button>
+                <button class="secondary-btn notice-next" id="btn-notice-next" data-i18n="notice.next">Next</button>
+            </div>
+        </div>
+
+        <!-- 3. The end: a quote, then back to the app or on to breathing -->
+        <div class="notice-stage" id="notice-end" hidden>
+            <p class="notice-finish" data-i18n="notice.finish">Whenever you’re ready, you can come back.</p>
+            <figure class="quote" id="notice-quote"><blockquote></blockquote><figcaption></figcaption></figure>
+            <button class="primary-btn" id="btn-notice-done" data-i18n="notice.done">Done</button>
+            <button class="quiet-btn" id="btn-notice-breathe"></button>
         </div>
     </div>
 
@@ -181,6 +216,11 @@
         </header>
         <div class="sheet-body">
             <div id="breathing-home">
+                <!-- the other kind of practice, one tap away at the very top -->
+                <button class="preset notice-entry" id="btn-open-notice">
+                    <div><div class="preset-name" data-i18n="notice.title">Notice your surroundings</div><div class="preset-desc" data-i18n="notice.rowText">A short pause, with no breathing to follow</div></div>
+                    <svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>
+                </button>
                 <div class="segmented" id="breathing-tabs">
                     <button data-value="practices" data-i18n="practice.title">My practices</button>
                     <button data-value="techniques" data-i18n="tab.techniques">Techniques</button>
@@ -189,10 +229,6 @@
 
                 <div id="tab-techniques">
                     <div class="tech-list" id="tech-list"></div>
-                    <button class="preset notice-entry" id="btn-open-notice">
-                        <div><div class="preset-name" data-i18n="notice.title">Notice your surroundings</div><div class="preset-desc" data-i18n="notice.rowText">A short pause, with no breathing to follow</div></div>
-                        <svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>
-                    </button>
                 </div>
 
                 <div id="tab-practices" hidden>
@@ -209,6 +245,7 @@
             </div>
 
             <div id="tech-detail" hidden>
+                <p class="tech-pro" id="tech-pro"></p>
                 <p class="tech-intro" id="tech-intro"></p>
                 <div class="caution" id="tech-caution" hidden></div>
                 <details class="how">
@@ -441,6 +478,7 @@
     <script src="js/stats.js"></script>
     <script src="js/research.js"></script>
     <script src="js/tour.js"></script>
+    <script src="js/quotes.js"></script>
     <script src="js/notice.js"></script>
     <script src="js/app.js"></script>
 </body>
