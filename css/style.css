@@ -438,16 +438,16 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
 }
 
-.complete-title { font-size: 1.6rem; font-weight: 300; }
+.complete-title { font-size: 1.4rem; font-weight: 300; }
 
 .complete-stats {
     display: flex;
     justify-content: center;
-    gap: 40px;
-    margin: 24px 0 28px;
+    gap: 34px;
+    margin: 16px 0 26px;
 }
-.complete-stats span { display: block; font-size: 1.8rem; font-weight: 300; font-variant-numeric: tabular-nums; }
-.complete-stats small { color: var(--muted); font-size: 0.8rem; }
+.complete-stats span { display: block; font-size: 1.25rem; font-weight: 300; font-variant-numeric: tabular-nums; }
+.complete-stats small { color: var(--muted); font-size: 0.72rem; }
 
 .primary-btn {
     width: 100%;
@@ -529,7 +529,8 @@ html[lang="he"] .quote blockquote::before,
 html[lang="he"] .quote blockquote::after { content: '"'; }
 html[lang="he"] .quote blockquote { font-style: normal; }
 .quote figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
-.complete-card .quote { padding-top: 18px; border-top: 1px solid var(--faint); }
+.complete-card .quote { margin: 30px 4px; }
+.complete-card .quote blockquote { font-size: 1.1rem; }
 .notice-link { font-size: 0.8rem; color: var(--muted); text-decoration: underline; padding: 4px 10px; margin-top: -6px; }
 .notice-link:hover { color: var(--text); }
 .preset.notice-entry { width: 100%; margin-bottom: 14px; background: transparent; border: 1px solid var(--accent); }
@@ -546,9 +547,13 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .preset .play-mark { width: 22px; height: 22px; flex: none; color: var(--accent); }
 .preset.locked .play-mark { visibility: hidden; }
 .practices .hint { margin-top: 10px; }
-.save-practice, .done-save { margin-top: 10px; }
-.save-practice:disabled, .done-save:disabled { opacity: 0.6; }
-.done-save { margin: 0 0 10px; }
+.save-practice { margin-top: 10px; }
+.save-practice:disabled { opacity: 0.6; }
+/* "Well done" card: saving is a whisper under Done, not a second button */
+.done-save { display: block; margin: 12px auto 0; padding: 6px 10px; font-size: 0.74rem; letter-spacing: 0.02em; color: var(--muted); opacity: 0.75; }
+.done-save:hover { opacity: 1; }
+.done-save:disabled { opacity: 0.5; }
+.done-save[hidden] { display: none; }
 
 /* ---------- Sheets ---------- */
 .backdrop {

@@ -386,7 +386,7 @@
             const extra = $('done-extra');
             extra.hidden = !holds.length;
             extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
-            refreshSaveButton($('btn-done-save'), settings.lastPractice);
+            refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
             Notice.fillQuote($('done-quote'));
             $('complete').hidden = false;
         }
@@ -971,19 +971,20 @@
 
     // "Save as my practice" buttons: they show Saved ✓ for a set-up that's already kept, and
     // say so when the list is full.
-    function refreshSaveButton(btn, p) {
+    // saveKey: the wording of the save button (the "Well done" card uses a shorter, quieter one)
+    function refreshSaveButton(btn, p, saveKey = 'practice.save') {
         if (!p) { btn.hidden = true; return; }
         btn.hidden = false;
         const have = settings.practices.some(q => samePractice(q, p));
         const full = !have && settings.practices.length >= MAX_PRACTICES;
         btn.disabled = have || full;
-        btn.textContent = have ? t('practice.saved') : full ? t('practice.full', { n: MAX_PRACTICES }) : t('practice.save');
+        btn.textContent = have ? t('practice.saved') : full ? t('practice.full', { n: MAX_PRACTICES }) : t(saveKey);
     }
 
     function refreshSaveButtons() {
         refreshSaveButton($('btn-tech-save'), detailId ? snapshotPractice(detailId, settings.minutes) : null);
         refreshSaveButton($('btn-custom-save'), snapshotPractice('custom', settings.minutes));
-        refreshSaveButton($('btn-done-save'), settings.lastPractice);
+        refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
     }
 
     function savePractice(p) {
