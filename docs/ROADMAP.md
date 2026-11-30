@@ -28,7 +28,6 @@ These are open questions the owner wants to keep thinking about. No code for the
 3. **A personal "best pace" finder**, so someone doesn't have to discover by trial and error (as the owner did with box breathing) which pace suits them. Open questions: does the app recommend, or just record what was tried and let the person compare later? A pace that feels wrong on day one can turn out to be the best fit after a few days, so a single rating after one try isn't enough — any design needs to account for that.
 
 ## Also noted
-- Rewrite the guided tour's texts (26 steps) if wanted.
 - Have a native speaker check the Russian, and review the Hebrew wording.
 - Voice guidance, more nature sounds.
 - A real Android app / Google Play listing via PWABuilder ($25 one-time Google Play fee).
@@ -39,9 +38,9 @@ These are open questions the owner wants to keep thinking about. No code for the
 - On the owner's Galaxy S23+, Chrome kept a broken "already installed" record from earlier attempts, so the app was installed through **Samsung Internet** instead (≡ → Add page to → Home screen).
 
 ## Done since the first plan
-- **Guided tour brought up to date:** 26 steps now (25 while Learn is hidden). New steps: shape/wave buttons, My practices, light/dark switch, Breath journal, Learn (only once it has content), dot color. The menu steps follow the real menu order, and the Options and technique-list texts were corrected.
+- **Guided tour made short:** 7 steps. It covers only what people wouldn't find alone (the dot, the three Breathing tabs, calm mode) and says what pages the menu holds. When the Learn page gets content, add it to the `menuPages` text in `js/i18n.js` (all three languages).
 - Hebrew name of Box breathing is now "נשימה מרובעת".
-- `service-worker.js` had been emptied by an earlier commit, which switched offline use and update checks off; restored (cache version v47).
+- `service-worker.js` had been emptied by an earlier commit, which switched offline use and update checks off; restored (cache version v48).
 - **My practices:** the method, pace, length and sounds of a session can be saved (up to 5) from a technique's page, the Custom tab or the "Well done" card, and **Repeat last practice** replays the previous session, both in one tap from the top of the Techniques tab. Wim Hof still asks its safety question first.
 - **Simple start for new users:** the first visit now opens a small welcome (one instruction, one button) that runs a one-minute practice, instead of the long tour. The full tour is one tap below it, and still in the menu.
 - **Notice your surroundings:** a short exercise (see, hear, feel) with no breathing to follow, offered as a quiet link during sessions and as a row in the technique list.

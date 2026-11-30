@@ -1530,15 +1530,10 @@
                 closeSheet();
                 return true;
             }
-            if (screen === 'menu' || screen === 'menuLook') {
-                const wasOpen = open === 'sheet-settings';
-                if (!wasOpen) openSheet('sheet-settings');
-                // open the Look section for its own step, and fold everything back for the others
-                const look = document.querySelector('.fold[data-fold="look"]');
-                const lookOpen = look.classList.contains('open');
-                if (screen === 'menuLook' && !lookOpen) openFold('look');
-                else if (screen === 'menu' && lookOpen) openFold(null);
-                return !wasOpen || (screen === 'menuLook') !== lookOpen;
+            if (screen === 'menu') {
+                if (open === 'sheet-settings') return false;
+                openSheet('sheet-settings');
+                return true;
             }
             breathingTab = 'techniques';
             const onList = open === 'sheet-pattern' && $('tech-detail').hidden && !$('tab-techniques').hidden;

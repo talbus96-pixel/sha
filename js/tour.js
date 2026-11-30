@@ -3,40 +3,18 @@
 const Tour = (() => {
     // target: element to light up (null = a message in the middle of the screen)
     // screen: which panel must be showing for the step: null (main screen), 'breathing'
-    //         (technique list), 'technique' (cyclic sighing's page), 'menu' or 'menuLook'
-    //         (the menu with its Look section open)
+    //         (technique list), 'technique' (cyclic sighing's page), or 'menu'
+    // cardTop: put the card at the top of the screen (for a target that fills most of it)
     // tap: the person taps the lit-up button to go on (no Next button)
-    // optional: left out when its target isn't on the page (the Learn card is hidden until it has content)
-    const ALL_STEPS = [
+    const STEPS = [
         { key: 'welcome', target: null },
         { key: 'visual', target: '#visual', pad: -8 },
-        { key: 'viewToggle', target: '#view-toggle' },
-        { key: 'readout', target: '.readout' },
         { key: 'pattern', target: '#btn-pattern', tap: true },
-        { key: 'techList', target: '#tech-list', screen: 'breathing' },
-        { key: 'techOpen', target: '#tech-list .preset', screen: 'breathing', tap: true },
-        { key: 'techIntro', target: '#tech-intro', screen: 'technique' },
-        { key: 'techControls', target: '#tech-controls', screen: 'technique' },
-        { key: 'techStart', target: '#btn-tech-start', screen: 'technique' },
-        { key: 'techPractices', target: '#breathing-tabs [data-value="practices"]', screen: 'breathing' },
-        { key: 'techCustom', target: '#breathing-tabs [data-value="custom"]', screen: 'breathing' },
-        { key: 'play', target: '#btn-play' },
-        { key: 'length', target: '#btn-length' },
-        { key: 'theme', target: '#btn-theme' },
-        { key: 'sounds', target: '#btn-mute' },
+        { key: 'techTabs', target: '#breathing-tabs', screen: 'breathing' },
         { key: 'settings', target: '#btn-settings', tap: true },
-        { key: 'menuLanguage', target: '#btn-lang', screen: 'menu' },
-        { key: 'menuJournal', target: '#btn-open-stats', screen: 'menu' },
-        { key: 'menuLearn', target: '#btn-open-research', screen: 'menu', optional: true },
-        { key: 'menuSounds', target: '[data-fold="sounds"]', screen: 'menu' },
-        { key: 'menuLength', target: '[data-fold="length"]', screen: 'menu' },
-        { key: 'menuLook', target: '[data-fold="look"]', screen: 'menu' },
-        { key: 'menuDot', target: '#ball-colors', screen: 'menuLook' },
-        { key: 'menuOptions', target: '[data-fold="options"]', screen: 'menu' },
-        { key: 'menuReminders', target: '[data-fold="reminders"]', screen: 'menu' },
+        { key: 'menuPages', target: '#sheet-settings .sheet-body', screen: 'menu', cardTop: true, pad: 0 },
         { key: 'calm', target: null }
     ];
-    let STEPS = ALL_STEPS;
 
     const GAP = 14;           // space between the lit-up part and the card
     const MARGIN = 16;        // keep the card this far from the screen edges
@@ -84,7 +62,6 @@ const Tour = (() => {
     // screenHooks.show(screen) puts the app on the given panel and returns true if it had to change.
     function start(screenHooks = {}) {
         hooks = screenHooks;
-        STEPS = ALL_STEPS.filter(st => !st.optional || (document.querySelector(st.target) && !document.querySelector(st.target).hidden));
         if (!root) build();
         root.hidden = false;
         window.addEventListener('keydown', onKey, true); // capture: runs before the app's own keys
@@ -182,7 +159,8 @@ const Tour = (() => {
         Object.assign(spot.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' });
 
         let top;
-        if (box.y + box.h + GAP + ch <= vh - MARGIN) top = box.y + box.h + GAP;   // below
+        if (step.cardTop) top = MARGIN;                                            // top of the screen
+        else if (box.y + box.h + GAP + ch <= vh - MARGIN) top = box.y + box.h + GAP;   // below
         else if (box.y - GAP - ch >= MARGIN) top = box.y - GAP - ch;               // above
         else top = vh - ch - MARGIN;                                               // over the bottom of a big area
         const left = Math.min(vw - cw - MARGIN, Math.max(MARGIN, box.x + box.w / 2 - cw / 2));
