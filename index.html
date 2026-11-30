@@ -112,7 +112,8 @@
             </div>
 
             <div class="session-meta" id="session-meta">&nbsp;</div>
-            <button class="notice-link fade-ui" id="btn-notice" data-i18n="notice.link" hidden>Prefer not to focus on your breath?</button>
+            <!-- always here: "Notice your surroundings" while idle, "Prefer not to focus on your breath?" during a session -->
+            <button class="notice-link fade-ui" id="btn-notice"><span class="when-idle" data-i18n="notice.title">Notice your surroundings</span><span class="when-session" data-i18n="notice.link">Prefer not to focus on your breath?</span></button>
         </footer>
     </div>
 
@@ -216,11 +217,6 @@
         </header>
         <div class="sheet-body">
             <div id="breathing-home">
-                <!-- the other kind of practice, one tap away at the very top -->
-                <button class="preset notice-entry" id="btn-open-notice">
-                    <div><div class="preset-name" data-i18n="notice.title">Notice your surroundings</div><div class="preset-desc" data-i18n="notice.rowText">A short pause, with no breathing to follow</div></div>
-                    <svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>
-                </button>
                 <div class="segmented" id="breathing-tabs">
                     <button data-value="practices" data-i18n="practice.title">My practices</button>
                     <button data-value="techniques" data-i18n="tab.techniques">Techniques</button>

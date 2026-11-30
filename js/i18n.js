@@ -365,7 +365,6 @@ const I18n = (() => {
 
             // notice your surroundings (a short exercise with no breathing to follow)
             'notice.title': 'Notice your surroundings',
-            'notice.rowText': 'A short pause, with no breathing to follow',
             'notice.link': 'Prefer not to focus on your breath?',
             'notice.steps': [
                 'Look around slowly. Pick one thing you can see, and notice its colour and shape.',
@@ -732,7 +731,6 @@ const I18n = (() => {
 
             // רגע לשים לב לסביבה (תרגיל קצר בלי נשימה לעקוב אחריה)
             'notice.title': 'רגע לשים לב לסביבה',
-            'notice.rowText': 'הפסקה קצרה, בלי נשימה לעקוב אחריה',
             'notice.link': 'לא נוח להתמקד בנשימה?',
             'notice.steps': [
                 'הסתכלו סביב לאט. בחרו דבר אחד שאתם רואים, ושימו לב לצבע ולצורה שלו.',
@@ -1098,7 +1096,6 @@ const I18n = (() => {
 
             // заметить, что вокруг (короткое упражнение без дыхания)
             'notice.title': 'Заметить, что вокруг',
-            'notice.rowText': 'Короткая пауза без дыхания, за которым нужно следить',
             'notice.link': 'Не хочется сосредоточиваться на дыхании?',
             'notice.steps': [
                 'Медленно оглядитесь. Выберите один предмет, который вы видите, и заметьте его цвет и форму.',
