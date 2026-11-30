@@ -155,7 +155,7 @@ It can come back later if you miss it.
 | `js/quotes.js` | The 46 wisdom quotes in three languages, shown at the end of every practice. |
 | `js/dialogs.js` | Moves keyboard and screen-reader focus into a pop-up window when it opens, keeps Tab inside it, and returns focus to the opening button when it closes. |
 | `js/reminders.js` | Builds the calendar reminders (Google Calendar links and the .ics calendar file). |
-| `js/app.js` | Ties it together: the session clock, the buttons and panels, saving your settings. |
+| `js/app-settings.js`, `app-session.js`, `app-sheets.js`, `app-breathing.js`, `app-menu.js`, `app.js` | The app itself, in six files by topic (settings; the breathing session; panels; the Breathing panel; the menu; start-up). They load in that order and share their names; see docs/HOW-IT-WORKS.md. |
 | `js/audio.js` | All the sound: the bowl, chime, plucked and tone cues, their ring length, and playing the nature recordings. |
 | `sounds/` | The nature recordings. |
 | `design/` | The saved logo options and an icon preview. |

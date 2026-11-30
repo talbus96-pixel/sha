@@ -75,6 +75,29 @@ check('every JavaScript file is valid (no typos that stop the app)', () => {
 check('no JavaScript file is empty', () =>
     jsFiles.filter(f => statSync(path.join(ROOT, f)).size === 0).map(f => `${f} is empty`));
 
+// Scripts without a wrapper (the app-*.js files and app.js) share one space for names. Declaring the
+// same name at the top of two files, or a name the browser already uses for itself, stops the app.
+const BROWSER_NAMES = ['stop', 'close', 'open', 'print', 'focus', 'blur', 'find', 'alert', 'confirm', 'prompt',
+    'name', 'status', 'length', 'top', 'parent', 'self', 'frames', 'opener', 'event', 'origin', 'screen', 'history',
+    'location', 'navigator', 'document', 'window', 'scroll', 'scrollTo', 'scrollBy', 'postMessage', 'fetch', 'external'];
+check('no name is declared twice across the scripts, or clashes with the browser', () => {
+    const p = [], seen = {};
+    for (const f of readdirJs('js')) {
+        for (const m of read(f).matchAll(/^(?:const|let|var|(?:async\s+)?function\*?)\s+([\w$]+)/gm)) {
+            const n = m[1];
+            if (seen[n]) p.push(`'${n}' is declared in both ${seen[n]} and ${f}`);
+            else seen[n] = f;
+            if (BROWSER_NAMES.includes(n)) p.push(`${f}: '${n}' is a name the browser already uses; pick another`);
+        }
+    }
+    return p;
+});
+
+check('index.html loads every script in js/', () => {
+    const html = read('index.html');
+    return readdirJs('js').filter(f => !html.includes(`src="${f}"`)).map(f => `${f} exists but index.html doesn't load it`);
+});
+
 // ---------- translations ----------
 
 function loadStrings() {
