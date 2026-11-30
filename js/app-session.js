@@ -251,7 +251,7 @@ function stopSession(completed) {
         const extra = $('done-extra');
         extra.hidden = !holds.length;
         extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
-        refreshSaveButton($('btn-done-save'), settings.lastPractice);
+        refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
         Notice.fillQuote($('done-quote'));
         $('complete').hidden = false;
     }
