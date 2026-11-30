@@ -117,9 +117,9 @@
     </div>
 
     <!-- Session complete -->
-    <div class="complete" id="complete" hidden>
+    <div class="complete" id="complete" role="dialog" aria-modal="true" aria-labelledby="complete-title" hidden>
         <div class="complete-card">
-            <div class="complete-title" data-i18n="done.title">Well done</div>
+            <div class="complete-title" id="complete-title" data-i18n="done.title">Well done</div>
             <div class="complete-stats">
                 <div><span id="done-time">5:00</span><small data-i18n="done.time">time</small></div>
                 <div><span id="done-breaths">0</span><small data-i18n="done.breaths">breaths</small></div>
@@ -446,6 +446,7 @@
     <script src="js/research.js"></script>
     <script src="js/tour.js"></script>
     <script src="js/notice.js"></script>
+    <script src="js/dialogs.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>

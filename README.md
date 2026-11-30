@@ -140,6 +140,7 @@ It can come back later if you miss it.
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
 | `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |
+| `js/dialogs.js` | Moves keyboard and screen-reader focus into a pop-up window when it opens, keeps Tab inside it, and returns focus to the opening button when it closes. |
 | `js/reminders.js` | Builds the calendar reminders (Google Calendar links and the .ics calendar file). |
 | `js/app.js` | Ties it together: the session clock, the buttons and panels, saving your settings. |
 | `js/audio.js` | All the sound: the bowl, chime, plucked and tone cues, their ring length, and playing the nature recordings. |

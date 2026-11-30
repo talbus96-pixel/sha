@@ -14,6 +14,7 @@ js/stats.js           practice history and the Breath journal page  (global: Sta
 js/research.js        studies for the Learn page (owner-supplied) (global: Research)
 js/tour.js            the guided tour                         (global: Tour)
 js/notice.js          the "Notice your surroundings" exercise  (global: Notice)
+js/dialogs.js         keyboard / screen-reader focus for pop-up windows  (global: Dialogs)
 js/app.js             session clock, panels, settings        (runs once on load)
 sounds/*.mp3          ambient recordings (MP3, 96 kbps, loudness-matched)
 service-worker.js     offline cache

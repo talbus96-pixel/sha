@@ -1198,3 +1198,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
     .tour-spot.tap::after { animation: none; opacity: 0.9; }
     .play-btn, .fold-chev { transition: none; }
 }
+
+/* Windows and the tour card take focus as a whole when they open (js/dialogs.js), so a screen
+   reader announces them; they don't need a visible focus ring around the entire window. */
+[role="dialog"]:focus, .tour-card:focus { outline: none; }

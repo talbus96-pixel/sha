@@ -14,6 +14,7 @@ const APP_FILES = [
     './js/research.js',
     './js/tour.js',
     './js/notice.js',
+    './js/dialogs.js',
     './js/app.js',
     './manifest-sha.webmanifest',
     './icons/sha.svg',

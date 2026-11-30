@@ -62,6 +62,7 @@ const Tour = (() => {
         document.body.appendChild(root);
         spot = root.querySelector('.tour-spot');
         card = root.querySelector('.tour-card');
+        card.tabIndex = -1;
         root.querySelector('.tour-skip').addEventListener('click', end);
         root.querySelector('.tour-back').addEventListener('click', () => show(index - 1));
         root.querySelector('.tour-next').addEventListener('click', () => {
@@ -153,6 +154,10 @@ const Tour = (() => {
         }
         place();
         card.style.visibility = '';
+        // keep keyboard focus on the card: the Next button, or the card itself on "tap" steps
+        const next = root.querySelector('.tour-next');
+        if (!step.tap) next.focus({ preventScroll: true });
+        else if (!card.contains(document.activeElement) || next.hidden) card.focus({ preventScroll: true });
     }
 
     // Moves the lit-up window over the target and puts the card above or below it.
