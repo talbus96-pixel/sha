@@ -59,6 +59,7 @@
         wimhofCheck: { ok: 0, blocked: false },  // safety question: times answered "none apply", or locked
         practices: [],                // saved practices (see "My practices" below)
         lastPractice: null,           // the set-up of the most recent session, for "Repeat last practice"
+        notice: { sound: 'bowl', ambience: false },  // "Notice your surroundings": sound between prompts (bowl | chime | off), background sounds on/off
         version: 4
     };
 
@@ -85,7 +86,7 @@
             if (saved) {
                 firstVisit = false;
                 const merged = { ...base, ...saved };
-                ['sigh', 'box', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
+                ['sigh', 'box', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
                 // Day became the default theme in version 3; move people off the old default
                 if ((saved.version || 0) < 3 && merged.theme === 'night') merged.theme = 'day';
                 // cyclic sighing became the default technique in version 4
@@ -390,6 +391,7 @@
             extra.hidden = !holds.length;
             extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
             refreshSaveButton($('btn-done-save'), settings.lastPractice);
+            Notice.fillQuote($('done-quote'));
             $('complete').hidden = false;
         }
     }
@@ -665,8 +667,10 @@
     // always. The rest of the time, it plays only if "Keep playing in the background" is on
     // — picking a sound just adds it to the mix; it doesn't start playing by itself. Call
     // this after anything that could change either of those two things.
+    // "Notice your surroundings" can also play it, if the person chose that before starting.
+    let noticeAmbience = false;
     function syncAmbientGate(fadeSeconds) {
-        Sound.setAmbientGate(sessionActive() || settings.ambientPlaying, fadeSeconds);
+        Sound.setAmbientGate(sessionActive() || settings.ambientPlaying || noticeAmbience, fadeSeconds);
     }
 
     // ---------- mute ----------
@@ -769,9 +773,10 @@
             const row = document.createElement('button');
             row.className = 'preset' + (settings.technique === id ? ' selected' : '');
             row.innerHTML = `<div><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
+            // the everyday name in large type, the professional name small underneath
             row.querySelector('.preset-name').textContent = Programs.text(id, 'name');
             if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
-            row.querySelector('.preset-desc').textContent = Programs.text(id, 'tagline');
+            row.querySelector('.preset-desc').textContent = Programs.text(id, 'pro');
             const locked = id === 'wimhof' && settings.wimhofCheck.blocked;
             if (locked) {
                 row.classList.add('locked');
@@ -1023,7 +1028,31 @@
     function openNotice() {
         if (sessionActive()) pause();
         closeSheet();
-        Notice.open(showUI);
+        Notice.open({
+            prefs: settings.notice,
+            savePrefs: saveSettings,
+            ambienceMix: () => AMBIENTS.filter(a => settings.ambient[a.id].on).map(a => t('amb.' + a.id)),
+            bell: style => Sound.bell(style),
+            buzz: () => { if (settings.vibrate && canVibrate) navigator.vibrate(60); },
+            begin: withAmbience => {
+                Sound.ensure();
+                noticeAmbience = withAmbience;
+                syncAmbientGate();
+                requestWakeLock();
+            },
+            end: () => {
+                noticeAmbience = false;
+                syncAmbientGate();
+                if (!sessionActive()) releaseWakeLock();
+            },
+            sessionPaused: () => session.state === 'paused',
+            onClose: goBreathe => {
+                showUI();
+                if (!goBreathe) return;
+                if (session.state === 'paused') resume();
+                else start();
+            }
+        });
     }
     $('btn-notice').addEventListener('click', openNotice);
     $('btn-open-notice').addEventListener('click', openNotice);
@@ -1044,6 +1073,7 @@
         $('btn-tech-back').hidden = false;
         $('pattern-title').textContent = tx('name');
         if (T[id].recommended) $('pattern-title').appendChild(badge());
+        $('tech-pro').textContent = tx('pro');
         $('tech-intro').textContent = tx('intro');
         $('tech-caution').hidden = !tx('caution');
         $('tech-caution').textContent = tx('caution') || '';

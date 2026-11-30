@@ -82,7 +82,7 @@ const I18n = (() => {
             'tab.custom': 'Custom',
             'howTo': 'How to do it',
             'start': 'Start',
-            'custom': 'Custom',
+            'custom': 'My own rhythm',
             'custom.in': 'Breathe in',
             'custom.holdIn': 'Hold',
             'custom.out': 'Breathe out',
@@ -94,7 +94,8 @@ const I18n = (() => {
             'quick.triangle': 'Triangle',
 
             // techniques
-            'sigh.name': 'Cyclic sighing',
+            'sigh.name': 'Let the stress go',
+            'sigh.pro': 'Cyclic sighing',
             'sigh.tagline': 'The quickest way to calm down',
             'sigh.intro': 'Two breaths in through the nose, a long one then a short extra sip, followed by a long, slow breath out. In a 2023 Stanford study, five minutes a day lifted mood more than meditation.',
             'sigh.steps': [
@@ -105,7 +106,8 @@ const I18n = (() => {
             ],
             'sigh.note': 'Every pace keeps the breath out about twice as long as the two breaths in. That long, slow exhale is what calms you down.',
             'sigh.describe': 'Breathe in {a} s, sip {b} s, breathe out {c} s',
-            'box.name': 'Box breathing',
+            'box.name': 'Find your focus',
+            'box.pro': 'Box breathing',
             'box.tagline': 'Focus and steady nerves',
             'box.intro': 'Four equal sides: breathe in, hold, breathe out, hold. Used by athletes, first responders and the US Navy SEALs to stay calm and clear under pressure.',
             'box.steps': [
@@ -115,7 +117,8 @@ const I18n = (() => {
                 'Hold with your lungs empty, then begin again.'
             ],
             'box.note': 'New to it? Start with 3 seconds per side. Comfortable? Try 5 or 6.',
-            'wimhof.name': 'Wim Hof',
+            'wimhof.name': 'A wave of energy',
+            'wimhof.pro': 'The Wim Hof method',
             'wimhof.tagline': 'Energise and reset',
             'wimhof.intro': 'Rounds of deep, quick breaths, then a hold on empty lungs for as long as feels comfortable, then a deep recovery breath. Many people feel energised and clear-headed afterwards.',
             'wimhof.caution': 'Always sit or lie down. Never practise in or near water, while driving, or anywhere fainting could be dangerous. Tingling and light-headedness are common; stop if you feel unwell. If you are pregnant or have epilepsy, heart problems or high blood pressure, ask a doctor first.',
@@ -125,7 +128,8 @@ const I18n = (() => {
                 'Take a deep breath in and hold it for 15 seconds, then let go. That is one round.'
             ],
             'wimhof.note': 'Your hold times are shown at the end.',
-            'coherent.name': 'Coherent breathing',
+            'coherent.name': 'An even, calm rhythm',
+            'coherent.pro': 'Coherent breathing',
             'coherent.tagline': 'Steady and even',
             'coherent.intro': 'Equal breaths in and out, with no holds, at about 5\u20136 breaths a minute. Researchers call this rate "coherent" because it brings heart rate and breathing into a smooth rhythm together.',
             'coherent.steps': [
@@ -134,7 +138,8 @@ const I18n = (() => {
                 'Keep the rhythm steady, breath after breath.'
             ],
             'coherent.note': 'Most people find 5 or 5.5 seconds a side comfortable to start with.',
-            'windDown.name': 'Wind Down',
+            'windDown.name': 'Wind down for sleep',
+            'windDown.pro': '4-7-8 breathing',
             'windDown.tagline': 'A slow count toward sleep',
             'windDown.intro': 'Breathe in, hold, and breathe out for much longer, in a fixed 4:7:8 rhythm. Often used at bedtime, or any time you want to slow down.',
             'windDown.steps': [
@@ -296,9 +301,9 @@ const I18n = (() => {
             'tour.pattern.title': 'Choose a technique',
             'tour.pattern.text': 'Tap here to see the breathing techniques.',
             'tour.techList.title': 'The techniques',
-            'tour.techList.text': 'Guided techniques, each with a short explanation. Cyclic sighing is recommended to start with.',
+            'tour.techList.text': 'Guided techniques, each with a short explanation. “Let the stress go” (cyclic sighing) is recommended to start with.',
             'tour.techOpen.title': 'Open a technique',
-            'tour.techOpen.text': 'Tap Cyclic sighing to see what’s inside.',
+            'tour.techOpen.text': 'Tap “Let the stress go” to see what’s inside.',
             'tour.techIntro.title': 'What it is',
             'tour.techIntro.text': 'A short explanation of the technique. “How to do it” below has step-by-step instructions.',
             'tour.techControls.title': 'Make it yours',
@@ -369,7 +374,17 @@ const I18n = (() => {
             ],
             'notice.finish': 'Whenever you’re ready, you can come back.',
             'notice.next': 'Next',
-            'notice.done': 'Done'
+            'notice.done': 'Done',
+            'notice.intro': 'A few gentle prompts about what you can see, hear and feel. Nothing to get right.',
+            'notice.soundLabel': 'A sound between prompts',
+            'notice.sound.bowl': 'Bowl',
+            'notice.sound.chime': 'Soft bell',
+            'notice.sound.off': 'No sound',
+            'notice.ambience': 'Background sounds',
+            'notice.noAmbience': 'None chosen yet (Menu → Sounds)',
+            'notice.start': 'Start',
+            'notice.toBreath': 'Continue to breathing',
+            'notice.backToBreath': 'Back to breathing'
         },
 
         he: {
@@ -438,7 +453,7 @@ const I18n = (() => {
             'tab.custom': 'מותאם אישית',
             'howTo': 'איך עושים את זה',
             'start': 'התחלה',
-            'custom': 'מותאם אישית',
+            'custom': 'הקצב שלי',
             'custom.in': 'שאיפה',
             'custom.holdIn': 'עצירה',
             'custom.out': 'נשיפה',
@@ -449,7 +464,8 @@ const I18n = (() => {
             'quick.tactical': 'טקטית',
             'quick.triangle': 'משולש',
 
-            'sigh.name': 'אנחה מחזורית',
+            'sigh.name': 'לשחרר את הלחץ',
+            'sigh.pro': 'אנחה מחזורית',
             'sigh.tagline': 'הדרך המהירה ביותר להירגע',
             'sigh.intro': 'שתי שאיפות דרך האף, ארוכה ואחריה עוד שאיפה קצרה, ואז נשיפה ארוכה ואיטית. במחקר של אוניברסיטת סטנפורד מ־2023, חמש דקות ביום שיפרו את מצב הרוח יותר ממדיטציה.',
             'sigh.steps': [
@@ -460,7 +476,8 @@ const I18n = (() => {
             ],
             'sigh.note': 'בכל קצב, הנשיפה ארוכה בערך פי שניים משתי השאיפות יחד. הנשיפה הארוכה והאיטית היא מה שמרגיע.',
             'sigh.describe': 'שאיפה {a} ש׳, שאיפה קצרה {b} ש׳, נשיפה {c} ש׳',
-            'box.name': 'נשימת קופסה',
+            'box.name': 'לחזור לפוקוס',
+            'box.pro': 'נשימת קופסה',
             'box.tagline': 'ריכוז ושקט תחת לחץ',
             'box.intro': 'ארבע צלעות שוות: שאיפה, עצירה, נשיפה, עצירה. ספורטאים, צוותי חירום ולוחמי הקומנדו של הצי האמריקאי משתמשים בה כדי להישאר רגועים וממוקדים תחת לחץ.',
             'box.steps': [
@@ -470,7 +487,8 @@ const I18n = (() => {
                 'עצרו כשהריאות ריקות, ואז התחילו מחדש.'
             ],
             'box.note': 'חדשים בזה? התחילו ב־3 שניות לכל צלע. נוח לכם? נסו 5 או 6.',
-            'wimhof.name': 'וים הוף',
+            'wimhof.name': 'גל של אנרגיה',
+            'wimhof.pro': 'שיטת וים הוף',
             'wimhof.tagline': 'אנרגיה ואיפוס',
             'wimhof.intro': 'סבבים של נשימות עמוקות ומהירות, אחריהם עצירה עם ריאות ריקות כל עוד זה נוח, ולבסוף נשימת התאוששות עמוקה. אנשים רבים מרגישים אחר כך מלאי אנרגיה וצלולים.',
             'wimhof.caution': 'תמיד בישיבה או בשכיבה. לעולם לא במים או לידם, בזמן נהיגה, או בכל מקום שבו התעלפות עלולה להיות מסוכנת. עקצוצים וסחרחורת קלה הם תופעה נפוצה; הפסיקו אם אתם לא מרגישים טוב. בהיריון, או אם יש לכם אפילפסיה, בעיות לב או לחץ דם גבוה, התייעצו קודם עם רופא.',
@@ -480,7 +498,8 @@ const I18n = (() => {
                 'שאפו עמוק והחזיקו 15 שניות, ואז שחררו. זה סבב אחד.'
             ],
             'wimhof.note': 'זמני העצירה שלכם יוצגו בסוף.',
-            'coherent.name': 'נשימה קוהרנטית',
+            'coherent.name': 'קצב רגוע ושווה',
+            'coherent.pro': 'נשימה קוהרנטית',
             'coherent.tagline': 'קצובה ואחידה',
             'coherent.intro': 'שאיפה ונשיפה שוות באורכן, בלי עצירות, בקצב של כ־5–6 נשימות בדקה. חוקרים קוראים לקצב הזה "קוהרנטי" כי הוא מביא את קצב הלב והנשימה לפעול יחד בקצב חלק.',
             'coherent.steps': [
@@ -489,7 +508,8 @@ const I18n = (() => {
                 'שמרו על קצב קבוע, נשימה אחר נשימה.'
             ],
             'coherent.note': 'לרוב האנשים נוח להתחיל עם 5 או 5.5 שניות לכל צד.',
-            'windDown.name': 'הרגעה לשינה',
+            'windDown.name': 'להירגע לפני השינה',
+            'windDown.pro': 'נשימת 4‑7‑8',
             'windDown.tagline': 'ספירה איטית לקראת שינה',
             'windDown.intro': 'שאיפה, עצירה ונשיפה ארוכה בהרבה, ביחס קבוע של 4:7:8. נפוץ לפני השינה, או בכל פעם שרוצים להאט.',
             'windDown.steps': [
@@ -647,9 +667,9 @@ const I18n = (() => {
             'tour.pattern.title': 'בחירת תרגיל',
             'tour.pattern.text': 'לחצו כאן כדי לראות את תרגילי הנשימה.',
             'tour.techList.title': 'הטכניקות',
-            'tour.techList.text': 'טכניקות מודרכות, כל אחת עם הסבר קצר. מומלץ להתחיל באנחה מחזורית.',
+            'tour.techList.text': 'טכניקות מודרכות, כל אחת עם הסבר קצר. מומלץ להתחיל ב„לשחרר את הלחץ” (אנחה מחזורית).',
             'tour.techOpen.title': 'פתיחת תרגיל',
-            'tour.techOpen.text': 'לחצו על „אנחה מחזורית” כדי לראות מה יש בפנים.',
+            'tour.techOpen.text': 'לחצו על „לשחרר את הלחץ” כדי לראות מה יש בפנים.',
             'tour.techIntro.title': 'מה זה',
             'tour.techIntro.text': 'הסבר קצר על הטכניקה. למטה, ב„איך עושים את זה”, יש הוראות שלב אחר שלב.',
             'tour.techControls.title': 'התאמה אישית',
@@ -720,7 +740,17 @@ const I18n = (() => {
             ],
             'notice.finish': 'כשתרצו, אפשר לחזור.',
             'notice.next': 'הבא',
-            'notice.done': 'סיום'
+            'notice.done': 'סיום',
+            'notice.intro': 'כמה הנחיות עדינות על מה שאפשר לראות, לשמוע ולהרגיש. אין כאן דרך נכונה או לא נכונה.',
+            'notice.soundLabel': 'צליל בין משפט למשפט',
+            'notice.sound.bowl': 'קערה',
+            'notice.sound.chime': 'פעמון רך',
+            'notice.sound.off': 'בלי צליל',
+            'notice.ambience': 'צלילי רקע',
+            'notice.noAmbience': 'עוד לא נבחרו (תפריט ← צלילים)',
+            'notice.start': 'התחלה',
+            'notice.toBreath': 'להמשיך לנשימה',
+            'notice.backToBreath': 'חזרה לנשימה'
         },
         ru: {
             'app.title': 'Ша',
@@ -788,7 +818,7 @@ const I18n = (() => {
             'tab.custom': 'Свой ритм',
             'howTo': 'Как выполнять',
             'start': 'Начать',
-            'custom': 'Свой ритм',
+            'custom': 'Мой ритм',
             'custom.in': 'Вдох',
             'custom.holdIn': 'Задержка',
             'custom.out': 'Выдох',
@@ -799,7 +829,8 @@ const I18n = (() => {
             'quick.tactical': 'Тактическое',
             'quick.triangle': 'Треугольник',
 
-            'sigh.name': 'Циклический вздох',
+            'sigh.name': 'Отпустить напряжение',
+            'sigh.pro': 'Циклический вздох',
             'sigh.tagline': 'Самый быстрый способ успокоиться',
             'sigh.intro': 'Два вдоха через нос (длинный, а за ним короткий дополнительный) и долгий медленный выдох. В исследовании Стэнфорда 2023 года пять минут в день улучшали настроение сильнее, чем медитация.',
             'sigh.steps': [
@@ -810,7 +841,8 @@ const I18n = (() => {
             ],
             'sigh.note': 'В любом темпе выдох примерно вдвое длиннее двух вдохов вместе. Именно долгий медленный выдох успокаивает.',
             'sigh.describe': 'Вдох {a} с, довдох {b} с, выдох {c} с',
-            'box.name': 'Квадратное дыхание',
+            'box.name': 'Вернуть фокус',
+            'box.pro': 'Квадратное дыхание',
             'box.tagline': 'Концентрация и спокойствие',
             'box.intro': 'Четыре равные стороны: вдох, задержка, выдох, задержка. Его используют спортсмены, спасатели и бойцы спецназа ВМС США, чтобы сохранять спокойствие и ясность под давлением.',
             'box.steps': [
@@ -820,7 +852,8 @@ const I18n = (() => {
                 'Задержите дыхание с пустыми лёгкими и начните снова.'
             ],
             'box.note': 'Только начинаете? Начните с 3 секунд на сторону. Комфортно? Попробуйте 5 или 6.',
-            'wimhof.name': 'Вим Хоф',
+            'wimhof.name': 'Волна энергии',
+            'wimhof.pro': 'Метод Вим Хофа',
             'wimhof.tagline': 'Энергия и перезагрузка',
             'wimhof.intro': 'Раунды глубоких быстрых вдохов, затем задержка на выдохе, пока комфортно, и глубокий восстановительный вдох. Многие после этого чувствуют прилив сил и ясность.',
             'wimhof.caution': 'Всегда выполняйте сидя или лёжа. Никогда не практикуйте в воде или рядом с ней, за рулём или там, где обморок может быть опасен. Покалывание и лёгкое головокружение — обычное явление; остановитесь, если почувствуете себя плохо. При беременности, эпилепсии, проблемах с сердцем или высоком давлении сначала посоветуйтесь с врачом.',
@@ -830,7 +863,8 @@ const I18n = (() => {
                 'Глубоко вдохните и задержите дыхание на 15 секунд, затем отпустите. Это один раунд.'
             ],
             'wimhof.note': 'Время ваших задержек будет показано в конце.',
-            'coherent.name': 'Когерентное дыхание',
+            'coherent.name': 'Ровный спокойный ритм',
+            'coherent.pro': 'Когерентное дыхание',
             'coherent.tagline': 'Ровно и размеренно',
             'coherent.intro': 'Равные по длине вдох и выдох, без задержек, около 5\u20136 дыханий в минуту. Такой темп называют «когерентным», потому что он сводит пульс и дыхание в единый плавный ритм.',
             'coherent.steps': [
@@ -839,7 +873,8 @@ const I18n = (() => {
                 'Держите ровный ритм, вдох за вдохом.'
             ],
             'coherent.note': 'Большинству удобно начать с 5 или 5.5 секунды на сторону.',
-            'windDown.name': 'Перед сном',
+            'windDown.name': 'Успокоиться перед сном',
+            'windDown.pro': 'Дыхание 4‑7‑8',
             'windDown.tagline': 'Медленный счёт ко сну',
             'windDown.intro': 'Вдох, задержка и гораздо более долгий выдох, в постоянном ритме 4:7:8. Часто используется перед сном или когда хочется замедлиться.',
             'windDown.steps': [
@@ -997,9 +1032,9 @@ const I18n = (() => {
             'tour.pattern.title': 'Выбор техники',
             'tour.pattern.text': 'Нажмите здесь, чтобы увидеть дыхательные техники.',
             'tour.techList.title': 'Техники',
-            'tour.techList.text': 'Техники, у каждой — короткое объяснение. Начать рекомендуем с циклического вздоха.',
+            'tour.techList.text': 'Техники с короткими объяснениями. Начать рекомендуем с «Отпустить напряжение» (циклический вздох).',
             'tour.techOpen.title': 'Откройте технику',
-            'tour.techOpen.text': 'Нажмите «Циклический вздох», чтобы посмотреть, что внутри.',
+            'tour.techOpen.text': 'Нажмите «Отпустить напряжение», чтобы посмотреть, что внутри.',
             'tour.techIntro.title': 'Что это',
             'tour.techIntro.text': 'Короткое объяснение техники. Ниже, в разделе «Как выполнять», — пошаговые инструкции.',
             'tour.techControls.title': 'Под себя',
@@ -1070,7 +1105,17 @@ const I18n = (() => {
             ],
             'notice.finish': 'Когда будете готовы, можно вернуться.',
             'notice.next': 'Далее',
-            'notice.done': 'Готово'
+            'notice.done': 'Готово',
+            'notice.intro': 'Несколько мягких подсказок о том, что можно увидеть, услышать и почувствовать. Здесь нельзя ошибиться.',
+            'notice.soundLabel': 'Звук между подсказками',
+            'notice.sound.bowl': 'Чаша',
+            'notice.sound.chime': 'Колокольчик',
+            'notice.sound.off': 'Без звука',
+            'notice.ambience': 'Фоновые звуки',
+            'notice.noAmbience': 'Пока не выбраны (Меню → Звуки)',
+            'notice.start': 'Начать',
+            'notice.toBreath': 'Перейти к дыханию',
+            'notice.backToBreath': 'Вернуться к дыханию'
         }
     };
 
