@@ -459,6 +459,17 @@ const Sound = (() => {
         bowl(293.66, 0.6, t + 1.9);
     }
 
+    // "Notice your surroundings": one gentle strike at each new prompt, whatever the breathing
+    // cue is set to. style: 'bowl' | 'chime'. Always rings naturally (no "Fits the breath").
+    function bell(style) {
+        ensure();
+        clearPreview();
+        openGate();
+        const now = ctx.currentTime;
+        if (style === 'chime') chime(CHIME_NOTES.in, 0.8, now);
+        else bowl(BOWL_NOTES.in, 0.8, now);
+    }
+
     // A short sample of the current cue style and ring length.
     function preview(style) {
         ensure();
@@ -611,7 +622,7 @@ const Sound = (() => {
 
     return {
         setMuted,
-        ensure, cue, resume, pause, finish, preview,
+        ensure, cue, resume, pause, finish, preview, bell,
         setCueStyle, setRing, setCueLevel, setAmbient, setAmbientGate,
         setLowExhale, previewLowExhale,
         get ready() { return !!ctx; }

@@ -49,12 +49,24 @@ The main screen is kept minimal:
 - **Calm mode:** while you breathe, the buttons fade away after 4 seconds. Touch the screen to bring them back.
 - **First visit:** a small welcome offers a one-minute practice with a single instruction. The full guided tour is one tap below it, and can be reopened from the menu.
 - **My practices:** the first tab of the Breathing sheet (far left in English, far right in Hebrew), with Techniques in the middle and Custom on the other side. Under Breathing → Techniques, **Repeat last practice** and up to five saved practices (method, pace, length and sounds) start in one tap.
-- **Notice your surroundings:** a short exercise with no breathing to follow, for moments when focusing on the breath doesn't feel right. It's in the technique list, and a small link under the controls during a session pauses it and opens the exercise.
-- **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time and number of breaths.
+- **Notice your surroundings:** a short exercise with no breathing to follow, for moments when focusing on the breath doesn't feel right. It's the first row at the top of the Breathing sheet (above the tabs), and a small link under the controls during a session pauses the session and opens it. It fills the whole screen. First come two quick choices, remembered for next time: the sound between prompts (**Bowl**, **Soft bell** or **No sound**) and whether your **background sounds** play. Then four gentle prompts, one at a time; each new one rings the chosen sound and gives a short vibration, so you can look up from the phone. A pause button stops the clock, and tapping outside never closes it by accident (only the ✕ does). At the end: a wisdom quote, **Done**, and **Continue to breathing** (or **Back to breathing** if a session was paused).
+- **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time, number of breaths, and a **wisdom quote** with its source.
+- **Wisdom quotes:** 46 hand-picked quotes from Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, the Stoics and modern psychology, in Hebrew, English and Russian (`js/quotes.js`). One is picked completely at random at the end of every practice, breathing or "Notice your surroundings". The checked wording and full sources are in `docs/wisdom-quotes-picks-corrected.docx` and `docs/wisdom-quotes-he-en-ru.docx`. **Before a public release, check copyright** for the quotes from modern works and modern translations (see docs/ROADMAP.md).
 
 ## Techniques
 
-Tap the technique name at the bottom → **Techniques**. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. Press **Start** to begin.
+Tap the technique name at the bottom → **Techniques**. Each technique has an everyday name in large type, with its professional name small underneath, in the list and on its page:
+
+| Everyday name (English · עברית · Русский) | Professional name |
+|---|---|
+| Let the stress go · לשחרר את הלחץ · Отпустить напряжение | Cyclic sighing |
+| Find your focus · לחזור לפוקוס · Вернуть фокус | Box breathing |
+| An even, calm rhythm · קצב רגוע ושווה · Ровный спокойный ритм | Coherent breathing |
+| Wind down for sleep · להירגע לפני השינה · Успокоиться перед сном | 4-7-8 breathing |
+| A wave of energy · גל של אנרגיה · Волна энергии | The Wim Hof method |
+| My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
+
+The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. Press **Start** to begin.
 
 | Technique | What it is | You can set |
 |---|---|---|
@@ -140,6 +152,7 @@ It can come back later if you miss it.
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
 | `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |
+| `js/quotes.js` | The 46 wisdom quotes in three languages, shown at the end of every practice. |
 | `js/reminders.js` | Builds the calendar reminders (Google Calendar links and the .ics calendar file). |
 | `js/app.js` | Ties it together: the session clock, the buttons and panels, saving your settings. |
 | `js/audio.js` | All the sound: the bowl, chime, plucked and tone cues, their ring length, and playing the nature recordings. |

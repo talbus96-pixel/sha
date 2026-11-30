@@ -11,7 +11,7 @@ Ideas and decisions saved for later, in the owner's order.
    - Supabase's free plan may pause a project after about a week without activity. Check this when building.
 2. **Research page: content.** The page is built (menu → Learn) but hidden until the owner supplies studies. They go in `js/research.js` (format explained at the top of that file), with a title, a one-line summary and a link, in Hebrew, English and Russian.
 3. **Tour:** needs new steps for My practices, the Breath journal card, the Learn card (once it has content), the light/dark switch, the shape/wave buttons, and the dot-color picker. None of these are in the 21-step tour yet.
-4. **Wisdom quotes**, shown at the end of sessions and in other fitting places (the complete card, maybe the empty Breath journal, maybe the tour). Drawn from old traditions and wisdom literature: Judaism, Buddhism, Hinduism, Confucianism and other Eastern traditions and schools (White Lotus and others), Sufism, Stoicism, and any others worth including.
+4. ~~**Wisdom quotes**~~ Done: 46 checked quotes in three languages, at the end of every practice (see "Done since the first plan"). Original note: shown at the end of sessions and in other fitting places (the complete card, maybe the empty Breath journal, maybe the tour). Drawn from old traditions and wisdom literature: Judaism, Buddhism, Hinduism, Confucianism and other Eastern traditions and schools (White Lotus and others), Sufism, Stoicism, and any others worth including.
    - **Before any code is written**, this needs real research: hand-pick and verify every quote (correct attribution, a real primary or reliably-translated source, not a misattributed "internet quote"), check it reads naturally in Hebrew, English and Russian, and only then decide how and where it's shown.
    - This is a research task on its own, not a coding task — do it as a dedicated pass before building the feature.
 
@@ -20,6 +20,9 @@ Ideas and decisions saved for later, in the owner's order.
 - A one-tap "Repeat last practice" on the main screen itself, if the Techniques tab turns out to be one tap too far.
 - Have a native speaker read the Hebrew and Russian wording of the surroundings exercise; it should stay plain and never sound like therapy.
 - More than one surroundings exercise (for example a short body-and-sounds one), if the first is used.
+
+## Before a public release
+- **Copyright of the wisdom quotes.** Before the app is offered to the general public (an app store, a commercial launch), check copyright for the quotes in `js/quotes.js`, especially those from modern works (Thich Nhat Hanh, Viktor Frankl, Carl Rogers, the poster caption quoted by Jon Kabat-Zinn) and every modern published translation (English and Russian editions listed in `docs/wisdom-quotes-he-en-ru.docx`). Short quotes are usually fine, but this has to be checked, and some may need to be replaced or credited.
 
 ## To think about, not to build yet
 These are open questions the owner wants to keep thinking about. No code for them until there's a clearer answer.
@@ -40,6 +43,10 @@ These are open questions the owner wants to keep thinking about. No code for the
 - On the owner's Galaxy S23+, Chrome kept a broken "already installed" record from earlier attempts, so the app was installed through **Samsung Internet** instead (≡ → Add page to → Home screen).
 
 ## Done since the first plan
+- **Wisdom quotes:** 46 quotes (Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, Stoicism, modern psychology), checked by the owner, in Hebrew, English and Russian (`js/quotes.js`; sources in `docs/`). One is picked completely at random at the end of every practice: on the "Well done" card and at the end of "Notice your surroundings".
+- **Everyday technique names:** each technique is now named by what it does for you ("Let the stress go", "Find your focus", "An even, calm rhythm", "Wind down for sleep", "A wave of energy", "My own rhythm"), with the professional name small underneath, in the same light spirit as "Notice your surroundings".
+- **Notice your surroundings, easier to use:** a clear row at the top of the Breathing sheet; a full calm screen instead of a small pop-up that a stray tap could close; a short set-up (bowl, soft bell or no sound between prompts; background sounds on or off; both remembered); a sound and a short vibration at each new prompt so you can look up from the phone; a pause button; and an end screen with a quote, Done, and a way on to breathing.
+- Restored the offline file (`service-worker.js`), which had been emptied by accident in an earlier change, so the app opens without internet again.
 - **My practices:** the method, pace, length and sounds of a session can be saved (up to 5) from a technique's page, the Custom tab or the "Well done" card, and **Repeat last practice** replays the previous session, both in one tap from the top of the Techniques tab. Wim Hof still asks its safety question first.
 - **Simple start for new users:** the first visit now opens a small welcome (one instruction, one button) that runs a one-minute practice, instead of the long tour. The full tour is one tap below it, and still in the menu.
 - **Notice your surroundings:** a short exercise (see, hear, feel) with no breathing to follow, offered as a quiet link during sessions and as a row in the technique list.
