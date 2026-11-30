@@ -1,0 +1,147 @@
+// Automatic checks for Sha. Run with:  node tests/check.mjs
+// No installs needed. Each check prints ✓ or ✗; the script exits with an error if any fail,
+// so GitHub can mark a change as broken before it reaches the live app.
+//
+// Optional: node tests/check.mjs --base <git ref>
+//   Also checks that CACHE_VERSION in service-worker.js was bumped if any app file changed
+//   since that ref (GitHub runs this for pull requests).
+
+import { readFileSync, existsSync, statSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import vm from 'node:vm';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const read = f => readFileSync(path.join(ROOT, f), 'utf8');
+let failed = 0;
+
+function check(name, fn) {
+    try {
+        const problems = fn() || [];
+        if (problems.length) {
+            failed++;
+            console.log(`✗ ${name}`);
+            problems.slice(0, 30).forEach(p => console.log(`    - ${p}`));
+            if (problems.length > 30) console.log(`    … and ${problems.length - 30} more`);
+        } else {
+            console.log(`✓ ${name}`);
+        }
+    } catch (e) {
+        failed++;
+        console.log(`✗ ${name}\n    - ${e.message}`);
+    }
+}
+
+// ---------- the offline file (service worker) ----------
+
+const sw = read('service-worker.js');
+const swVersion = (sw.match(/CACHE_VERSION\s*=\s*'([^']+)'/) || [])[1];
+const appFiles = [...(sw.match(/APP_FILES\s*=\s*\[([\s\S]*?)\]/) || [, ''])[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+
+check('service-worker.js is not empty and has a CACHE_VERSION', () => {
+    const p = [];
+    if (sw.trim().length < 200) p.push('service-worker.js is empty or almost empty — the app will not work offline');
+    if (!swVersion) p.push('no CACHE_VERSION found');
+    if (!appFiles.length) p.push('no APP_FILES list found');
+    return p;
+});
+
+check('every file in the offline list exists', () =>
+    appFiles.filter(f => f !== './').filter(f => !existsSync(path.join(ROOT, f))).map(f => `${f} is listed but missing`));
+
+check('every file index.html loads is in the offline list', () => {
+    const html = read('index.html');
+    const refs = [...html.matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => './' + m[1].replace(/^\.\//, ''));
+    return [...new Set(refs)].filter(f => !appFiles.includes(f)).map(f => `${f} is used by index.html but not in APP_FILES`);
+});
+
+// ---------- the code itself ----------
+
+const jsFiles = ['service-worker.js', ...readdirJs('js')];
+function readdirJs(dir) {
+    return execFileSync('ls', [path.join(ROOT, dir)], { encoding: 'utf8' })
+        .split('\n').filter(f => f.endsWith('.js')).map(f => `${dir}/${f}`);
+}
+
+check('every JavaScript file is valid (no typos that stop the app)', () => {
+    const p = [];
+    for (const f of jsFiles) {
+        try { new vm.Script(read(f), { filename: f }); } catch (e) { p.push(`${f}: ${e.message}`); }
+    }
+    return p;
+});
+
+check('no JavaScript file is empty', () =>
+    jsFiles.filter(f => statSync(path.join(ROOT, f)).size === 0).map(f => `${f} is empty`));
+
+// ---------- translations ----------
+
+function loadStrings() {
+    // Run i18n.js in a sandbox and pull out its STRINGS table.
+    const src = read('js/i18n.js').replace('const STRINGS = {', 'const STRINGS = globalThis.__STRINGS = {');
+    const sandbox = { navigator: { languages: ['en'] }, document: {} };
+    vm.createContext(sandbox);
+    vm.runInContext(src, sandbox);
+    return sandbox.__STRINGS;
+}
+const STRINGS = loadStrings();
+const langs = Object.keys(STRINGS);
+
+check('Hebrew and Russian have every English text', () => {
+    const p = [];
+    for (const l of langs.filter(l => l !== 'en')) {
+        for (const k of Object.keys(STRINGS.en)) if (!(k in STRINGS[l])) p.push(`'${k}' missing in ${l}`);
+    }
+    return p;
+});
+
+check('no text exists only in Hebrew or Russian (a likely typo in the key)', () => {
+    const p = [];
+    for (const l of langs.filter(l => l !== 'en')) {
+        for (const k of Object.keys(STRINGS[l])) if (!(k in STRINGS.en)) p.push(`'${k}' in ${l} but not in English`);
+    }
+    return p;
+});
+
+check('every text the page asks for (data-i18n) exists', () => {
+    const p = [];
+    for (const f of ['index.html']) {
+        for (const m of read(f).matchAll(/data-i18n(?:-html|-aria)?="([^"]+)"/g)) {
+            if (!(m[1] in STRINGS.en)) p.push(`${f}: '${m[1]}'`);
+        }
+    }
+    return [...new Set(p)];
+});
+
+check('every text the code asks for with t(\'…\') exists', () => {
+    const p = [];
+    for (const f of readdirJs('js').filter(f => f !== 'js/i18n.js')) {
+        for (const m of read(f).matchAll(/\bt\('([a-zA-Z0-9_.-]+)'/g)) {
+            // keys ending in '.' are built from pieces, like t('amb.' + id): skip those
+            if (!m[1].endsWith('.') && !(m[1] in STRINGS.en)) p.push(`${f}: '${m[1]}'`);
+        }
+    }
+    return [...new Set(p)];
+});
+
+// ---------- CACHE_VERSION bumped? (only with --base) ----------
+
+const baseIdx = process.argv.indexOf('--base');
+if (baseIdx > -1) {
+    const base = process.argv[baseIdx + 1];
+    check(`CACHE_VERSION was bumped (compared with ${base})`, () => {
+        const changed = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`], { cwd: ROOT, encoding: 'utf8' })
+            .split('\n').filter(Boolean);
+        const appChanged = changed.filter(f => appFiles.includes('./' + f) && f !== 'service-worker.js');
+        if (!appChanged.length) return [];
+        const oldSw = execFileSync('git', ['show', `${base}:service-worker.js`], { cwd: ROOT, encoding: 'utf8' });
+        const oldVersion = (oldSw.match(/CACHE_VERSION\s*=\s*'([^']+)'/) || [])[1];
+        return oldVersion === swVersion
+            ? [`app files changed (${appChanged.join(', ')}) but CACHE_VERSION is still '${swVersion}'. Run: node tools/bump-version.mjs`]
+            : [];
+    });
+}
+
+console.log(failed ? `\n${failed} check(s) failed.` : '\nAll checks passed.');
+process.exit(failed ? 1 : 0);

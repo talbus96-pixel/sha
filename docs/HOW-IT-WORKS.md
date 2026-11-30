@@ -153,4 +153,4 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
   ```
 - **Change cue notes:** `BOWL_NOTES` / `CHIME_NOTES` in `js/audio.js`.
 - **Change calm-mode delay:** `ZEN_DELAY` in `js/app.js`.
-- **After any change:** bump `CACHE_VERSION` in `service-worker.js` (e.g. `breathe-v3` → `breathe-v4`), so phones that installed the app pick up the new version.
+- **After any change:** run `node tools/bump-version.mjs` (it raises `CACHE_VERSION` in `service-worker.js` by one), so phones that installed the app pick up the new version. Then run `node tests/check.mjs`. GitHub runs the same checks on every change and on pull requests also complains if the version wasn't bumped.

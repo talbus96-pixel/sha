@@ -1,0 +1,23 @@
+name: Checks
+
+on:
+  pull_request:
+  push:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run checks
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            node tests/check.mjs --base "origin/${{ github.base_ref }}"
+          else
+            node tests/check.mjs
+          fi
