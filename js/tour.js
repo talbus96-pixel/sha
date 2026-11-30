@@ -3,11 +3,14 @@
 const Tour = (() => {
     // target: element to light up (null = a message in the middle of the screen)
     // screen: which panel must be showing for the step: null (main screen), 'breathing'
-    //         (technique list), 'technique' (cyclic sighing's page) or 'menu'
+    //         (technique list), 'technique' (cyclic sighing's page), 'menu' or 'menuLook'
+    //         (the menu with its Look section open)
     // tap: the person taps the lit-up button to go on (no Next button)
-    const STEPS = [
+    // optional: left out when its target isn't on the page (the Learn card is hidden until it has content)
+    const ALL_STEPS = [
         { key: 'welcome', target: null },
         { key: 'visual', target: '#visual', pad: -8 },
+        { key: 'viewToggle', target: '#view-toggle' },
         { key: 'readout', target: '.readout' },
         { key: 'pattern', target: '#btn-pattern', tap: true },
         { key: 'techList', target: '#tech-list', screen: 'breathing' },
@@ -15,19 +18,26 @@ const Tour = (() => {
         { key: 'techIntro', target: '#tech-intro', screen: 'technique' },
         { key: 'techControls', target: '#tech-controls', screen: 'technique' },
         { key: 'techStart', target: '#btn-tech-start', screen: 'technique' },
+        { key: 'techPractices', target: '#breathing-tabs [data-value="practices"]', screen: 'breathing' },
         { key: 'techCustom', target: '#breathing-tabs [data-value="custom"]', screen: 'breathing' },
         { key: 'play', target: '#btn-play' },
         { key: 'length', target: '#btn-length' },
+        { key: 'theme', target: '#btn-theme' },
         { key: 'sounds', target: '#btn-mute' },
         { key: 'settings', target: '#btn-settings', tap: true },
         { key: 'menuLanguage', target: '#btn-lang', screen: 'menu' },
+        { key: 'menuJournal', target: '#btn-open-stats', screen: 'menu' },
+        { key: 'menuLearn', target: '#btn-open-research', screen: 'menu', optional: true },
         { key: 'menuSounds', target: '[data-fold="sounds"]', screen: 'menu' },
         { key: 'menuLength', target: '[data-fold="length"]', screen: 'menu' },
-        { key: 'menuReminders', target: '[data-fold="reminders"]', screen: 'menu' },
         { key: 'menuLook', target: '[data-fold="look"]', screen: 'menu' },
+        { key: 'menuDot', target: '#ball-colors', screen: 'menuLook' },
         { key: 'menuOptions', target: '[data-fold="options"]', screen: 'menu' },
+        { key: 'menuReminders', target: '[data-fold="reminders"]', screen: 'menu' },
         { key: 'calm', target: null }
     ];
+    let STEPS = ALL_STEPS;
+
     const GAP = 14;           // space between the lit-up part and the card
     const MARGIN = 16;        // keep the card this far from the screen edges
     const SETTLE_DELAY = 400; // panels slide in; wait for them before measuring
@@ -74,6 +84,7 @@ const Tour = (() => {
     // screenHooks.show(screen) puts the app on the given panel and returns true if it had to change.
     function start(screenHooks = {}) {
         hooks = screenHooks;
+        STEPS = ALL_STEPS.filter(st => !st.optional || (document.querySelector(st.target) && !document.querySelector(st.target).hidden));
         if (!root) build();
         root.hidden = false;
         window.addEventListener('keydown', onKey, true); // capture: runs before the app's own keys
