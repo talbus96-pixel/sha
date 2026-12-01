@@ -54,7 +54,7 @@ function renderTechList() {
     Object.keys(T).forEach(id => {
         const row = document.createElement('button');
         row.className = 'preset' + (settings.technique === id ? ' selected' : '');
-        row.innerHTML = `<div><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
+        row.innerHTML = `<canvas class="tech-rhythm" aria-hidden="true"></canvas><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
         // the everyday name in large type, the professional name small underneath
         row.querySelector('.preset-name').textContent = Programs.text(id, 'name');
         if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
@@ -68,7 +68,17 @@ function renderTechList() {
             row.addEventListener('click', () => (id === 'wimhof' ? openWimhof() : showTechnique(id)));
         }
         list.appendChild(row);
+        drawRhythmGlyph(row.querySelector('.tech-rhythm'), id);
     });
+}
+
+// The little line at the start of each technique: how the breath rises and falls, at the chosen pace.
+function drawRhythmGlyph(cv, id) {
+    const { ctx, w, h } = Visual.fit(cv);
+    const prog = Figure.demoProgram(settings, id);
+    const line = Programs.timeline(prog);
+    const secs = prog.cycle ? Programs.cycleSeconds(prog) * 2 : prog.list.reduce((a, s) => a + s.secs, 0);
+    Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs);
 }
 
 // ---------- Wim Hof safety check ----------
@@ -314,6 +324,7 @@ function showTechnique(id) {
     });
     $('tech-note').textContent = tx('note') || '';
     renderTechControls();
+    Figure.show($('tech-figure'), $('figure-step'), settings, id);
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
 
@@ -351,6 +362,7 @@ function renderTechControls() {
         }
         box.appendChild(row);
     });
+    Figure.update(settings, detailId);   // the figure follows a new pace straight away
     if (tech.describe) {
         const hint = document.createElement('p');
         hint.className = 'hint control-hint';

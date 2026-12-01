@@ -301,6 +301,38 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     min-height: 1.4em;
 }
 
+/* "through your nose / mouth": a face in profile, with air flowing in at the nose or out of the mouth */
+.airway {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    height: 23px;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    animation: fade-in 0.5s ease;
+}
+.airway-face { width: 32px; height: 23px; flex: none; overflow: visible; }
+.airway-face .face { fill: currentColor; fill-opacity: 0.16; stroke: currentColor; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+.airway-face .air path { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
+.airway.in .air-mouth, .airway:not(.in) .air-nose { display: none; }
+.airway.flow.in .air path { animation: air-in 1.5s ease-in infinite; }
+.airway.flow:not(.in) .air path { animation: air-out 1.5s ease-out infinite; }
+.airway .air path:nth-child(2) { animation-delay: 0.25s; }
+.airway .air path:nth-child(3) { animation-delay: 0.5s; }
+@keyframes air-in {
+    0% { opacity: 0; transform: translateX(3px); }
+    35% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(-4px); }
+}
+@keyframes air-out {
+    0% { opacity: 0; transform: translateX(-2px); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: translateX(5px); }
+}
+[dir="rtl"] .airway-face { transform: scaleX(-1); }
+
 .next-btn {
     position: absolute;
     left: 50%;
@@ -387,6 +419,9 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 }
 .play-btn svg { width: 34px; height: 34px; }
 .play-btn:active { transform: scale(0.95); }
+/* play and pause swap with a small turn instead of a jump (setPlayIcon adds .swap) */
+.play-btn svg.swap { animation: icon-swap 0.28s ease-out; }
+@keyframes icon-swap { from { opacity: 0; transform: scale(0.55) rotate(-40deg); } to { opacity: 1; transform: none; } }
 
 .side-btn {
     width: 64px;
@@ -457,6 +492,20 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     color: var(--on-accent);
     font-weight: 500;
 }
+
+/* The "Well done" card: a sun sets as it opens, the numbers count up, then the quote fades in */
+.done-sun { display: block; width: 144px; height: 60px; margin: -14px auto 4px; overflow: visible; }
+.done-sun-disc { fill: var(--ball); }
+.done-sun-ring { fill: none; stroke: var(--hold); stroke-opacity: 0.55; stroke-width: 1.5; }
+.done-sea { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; opacity: 0.7; }
+.done-glints path { fill: none; stroke: var(--ball); stroke-width: 2; stroke-linecap: round; opacity: 0.45; }
+.done-glints path:nth-child(2) { opacity: 0.32; }
+.done-glints path:nth-child(3) { opacity: 0.2; }
+.complete:not(.welcome) .done-sun-body { animation: sun-set 3.2s cubic-bezier(0.3, 0.1, 0.25, 1) both; }
+.complete:not(.welcome) .done-glints { animation: fade-in 1.6s ease 1.4s both; }
+.complete:not(.welcome) .complete-card .quote { animation: rise-in 1s ease 0.9s both; }
+@keyframes sun-set { from { transform: translateY(-12px); } to { transform: translateY(13px); } }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
 /* Wim Hof safety check (shown above the open sheet) */
 .safety { z-index: 45; animation-duration: 0.25s; }
@@ -643,6 +692,11 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .sheet-head h2 { flex: 1; }
 
 .tech-pro { margin: -6px 0 10px; font-size: 0.85rem; color: var(--muted); }
+/* the breathing figure at the top of a technique's page */
+.tech-figure { margin: 0 0 12px; text-align: center; }
+.tech-figure canvas { display: block; width: 100%; height: 168px; }
+.tech-figure-step { font-size: 0.92rem; color: var(--text); min-height: 1.3em; margin-top: 2px; }
+.tech-figure-hint { margin: 4px auto 0; max-width: 320px; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
 .tech-intro { margin: 4px 0 0; line-height: 1.55; color: var(--text); opacity: 0.9; }
 
 .caution {
@@ -715,6 +769,10 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .preset:hover { background: var(--surface-strong); }
 .preset.selected { border-color: var(--accent); background: var(--accent-soft); }
 .preset-name { font-size: 1rem; }
+.preset-text { flex: 1; min-width: 0; }
+.tech-rhythm { flex: none; width: 40px; height: 28px; opacity: 0.9; }
+.tech-list .preset { gap: 10px; padding-inline: 14px 12px; }
+.preset.locked .tech-rhythm { opacity: 0.4; }
 .preset-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
 .preset-nums { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; font-size: 0.9rem; }
 
@@ -1247,6 +1305,9 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
     .tour-spot, .tour-card { transition: none; }
     .tour-spot.tap::after { animation: none; opacity: 0.9; }
     .play-btn, .fold-chev { transition: none; }
+    .airway .air path { animation: none !important; opacity: 0.8; }
+    .done-sun-body, .done-glints, .complete-card .quote, .play-btn svg.swap { animation: none !important; }
+    .done-sun-body { transform: translateY(13px); }
 }
 
 /* Windows and the tour card take focus as a whole when they open (js/dialogs.js), so a screen

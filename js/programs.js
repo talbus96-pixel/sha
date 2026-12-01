@@ -60,6 +60,20 @@ const Programs = (() => {
         }
     };
 
+    // Nose or mouth, only where the technique's own instructions say so ('<id>.steps' in i18n.js).
+    // Shown as a small hint under the countdown. Kinds not listed get no hint.
+    const AIRWAYS = {
+        sigh: { in: 'nose', top: 'nose', out: 'mouth' },
+        box: { in: 'nose' },
+        coherent: { in: 'nose' },
+        windDown: { in: 'nose', out: 'mouth' }
+    };
+    const withAir = (id, steps) => {
+        const air = AIRWAYS[id] || {};
+        steps.forEach(s => { if (air[s.kind]) s.air = air[s.kind]; });
+        return steps;
+    };
+
     function text(id, field) {
         const key = `${id}.${field}`;
         return I18n.has(key) ? t(key) : null;
@@ -122,25 +136,25 @@ const Programs = (() => {
         if (t === 'sigh') {
             const p = sighTimes(settings.sigh);
             return {
-                cycle: finishCycle([
+                cycle: withAir('sigh', finishCycle([
                     { kind: 'in', secs: p.inhale },
                     { kind: 'top', secs: p.top },
                     { kind: 'out', secs: p.exhale, label: 'step.outSlow' }
-                ])
+                ]))
             };
         }
         if (t === 'box') {
             const c = settings.box.count;
-            return { cycle: cycleFromPattern([c, c, c, c]) };
+            return { cycle: withAir('box', cycleFromPattern([c, c, c, c])) };
         }
         if (t === 'wimhof') return buildWimHof(settings.wimhof);
         if (t === 'coherent') {
             const c = settings.coherent.seconds;
-            return { cycle: cycleFromPattern([c, 0, c, 0]) };
+            return { cycle: withAir('coherent', cycleFromPattern([c, 0, c, 0])) };
         }
         if (t === 'windDown') {
             const w = windDownTimes(settings.windDown);
-            return { cycle: cycleFromPattern([w.inhale, w.hold, w.exhale, 0]) };
+            return { cycle: withAir('windDown', cycleFromPattern([w.inhale, w.hold, w.exhale, 0])) };
         }
         return { cycle: cycleFromPattern(settings.custom.pattern) };
     }
