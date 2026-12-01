@@ -213,7 +213,7 @@ function renderSettingsSheet() {
     updateSummaries();
 }
 
-// Shape / wave: two small buttons on the main screen
+// Shape, wave, sunset, bloom: four small buttons on the main screen
 function renderViewToggle() {
     document.querySelectorAll('#view-toggle button').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.value === settings.visual));

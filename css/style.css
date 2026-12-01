@@ -251,12 +251,14 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     transform: translateX(-50%);
     z-index: 2;
     display: flex;
-    gap: 8px;
+    gap: 6px;
 }
+/* Wim Hof's "Out tone" switch sits at the end side: the view buttons make room by moving to the start side */
+.stage.has-tone .view-toggle { left: auto; transform: none; inset-inline-start: 2px; }
 .view-toggle button {
     height: 34px;
-    min-width: 44px;
-    padding: 0 12px;
+    min-width: 40px;
+    padding: 0 9px;
     border-radius: 999px;
     background: var(--surface);
     color: var(--muted);
@@ -265,7 +267,7 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     place-items: center;
 }
 .view-toggle button svg { height: 16px; width: auto; display: block; }
-.view-toggle button .shapes-icon { width: 44px; }
+.view-toggle button .shapes-icon { width: 38px; }
 .view-toggle button[aria-pressed="true"] {
     color: var(--accent);
     background: var(--accent-soft);
@@ -352,9 +354,11 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 .tone-toggle {
     position: absolute;
     bottom: 2px;
-    inset-inline-end: 10px;
+    inset-inline-end: 2px;
     z-index: 2;
     min-width: 56px;
+    max-width: 76px;
+    text-align: center;
     padding: 7px 8px 6px;
     border-radius: 18px;
     display: flex;

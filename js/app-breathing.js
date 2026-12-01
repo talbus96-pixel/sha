@@ -18,6 +18,7 @@ function updateChip() {
     }
     const wim = tech === 'wimhof';
     $('btn-exhale-tone').hidden = !wim;
+    $('stage').classList.toggle('has-tone', wim);
     $('length-value').textContent = wim ? settings.wimhof.rounds : (settings.minutes > 0 ? settings.minutes : '∞');
     $('length-label').textContent = wim ? t('rounds', { n: settings.wimhof.rounds }) : t(settings.minutes > 0 ? 'unit.min' : 'unit.open');
 }

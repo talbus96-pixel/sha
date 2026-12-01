@@ -48,15 +48,20 @@ const timeUp = () => !hasFixedEnd() && sessionMinutes() > 0 && session.time >= t
 // true when this technique shows the "through your nose / mouth" line, which needs a little more room at the top
 const showsAirway = () => settings.airHint && !!program.cycle && program.cycle.some(s => s.air);
 
+const readoutEl = document.querySelector('.readout');
 function visualBox(w, h) {
-    // leave room for the words at the top and the "Breathe in" button at the bottom
-    const top = Math.min(110, h * 0.22) + (showsAirway() ? 18 : 0);
+    // leave room for the words at the top and the "Breathe in" button at the bottom. The nose/mouth
+    // line is counted even while it's hidden (get ready, pause), so the picture doesn't jump.
+    const air = showsAirway();
+    const words = readoutEl.offsetTop + readoutEl.offsetHeight + (air && airway.hidden ? 27 : 0) + 6;
+    const top = Math.max(Math.min(110, h * 0.22) + (air ? 18 : 0), air ? words : 0);
     return { x: 0, y: top, w, h: h - top - 56 };
 }
 
 function render() {
     const { ctx, w, h } = Visual.fit(canvas);
     const box = visualBox(w, h);
+    if (box.w <= 0 || box.h <= 20) return;   // a window too small to draw in
     const step = session.step || line.stepAt(0);
     if (!step) return;
     const at = session.state === 'prepare' || !session.step ? 0 : session.clock;

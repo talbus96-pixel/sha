@@ -66,7 +66,7 @@ const Figure = (() => {
 
     function draw(level, step, time) {
         const r = canvas.getBoundingClientRect();
-        if (!r.width) return;
+        if (r.width < 10 || r.height < 10) return;
         const dpr = window.devicePixelRatio || 1;
         const pw = Math.round(r.width * dpr), ph = Math.round(r.height * dpr);
         if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
@@ -242,13 +242,12 @@ const Figure = (() => {
         if (reduce()) show(canvas, caption, settings, id);
     }
 
-    function stop() {
-        cancelAnimationFrame(raf);
-        raf = 0;
+    // after a theme change (the still picture of "reduce motion" has no loop, so it is redrawn here)
+    function refreshColors() {
+        if (!canvas) return;
+        readColors();
+        if (reduce() && line) draw(0.65, line.stepAt(0), 0.4);
     }
 
-    // after a theme change
-    function refreshColors() { if (canvas) readColors(); }
-
-    return { show, update, stop, refreshColors, demoProgram };
+    return { show, update, refreshColors, demoProgram };
 })();

@@ -263,7 +263,7 @@ const Visual = (() => {
 
     function drawSun(ctx, box, o) {
         const g = sunGeometry(box);
-        const level = Math.min(1.15, Math.max(-0.05, o.level));
+        const level = Number.isFinite(o.level) ? Math.min(1.15, Math.max(-0.05, o.level)) : 0;
         const time = o.time || 0;
         const sy = g.low + (g.high - g.low) * level;
         const dark = darkTheme();
@@ -414,7 +414,7 @@ const Visual = (() => {
 
     const PETALS = 6;
     function drawBloom(ctx, box, o) {
-        const level = Math.min(1.1, Math.max(0, o.level));
+        const level = Number.isFinite(o.level) ? Math.min(1.1, Math.max(0, o.level)) : 0;
         const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
         const size = Math.min(box.w * 0.42, box.h * 0.4, 165);
         const r = size * (0.24 + 0.3 * level);          // petal radius
@@ -472,8 +472,8 @@ const Visual = (() => {
     // Behind the shape and wave views: it grows and brightens as you breathe in, and dims as you breathe out.
     // strength 0..1 lets it fade in at the start of a session.
     function drawGlow(ctx, box, level, strength) {
-        if (strength <= 0) return;
-        const l = Math.min(1, Math.max(0, level));
+        if (!(strength > 0)) return;
+        const l = Number.isFinite(level) ? Math.min(1, Math.max(0, level)) : 0;
         const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
         const r = Math.min(box.w, box.h) * (0.34 + 0.22 * l);
         const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
