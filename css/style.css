@@ -521,7 +521,12 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 
 /* First-visit welcome */
 .welcome-card { padding: 34px 24px 14px; }
-.welcome-text { margin: 14px 0 26px; line-height: 1.6; font-size: 1rem; }
+.welcome-text { margin: 8px 0 26px; line-height: 1.6; font-size: 1rem; }
+.welcome-dot { display: block; width: 40px; height: 72px; margin: 10px auto 0; overflow: visible; }
+.welcome-dot line { stroke: var(--accent); stroke-opacity: 0.3; stroke-width: 3; stroke-linecap: round; }
+.welcome-dot circle { fill: var(--ball); filter: drop-shadow(0 0 5px var(--ball)); animation: welcome-breath 8s ease-in-out infinite; }
+/* up in 3 seconds (breathe in), down in 5 (breathe out slowly) */
+@keyframes welcome-breath { 0%, 100% { transform: translateY(0); } 37.5% { transform: translateY(-52px); } }
 .welcome-more { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 14px; margin-top: 10px; }
 .quiet-btn { padding: 10px 6px; font-size: 0.88rem; color: var(--muted); text-decoration: underline; }
 .quiet-btn:hover { color: var(--text); }
@@ -1308,6 +1313,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
     .airway .air path { animation: none !important; opacity: 0.8; }
     .done-sun-body, .done-glints, .complete-card .quote, .play-btn svg.swap { animation: none !important; }
     .done-sun-body { transform: translateY(13px); }
+    .welcome-dot circle { animation: none; }
 }
 
 /* Windows and the tour card take focus as a whole when they open (js/dialogs.js), so a screen

@@ -163,6 +163,11 @@
     <div class="complete welcome" id="welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title" hidden>
         <div class="complete-card welcome-card">
             <div class="complete-title" id="welcome-title" data-i18n="welcome.title">Welcome to Sha</div>
+            <!-- the instruction, shown: a dot rising (breathe in) and falling slowly (breathe out) -->
+            <svg class="welcome-dot" viewBox="0 0 40 72" aria-hidden="true">
+                <line x1="20" y1="10" x2="20" y2="62"/>
+                <circle cx="20" cy="62" r="6"/>
+            </svg>
             <p class="welcome-text" data-i18n="welcome.text">Follow the dot: breathe in as it rises, and out slowly as it falls.</p>
             <button class="primary-btn" id="btn-welcome-start" data-i18n="welcome.start">Start a 1-minute practice</button>
             <div class="welcome-more">
