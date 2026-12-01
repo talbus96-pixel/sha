@@ -18,6 +18,7 @@ function updateChip() {
     }
     const wim = tech === 'wimhof';
     $('btn-exhale-tone').hidden = !wim;
+    $('stage').classList.toggle('has-tone', wim);
     $('length-value').textContent = wim ? settings.wimhof.rounds : (settings.minutes > 0 ? settings.minutes : '∞');
     $('length-label').textContent = wim ? t('rounds', { n: settings.wimhof.rounds }) : t(settings.minutes > 0 ? 'unit.min' : 'unit.open');
 }
@@ -54,7 +55,7 @@ function renderTechList() {
     Object.keys(T).forEach(id => {
         const row = document.createElement('button');
         row.className = 'preset' + (settings.technique === id ? ' selected' : '');
-        row.innerHTML = `<div><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
+        row.innerHTML = `<canvas class="tech-rhythm" aria-hidden="true"></canvas><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
         // the everyday name in large type, the professional name small underneath
         row.querySelector('.preset-name').textContent = Programs.text(id, 'name');
         if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
@@ -68,7 +69,17 @@ function renderTechList() {
             row.addEventListener('click', () => (id === 'wimhof' ? openWimhof() : showTechnique(id)));
         }
         list.appendChild(row);
+        drawRhythmGlyph(row.querySelector('.tech-rhythm'), id);
     });
+}
+
+// The little line at the start of each technique: how the breath rises and falls, at the chosen pace.
+function drawRhythmGlyph(cv, id) {
+    const { ctx, w, h } = Visual.fit(cv);
+    const prog = Figure.demoProgram(settings, id);
+    const line = Programs.timeline(prog);
+    const secs = prog.cycle ? Programs.cycleSeconds(prog) * 2 : prog.list.reduce((a, s) => a + s.secs, 0);
+    Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs);
 }
 
 // ---------- Wim Hof safety check ----------
@@ -314,6 +325,7 @@ function showTechnique(id) {
     });
     $('tech-note').textContent = tx('note') || '';
     renderTechControls();
+    Figure.show($('tech-figure'), $('figure-step'), settings, id);
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
 
@@ -351,6 +363,7 @@ function renderTechControls() {
         }
         box.appendChild(row);
     });
+    Figure.update(settings, detailId);   // the figure follows a new pace straight away
     if (tech.describe) {
         const hint = document.createElement('p');
         hint.className = 'hint control-hint';
@@ -429,9 +442,31 @@ function setCustom(pattern) {
     renderCustom();
 }
 
+// The Custom tab's preview: the pattern's shape, with a dot going round it at the chosen pace,
+// so you can feel the rhythm before you start. It stops by itself once the tab is hidden.
+const preview = { line: null, clock: 0, last: 0, raf: 0, trail: [] };
 function drawPreview() {
+    preview.line = Programs.timeline(Programs.build({ ...settings, technique: 'custom' }));
+    preview.clock = 0;
+    preview.trail = [];
+    cancelAnimationFrame(preview.raf);
+    preview.last = performance.now();
+    previewFrame(preview.last);
+}
+function previewFrame(now) {
     const prev = $('shape-preview');
+    if (prev.offsetParent === null) { preview.raf = 0; return; }
     const { ctx, w, h } = Visual.fit(prev);
-    const cycle = Programs.build({ ...settings, technique: 'custom' }).cycle;
-    Visual.drawShape(ctx, { x: 0, y: 6, w, h: h - 12 }, cycle[0].shape, -1, null, null, null, 2.5);
+    const box = { x: 0, y: 6, w, h: h - 12 };
+    const still = reduceMotion();
+    if (!still) preview.clock += Math.min(0.1, (now - preview.last) / 1000);
+    preview.last = now;
+    const step = preview.line.stepAt(preview.clock);
+    const dot = still ? null : Visual.shapePoint(step, preview.line.progress(step, preview.clock), box);
+    if (dot) {
+        preview.trail.push(dot);
+        if (preview.trail.length > 14) preview.trail.shift();
+    }
+    Visual.drawShape(ctx, box, step.shape, still ? -1 : step.edge, dot, still ? null : preview.trail, null, 2.5);
+    preview.raf = still ? 0 : requestAnimationFrame(previewFrame);
 }

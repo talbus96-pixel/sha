@@ -40,7 +40,7 @@ const DEFAULTS = {
     windDown: { pace: 'steady' },
     custom: { pattern: [4, 7, 8, 0] },
     minutes: 5,
-    visual: 'shape',             // shape | wave
+    visual: 'shape',             // shape | wave | sun | bloom (VISUALS)
     cue: 'bowl',
     ring: 'natural',             // how long the ringing cues sound: natural | breath
     cueVolume: 0.8,
@@ -55,6 +55,8 @@ const DEFAULTS = {
     wakeLock: true,
     autoDark: false,      // follow the phone's dark mode (on for new users, see below)
     zenShowTime: false,   // show the time left (session-meta) even while calm mode fades the rest
+    airHint: true,        // a small "through your nose / mouth" hint under the countdown, where the technique says so
+    glow: true,           // a soft light behind the shape and wave views that swells as you breathe in
     ambientPlaying: false, // "Keep playing in the background": ambience plays even without a session
     reminders: { times: ['09:00'], days: 'daily' },  // days: daily | sunthu | weekdays (Mon–Fri)
     lang: I18n.detect(),
@@ -75,6 +77,7 @@ let firstVisit = true;
 const MAX_PRACTICES = 5;
 const CUE_STYLES = ['bowl', 'chime', 'kalimba', 'marimba', 'harp', 'tone', 'off'];
 const RING_STYLES = ['natural', 'breath'];
+const VISUALS = ['shape', 'wave', 'sun', 'bloom'];   // the ways to see the breath (buttons under the visual)
 function validPractice(p) {
     if (!p || typeof p !== 'object' || !CUE_STYLES.includes(p.cue) || !Number.isFinite(p.minutes)) return false;
     if (!p.ambient || typeof p.ambient !== 'object') return false;
@@ -98,6 +101,7 @@ function loadSettings() {
             // sound styles that no longer exist (or damaged values) go back to the defaults
             if (!CUE_STYLES.includes(merged.cue)) merged.cue = base.cue;
             if (!RING_STYLES.includes(merged.ring)) merged.ring = base.ring;
+            if (!VISUALS.includes(merged.visual)) merged.visual = base.visual;
             merged.practices = (Array.isArray(saved.practices) ? saved.practices : []).filter(validPractice).slice(0, MAX_PRACTICES);
             merged.lastPractice = validPractice(saved.lastPractice) ? saved.lastPractice : null;
             merged.version = base.version;

@@ -120,6 +120,7 @@ function applyTheme() {
     const color = getComputedStyle(document.body).getPropertyValue('--bg-bottom').trim();
     document.querySelector('meta[name="theme-color"]').setAttribute('content', color);
     Visual.readColors();
+    Figure.refreshColors();
     render();
 }
 
@@ -206,11 +207,13 @@ function renderSettingsSheet() {
     $('row-vibrate-follow').hidden = !canVibrate || !settings.vibrate;
     $('opt-wake').checked = settings.wakeLock;
     $('opt-zen-time').checked = settings.zenShowTime;
+    $('opt-air-hint').checked = settings.airHint;
+    $('opt-glow').checked = settings.glow;
     $('opt-auto-dark').checked = settings.autoDark;
     updateSummaries();
 }
 
-// Shape / wave: two small buttons on the main screen
+// Shape, wave, sunset, bloom: four small buttons on the main screen
 function renderViewToggle() {
     document.querySelectorAll('#view-toggle button').forEach(b => {
         b.setAttribute('aria-pressed', String(b.dataset.value === settings.visual));
@@ -246,7 +249,7 @@ function applyZenShowTime() {
     sessionMeta.classList.toggle('fade-ui', !settings.zenShowTime);
 }
 
-[['opt-prepare', 'prepare'], ['opt-vibrate', 'vibrate'], ['opt-vibrate-follow', 'vibrateFollow'], ['opt-wake', 'wakeLock'], ['opt-zen-time', 'zenShowTime']].forEach(([id, key]) => {
+[['opt-prepare', 'prepare'], ['opt-vibrate', 'vibrate'], ['opt-vibrate-follow', 'vibrateFollow'], ['opt-wake', 'wakeLock'], ['opt-zen-time', 'zenShowTime'], ['opt-air-hint', 'airHint'], ['opt-glow', 'glow']].forEach(([id, key]) => {
     $(id).addEventListener('change', e => {
         settings[key] = e.target.checked;
         if (key === 'wakeLock') {
@@ -258,7 +261,9 @@ function applyZenShowTime() {
         // a taste of it: three seconds of pulses getting stronger, as when breathing in
         if (key === 'vibrateFollow' && settings.vibrateFollow && settings.vibrate && canVibrate) navigator.vibrate(breathPulses({ cueKind: 'in', secs: 3 }));
         if (key === 'zenShowTime') applyZenShowTime();
+        if (key === 'airHint') updateAirway(session.state === 'running' ? session.step : null);
         saveSettings();
+        if (key === 'airHint' || key === 'glow') render();
     });
 });
 
@@ -319,6 +324,7 @@ function setLanguage(code) {
         phaseLabel.textContent = t('paused');
         phaseCount.textContent = t('pressPlayContinue');
     }
+    if (airway.dataset.air) $('airway-text').textContent = t('air.' + airway.dataset.air);
     setPlayIcon(sessionActive());
     applyMute();
     renderMenu();

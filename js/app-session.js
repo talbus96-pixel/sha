@@ -45,20 +45,46 @@ const timeUp = () => !hasFixedEnd() && sessionMinutes() > 0 && session.time >= t
 
 // ---------- drawing ----------
 
+// true when this technique shows the "through your nose / mouth" line, which needs a little more room at the top
+const showsAirway = () => settings.airHint && !!program.cycle && program.cycle.some(s => s.air);
+
+const readoutEl = document.querySelector('.readout');
 function visualBox(w, h) {
-    // leave room for the words at the top and the "Breathe in" button at the bottom
-    const top = Math.min(110, h * 0.22);
+    // leave room for the words at the top and the "Breathe in" button at the bottom. The nose/mouth
+    // line is counted even while it's hidden (get ready, pause), so the picture doesn't jump.
+    const air = showsAirway();
+    const words = readoutEl.offsetTop + readoutEl.offsetHeight + (air && airway.hidden ? 27 : 0) + 6;
+    const top = Math.max(Math.min(110, h * 0.22) + (air ? 18 : 0), air ? words : 0);
     return { x: 0, y: top, w, h: h - top - 56 };
 }
 
 function render() {
     const { ctx, w, h } = Visual.fit(canvas);
     const box = visualBox(w, h);
+    if (box.w <= 0 || box.h <= 20) return;   // a window too small to draw in
     const step = session.step || line.stepAt(0);
     if (!step) return;
     const at = session.state === 'prepare' || !session.step ? 0 : session.clock;
+    const waiting = openHoldActive(step);
+    const pulse = waiting ? ((session.clock - step.start) % PULSE_SECONDS) / PULSE_SECONDS : null;
+    // the soft light behind the shape and wave (the sun and the flower bring their own)
+    if (settings.glow && session.state !== 'idle' && (settings.visual === 'shape' || settings.visual === 'wave')) {
+        Visual.drawGlow(ctx, box, waveLevel(at), Math.min(1, session.time / 1.5));
+    }
     if (settings.visual === 'wave') {
         Visual.drawWave(ctx, box, waveLevel, at, waveWindow());
+    } else if (settings.visual === 'sun' || settings.visual === 'bloom') {
+        const active = !!session.step;
+        const holding = active && (step.kind === 'holdIn' || step.kind === 'holdOut');
+        const holdProg = holding && isFinite(step.secs) ? Math.min(1, (session.clock - step.start) / step.secs) : null;
+        if (settings.visual === 'sun') {
+            Visual.drawSun(ctx, box, {
+                level: waveLevel(at), kind: active ? step.kind : null, holdProg, pulse,
+                time: reduceMotion() ? 0 : performance.now() / 1000
+            });
+        } else {
+            Visual.drawBloom(ctx, box, { level: waveLevel(at), holdMix: easeHoldTint(holding), holdProg, pulse });
+        }
     } else {
         const prog = session.step ? line.progress(step, session.clock) : 0;
         let dot = Visual.shapePoint(step, openHoldProgress(step) ?? prog, box);
@@ -76,10 +102,19 @@ function render() {
             session.trail.push(dot);
             if (session.trail.length > TRAIL_LENGTH) session.trail.shift();
         }
-        const waiting = openHoldActive(step);
-        const pulse = waiting ? ((session.clock - step.start) % PULSE_SECONDS) / PULSE_SECONDS : null;
         Visual.drawShape(ctx, box, step.shape, session.step ? step.edge : -1, dot, session.trail, pulse);
     }
+}
+
+// The bloom view's colour glides to the hold colour over about half a second instead of jumping.
+const holdTint = { v: 0, at: 0 };
+function easeHoldTint(holding) {
+    const now = performance.now();
+    const dt = Math.min(0.25, (now - holdTint.at) / 1000);
+    holdTint.at = now;
+    const target = holding ? 1 : 0;
+    holdTint.v += Math.sign(target - holdTint.v) * Math.min(Math.abs(target - holdTint.v), dt / 0.5);
+    return holdTint.v;
 }
 
 const smoothstep = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -124,6 +159,7 @@ function waveWindow() {
 
 function drawIdle() {
     session.trail = [];
+    updateAirway(null);
     phaseLabel.textContent = t('ready');
     phaseCount.textContent = hasFixedEnd()
         ? t('wimhofIdle', { rounds: settings.wimhof.rounds, breaths: settings.wimhof.breaths })
@@ -155,7 +191,28 @@ function updateMeta() {
     sessionMeta.textContent = `${text}  ·  ${t('breathCount', { n: b })}`;
 }
 
+// The small "through your nose / mouth" line under the countdown. It only changes when the
+// step does, so its little air animation isn't restarted on every frame.
+// step: the running step, or null to hide it (idle, get ready, paused).
+const airway = $('airway');
+function updateAirway(step) {
+    const air = settings.airHint && step && step.air ? step.air : '';
+    if (airway.dataset.air === air && airway.dataset.index === String(step ? step.index : '')) return;
+    airway.dataset.air = air;
+    airway.dataset.index = step ? step.index : '';
+    airway.classList.toggle('in', !!step && (step.kind === 'in' || step.kind === 'top'));
+    airway.hidden = !air;
+    if (air) {
+        $('airway-text').textContent = t('air.' + air);
+        // restart the flowing air for each new breath
+        airway.classList.remove('flow');
+        void airway.offsetWidth;
+        airway.classList.add('flow');
+    }
+}
+
 function updateReadout(step) {
+    updateAirway(step);
     phaseLabel.textContent = t(step.label);
     if (step.open) phaseCount.textContent = fmtTime(session.clock - step.start);
     else if (step.count) phaseCount.textContent = step.count;
@@ -165,7 +222,14 @@ function updateReadout(step) {
 // ---------- session flow ----------
 
 function setPlayIcon(playing) {
-    playIcon.setAttribute('href', playing ? '#i-pause' : '#i-play');
+    const href = playing ? '#i-pause' : '#i-play';
+    if (playIcon.getAttribute('href') !== href) {
+        const svg = playIcon.parentNode;
+        svg.classList.remove('swap');
+        void svg.getBoundingClientRect();   // lets the little turn play again
+        svg.classList.add('swap');
+    }
+    playIcon.setAttribute('href', href);
     playBtn.setAttribute('aria-label', t(playing ? 'aria.pause' : 'aria.start'));
 }
 
@@ -198,6 +262,7 @@ function pause() {
     setPlayIcon(false);
     document.body.classList.remove('running');
     showUI();
+    updateAirway(null);
     phaseLabel.textContent = t('paused');
     phaseCount.textContent = t('pressPlayContinue');
     nextBtn.hidden = true;
@@ -246,8 +311,8 @@ function stopSession(completed) {
     drawIdle();
     if (wasActive && (completed || time >= 30)) {
         Stats.add({ tech: settings.technique, secs: time, breaths, holds, detail: techDetail(), start: startedAt });
-        $('done-time').textContent = fmtTime(time);
-        $('done-breaths').textContent = breaths;
+        countUp($('done-time'), time, fmtTime);
+        countUp($('done-breaths'), breaths, n => String(Math.round(n)));
         const extra = $('done-extra');
         extra.hidden = !holds.length;
         extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
@@ -255,6 +320,20 @@ function stopSession(completed) {
         Notice.fillQuote($('done-quote'));
         $('complete').hidden = false;
     }
+}
+
+// The "Well done" numbers count up from zero over about a second (or appear at once with "reduce motion").
+function countUp(el, to, format) {
+    el.textContent = format(to);
+    if (reduceMotion() || !to) return;
+    const begin = performance.now(), dur = 1100;
+    const step = now => {
+        const k = Math.min(1, (now - begin) / dur);
+        el.textContent = format(to * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(step);
+    };
+    el.textContent = format(0);
+    requestAnimationFrame(step);
 }
 
 // A snapshot of the settings that shaped this session, for the practice log.
@@ -278,6 +357,7 @@ function tick(now) {
 
     if (session.state === 'prepare') {
         session.prep -= dt;
+        updateAirway(null);
         phaseLabel.textContent = t('getReady');
         phaseCount.textContent = Math.max(1, Math.ceil(session.prep));
         sessionMeta.textContent = hasFixedEnd() ? t('sitOrLie') : '\u00a0';
