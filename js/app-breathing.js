@@ -441,9 +441,31 @@ function setCustom(pattern) {
     renderCustom();
 }
 
+// The Custom tab's preview: the pattern's shape, with a dot going round it at the chosen pace,
+// so you can feel the rhythm before you start. It stops by itself once the tab is hidden.
+const preview = { line: null, clock: 0, last: 0, raf: 0, trail: [] };
 function drawPreview() {
+    preview.line = Programs.timeline(Programs.build({ ...settings, technique: 'custom' }));
+    preview.clock = 0;
+    preview.trail = [];
+    cancelAnimationFrame(preview.raf);
+    preview.last = performance.now();
+    previewFrame(preview.last);
+}
+function previewFrame(now) {
     const prev = $('shape-preview');
+    if (prev.offsetParent === null) { preview.raf = 0; return; }
     const { ctx, w, h } = Visual.fit(prev);
-    const cycle = Programs.build({ ...settings, technique: 'custom' }).cycle;
-    Visual.drawShape(ctx, { x: 0, y: 6, w, h: h - 12 }, cycle[0].shape, -1, null, null, null, 2.5);
+    const box = { x: 0, y: 6, w, h: h - 12 };
+    const still = reduceMotion();
+    if (!still) preview.clock += Math.min(0.1, (now - preview.last) / 1000);
+    preview.last = now;
+    const step = preview.line.stepAt(preview.clock);
+    const dot = still ? null : Visual.shapePoint(step, preview.line.progress(step, preview.clock), box);
+    if (dot) {
+        preview.trail.push(dot);
+        if (preview.trail.length > 14) preview.trail.shift();
+    }
+    Visual.drawShape(ctx, box, step.shape, still ? -1 : step.edge, dot, still ? null : preview.trail, null, 2.5);
+    preview.raf = still ? 0 : requestAnimationFrame(previewFrame);
 }

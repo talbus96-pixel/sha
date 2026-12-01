@@ -2,7 +2,7 @@
 
 A calm, minimalist breathing guide.
 
-A small dot travels along a line: **up while you breathe in, down while you breathe out, and sideways while you hold**. Your breathing timings draw the shape: Box breathing is a square, 4-7-8 is a triangle, and a pattern with no holds is a loop. If you prefer, a **wave** view shows the same thing as a scrolling curve. Gentle sounds mark each step, and you can add real nature recordings in the background.
+A small dot travels along a line: **up while you breathe in, down while you breathe out, and sideways while you hold**. Your breathing timings draw the shape: Box breathing is a square, 4-7-8 is a triangle, and a pattern with no holds is a loop. If you prefer, three other views show the same breath: a scrolling **wave**, a **sunset** (a sun that rises as you breathe in and sinks into the sea as you breathe out, like the app's icon), and a **bloom** (a flower of see-through petals that opens and closes). Gentle sounds mark each step, and you can add real nature recordings in the background.
 
 Everything runs in the web browser, on a computer or a phone. There's no account, nothing to download from an app store, and once the app has been opened it also works without internet.
 
@@ -39,7 +39,8 @@ The icon is a sun setting into a calm violet sea, with its ring and a small lave
 
 The main screen is kept minimal:
 - **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew), the app name in the middle, and a 🔊 **Sounds** button on the other side that opens the sounds menu directly. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
-- **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac.
+- **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac. Four small buttons under it switch between the four views: **shape**, **wave**, **sunset** and **bloom**. In the sunset and bloom views a thin ring fills up while you hold, so you can see how long is left; in the dark themes a few stars and a small moon come out as the sun sets. Behind the shape and wave, a **soft light** swells as you breathe in and dims as you breathe out (it can be switched off in Options).
+- **Nose or mouth:** under the countdown, a small face in profile with air flowing in or out, and the words "through your nose" or "through your mouth". It only appears where the technique's own instructions say so (for example, Let the stress go: in through the nose, out through the mouth). It can be switched off in Options.
 - **At the bottom:**
   - the technique's name (tap it to choose another)
   - the **play / pause** button
@@ -50,7 +51,7 @@ The main screen is kept minimal:
 - **First visit:** a small welcome offers a one-minute practice with a single instruction. The full guided tour is one tap below it, and can be reopened from the menu.
 - **My practices:** the first tab of the Breathing sheet (far left in English, far right in Hebrew), with Techniques in the middle and Custom on the other side. Under Breathing → Techniques, **Repeat last practice** and up to five saved practices (method, pace, length and sounds) start in one tap.
 - **Notice your surroundings:** a short exercise with no breathing to follow, for moments when focusing on the breath doesn't feel right. It's a small, quiet link always under the play button on the main screen: it reads "Notice your surroundings", and during a session "Prefer not to focus on your breath?" (tapping it then pauses the session first). It fills the whole screen. First come two quick choices, remembered for next time: the sound between prompts (**Bowl**, **Soft bell** or **No sound**) and whether your **background sounds** play. Then four gentle prompts, one at a time; each new one rings the chosen sound and gives a short vibration, so you can look up from the phone. A pause button stops the clock, and tapping outside never closes it by accident (only the ✕ does). At the end: a wisdom quote, **Done**, and **Continue to breathing** (or **Back to breathing** if a session was paused).
-- **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time, number of breaths, and a **wisdom quote** with its source.
+- **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time, number of breaths, and a **wisdom quote** with its source. As the card opens, a small sun sets into the sea, the numbers count up, and the quote fades in.
 - **Wisdom quotes:** 46 hand-picked quotes from Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, the Stoics and modern psychology, in Hebrew, English and Russian (`js/quotes.js`). One is picked completely at random at the end of every practice, breathing or "Notice your surroundings". The checked wording and full sources are in `docs/wisdom-quotes-picks-corrected.docx` and `docs/wisdom-quotes-he-en-ru.docx`. **Before a public release, check copyright** for the quotes from modern works and modern translations (see docs/ROADMAP.md).
 
 ## Techniques
@@ -66,7 +67,7 @@ Tap the technique name at the bottom → **Techniques**. Each technique has an e
 | A wave of energy · גל של אנרגיה · Волна энергии | The Wim Hof method |
 | My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
 
-The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. Press **Start** to begin.
+The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. At the top of each page, a person in profile breathes at that technique's pace: you can see the lungs fill, the **diaphragm** (the curved line under them) move down, and the belly rise past a faint dotted line, with air flowing in at the nose or out of the mouth where the technique says so. Change the pace and the figure follows straight away. In the list, a small line next to each technique shows its rhythm (Wim Hof's quick breaths and long hold, the flat tops of Box breathing…). On the **Custom** tab, a dot travels around your pattern's shape at your chosen pace. Press **Start** to begin.
 
 | Technique | What it is | You can set |
 |---|---|---|
@@ -108,14 +109,14 @@ In Wim Hof's quick breathing, the cue on each breath in is only a soft tick, bec
 
 In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **guided tour**: 25 short steps that light up each part of the app and explain it. On some steps the person taps the highlighted button themselves (the technique name, Cyclic sighing, and the Menu button), so the tour opens the real screens and explains what's inside. Next / Back / Skip at any time.
 
-Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The **shape/wave** view is chosen with two small buttons under the main screen, not in the menu.
+Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The view (**shape, wave, sunset or bloom**) is chosen with four small buttons under the main screen, not in the menu.
 - **Sounds**: breathing cue, cue volume, and the ambience mix (see above). Ambient sounds play as soon as you switch them on — no need to start a breathing session, and they keep playing after a session ends until you switch them off.
 - **Session length**: 1, 3, 5, 10, 15, 20 or 30 minutes, or no limit. (Wim Hof uses rounds instead.) Tapping the length button on the main screen opens this section directly.
 - **Reminders**: see below.
 - **Look**:
   - **Theme**: five light ones: **Day**, **Sunrise** (warm peach), **Meadow** (fresh green), **Lavender** and **Lagoon** (sea-glass aqua, the default for new installs). Three dark ones for evenings: **Night**, **Dusk** and **Forest**. A 🌙/☀️ button in the top bar switches between the last light and last dark theme you picked.
   - **Dot color**: match the theme, or pick from a curated set of colors, independent of the theme.
-- **Options**: the 3-second get-ready countdown, vibration (Android only; iPhones don't let websites vibrate), with an extra switch **Pulse through the whole breath**: one pulse a second, longer and stronger as you breathe in, double and softer as you breathe out, still while you hold, keeping the screen on during a session, and whether the time left stays visible during calm mode.
+- **Options**: the 3-second get-ready countdown, vibration (Android only; iPhones don't let websites vibrate), with an extra switch **Pulse through the whole breath**: one pulse a second, longer and stronger as you breathe in, double and softer as you breathe out, still while you hold, keeping the screen on during a session, whether the time left stays visible during calm mode, the **nose or mouth** hint, and the **soft light** that breathes with you.
 - **About**: what the app is, and the sound credits.
 
 ## Reminders
@@ -148,7 +149,8 @@ It can come back later if you miss it.
 | `index.html` | The page structure: the screen, the buttons, the panels. |
 | `css/style.css` | The look: colours, themes, sizes, layout. |
 | `js/programs.js` | The techniques (texts and settings), custom patterns, the timing of each step, and the shape each pattern makes. |
-| `js/visual.js` | Draws the shape view and the wave view. |
+| `js/visual.js` | Draws the four views (shape, wave, sunset, bloom), the soft light behind them, and the small rhythm lines in the technique list. |
+| `js/figure.js` | The person breathing at the top of each technique's page (lungs, diaphragm, belly, air at the nose or mouth). |
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
 | `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |

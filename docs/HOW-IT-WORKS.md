@@ -8,7 +8,8 @@ css/style.css         themes and layout
 js/i18n.js            all text: English, Hebrew, Russian     (global: I18n)
 js/audio.js           the sound engine                       (global: Sound)
 js/programs.js        techniques, step timeline, shapes      (global: Programs)
-js/visual.js          draws the shape and wave views          (global: Visual)
+js/visual.js          draws the four views: shape, wave, sunset, bloom (global: Visual)
+js/figure.js          the breathing person on a technique's page (global: Figure)
 js/reminders.js       calendar reminders (Google link, .ics)  (global: Reminders)
 js/stats.js           practice history and the Breath journal page  (global: Stats)
 js/research.js        studies for the Learn page (owner-supplied) (global: Research)
@@ -58,7 +59,18 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 ## js/visual.js (`Visual`)
 - `drawShape(ctx, box, shape, activeEdge, dot, trail)` draws the shape and the dot with a soft fading trail. `shapePoint(step, progress, box)` gives the dot's position.
 - `drawWave(ctx, box, levelAt, t, windowSecs)` draws the scrolling curve. The dot stays 30% from the left, so the part to its right shows what's coming.
+- `drawSun(ctx, box, o)` draws the sunset view: the sun's height follows the lung level (`o.level`, from `waveLevel()`, so Wim Hof's wait gets the same gentle swells as the wave view). While holding, a ring around the sun fills up (`o.holdProg`); during Wim Hof's open-ended wait it spreads rings instead (`o.pulse`). `o.time` only moves the sea's shimmer (it is 0 with "reduce motion"). Stars and a crescent moon appear only in dark themes (`darkTheme()` checks whether the text colour is light). Every edge is faded with `softStops()` so sky and sea melt into the page.
+- `drawBloom(ctx, box, o)` draws six see-through petals that gather when the lungs are empty and open as they fill. `o.holdMix` (0..1) blends them to the hold colour; `easeHoldTint()` in `app-session.js` glides it over half a second.
+- `drawGlow(ctx, box, level, strength)` is the soft light behind the shape and wave views (`settings.glow`). `drawRhythm(ctx, box, levelAt, secs)` draws the small line in the technique list.
 - Colours come from the theme's CSS variables (`--accent`, `--hold`, `--ball`…). `readColors()` refreshes them after a theme change.
+
+## js/figure.js (`Figure`)
+- `Figure.show(canvas, caption, settings, id)` starts the breathing person on a technique's page; `Figure.update(settings, id)` follows a new pace without starting over. It draws in a 200 × 160 design space (`bodyPath(c, b)` pushes the chest and belly forward as the lungs fill) and flips itself for Hebrew. The loop stops by itself once the page is hidden, and with "reduce motion" it shows one still picture.
+- `demoProgram(settings, id)` is the technique's own steps, shortened for Wim Hof (5 quick breaths and a 5-second hold). The technique list's rhythm lines use it too.
+
+## Nose or mouth (`step.air`)
+- `AIRWAYS` in `programs.js` says, per technique and step kind, whether to breathe through the nose or the mouth, only where that technique's own `steps` text says so. `build()` copies it onto each step as `step.air`.
+- `updateAirway(step)` in `app-session.js` shows the small face and "through your nose / mouth" under the countdown (`settings.airHint`). It only touches the page when the step changes, so the air animation (CSS, in `style.css`) isn't restarted every frame. `visualBox()` leaves 18 pixels more at the top when the technique has these hints.
 
 ## The app's six files
 The app used to be one long `js/app.js`. It is now six files, each about one area, that **load in order** (see the `<script>` tags at the end of `index.html`) and share their names with each other: there is no wrapper around them, so a function in `app-menu.js` can call one in `app-session.js` directly. Two rules follow, and `node tests/check.mjs` checks both:
@@ -86,7 +98,7 @@ The app used to be one long `js/app.js`. It is now six files, each about one are
 | Sounds button | The speaker button in the top bar no longer toggles mute directly — it opens the Sounds fold (`openSheet('sheet-settings', 'sounds')`). Its icon still reflects `settings.muted` for an at-a-glance status. Mute itself is a prominent switch at the top of that fold (`#opt-mute-all` → `settings.muted` → `Sound.setMuted()`). |
 | Breathing sheet | The Techniques tab is a list leading to a detail page (`showTechnique`, controls built by `renderTechControls`). The Custom tab is the steppers plus a live shape preview (`renderCustom`, `drawPreview`). |
 | Updates | The page looks for a new version when it comes back on screen and every hour (`registration.update()`), and reloads once when one takes over, only while idle (`reloadIfIdle`). |
-| Theme and view | `settings.theme`; the moon/sun button in the top bar switches between the last light and the last dark theme (`lastLight`, `lastDark`). The two small buttons under the visual set `settings.visual` (shape or wave). |
+| Theme and view | `settings.theme`; the moon/sun button in the top bar switches between the last light and the last dark theme (`lastLight`, `lastDark`). The four small buttons under the visual set `settings.visual` (`VISUALS`: shape, wave, sun, bloom; anything else falls back to shape on load). |
 | Wim Hof safety check (`#safety`) | `openWimhof()` asks the safety question until it has been answered "none apply" `SAFETY_ASKS` (3) times. "One applies" sets `settings.wimhofCheck.blocked`, which greys the row out; tapping it shows an "ask me again" link (`askSafety()`). Closing without answering doesn't count. |
 | Wake lock, vibration, calm mode | As the names say. Switching apps pauses the session, because a web page can't keep accurate time in the background. |
 
