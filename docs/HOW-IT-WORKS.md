@@ -189,3 +189,10 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - **Change cue notes:** `BOWL_NOTES` / `CHIME_NOTES` in `js/audio.js`.
 - **Change calm-mode delay:** `ZEN_DELAY` in `js/app-settings.js`.
 - **After any change:** run `node tools/bump-version.mjs` (it raises `CACHE_VERSION` in `service-worker.js` by one), so phones that installed the app pick up the new version. Then run `node tests/check.mjs`. GitHub runs the same checks on every change and on pull requests also complains if the version wasn't bumped.
+
+## Taking the breathing visuals out again
+The sunset and bloom views, the nose/mouth hint, the breathing figure, the soft glow and the smaller touches that came with them (the "Well done" sunset, the rhythm lines, the Custom tab's moving dot, the welcome dot, the play/pause turn) all arrived together in one pull request, "Breathing visuals". Two ways back:
+- **Remove just these, keep everything added later (recommended):** on GitHub open the project's **Pull requests** tab → **Closed** → "Breathing visuals" → the **Revert** button near the bottom → **Create pull request** → **Merge pull request**. GitHub makes a new change that takes out exactly what this pull request added. If later changes touched the same lines, GitHub says it can't revert automatically; then ask Claude to do it.
+- **Go back to the app exactly as it was before them:** the branch `restore-point-before-breathing-visuals` is a frozen copy from just before. Anything added after it would be lost, so use this only as a last resort, or to look at or compare the old version.
+
+Either way, run `node tools/bump-version.mjs` afterwards so installed phones pick up the change.
