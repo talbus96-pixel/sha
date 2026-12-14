@@ -153,9 +153,22 @@
                 <div><span id="done-breaths">0</span><small data-i18n="done.breaths">breaths</small></div>
             </div>
             <div class="complete-extra" id="done-extra" hidden></div>
+            <p class="done-note" id="done-note" hidden></p>
             <figure class="quote" id="done-quote"><blockquote></blockquote><figcaption></figcaption></figure>
             <button class="primary-btn" id="btn-done" data-i18n="done.button">Done</button>
             <button class="done-save" id="btn-done-save" hidden></button>
+        </div>
+    </div>
+
+    <!-- Opened from a reminder: the chosen practice, one tap to start (see "js/reminders.js" in docs/HOW-IT-WORKS.md) -->
+    <div class="complete welcome reminder-start" id="reminder-start" role="dialog" aria-modal="true" aria-labelledby="rs-name" hidden>
+        <div class="complete-card welcome-card">
+            <div class="complete-title" id="rs-name"></div>
+            <button class="rs-go" id="btn-rs-start"><svg aria-hidden="true"><use href="#i-play"/></svg><span id="rs-start-label"></span></button>
+            <button class="quiet-btn rs-longer" id="btn-rs-longer"></button>
+            <div class="welcome-more">
+                <button class="quiet-btn" id="btn-rs-skip" data-i18n="rs.notNow">Not now</button>
+            </div>
         </div>
     </div>
 
@@ -483,6 +496,14 @@
                             <button data-value="daily" data-i18n="days.daily">Every day</button>
                             <button data-value="sunthu" data-i18n="days.sunthu">Sun–Thu</button>
                             <button data-value="weekdays" data-i18n="days.weekdays">Mon–Fri</button>
+                        </div>
+                        <h3 class="section-title" data-i18n="reminders.what">What to practise</h3>
+                        <div id="reminder-practice"></div>
+                        <h3 class="section-title" data-i18n="reminders.length">Length</h3>
+                        <div class="segmented" id="reminder-length">
+                            <button data-value="1"></button>
+                            <button data-value="2"></button>
+                            <button data-value="3"></button>
                         </div>
                         <h3 class="section-title" data-i18n="reminders.push">Notifications from Sha</h3>
                         <label class="toggle-row">

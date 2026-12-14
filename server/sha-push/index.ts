@@ -3,7 +3,7 @@
 // Sha's own "sha" schema there: it never reads or writes any of Ken's tables.
 //
 // POST { action: 'public-key' }                      → the key a phone needs to subscribe
-// POST { action: 'subscribe', subscription, times, days, tz, title, body, url }
+// POST { action: 'subscribe', subscription, times, anchors, days, tz, title, body, lines, action, url }
 //                                                    → save (or update) this phone's reminders
 // POST { action: 'unsubscribe', endpoint }           → forget this phone
 // POST { action: 'test', endpoint }                  → one test notification to that phone
@@ -59,7 +59,16 @@ async function subscribe(b: Record<string, unknown>) {
   const endpoint = sub?.endpoint
   if (!endpoint || !/^https:\/\//.test(endpoint) || endpoint.length > 1000 || !sub?.keys?.p256dh || !sub?.keys?.auth)
     return json({ error: 'bad subscription' }, 400)
-  const times = Array.isArray(b.times) ? [...new Set(b.times.filter(isTime))].slice(0, 4) : []
+  // times and their optional anchors ("After coffee") travel as two lists in the same order
+  const rawAnchors = Array.isArray(b.anchors) ? b.anchors : []
+  const pairs = new Map<string, string>()
+  ;(Array.isArray(b.times) ? b.times : []).forEach((t: unknown, i: number) => {
+    if (isTime(t) && !pairs.has(t as string) && pairs.size < 4) pairs.set(t as string, text(rawAnchors[i], 24).trim())
+  })
+  const times = [...pairs.keys()]
+  const anchors = [...pairs.values()]
+  const lines = (Array.isArray(b.lines) ? b.lines : []).map((l: unknown) => text(l, 160)).filter(Boolean).slice(0, 8)
+  const action = text(b.action, 30)
   const days = DAYS.includes(b.days as string) ? (b.days as string) : 'daily'
   let tz = text(b.tz, 64) || 'UTC'
   const [known] = await sql`select exists (select 1 from pg_timezone_names where name = ${tz}) as ok`
@@ -69,13 +78,32 @@ async function subscribe(b: Record<string, unknown>) {
   const url = /^https:\/\//.test(text(b.url, 500)) ? text(b.url, 500) : '/'
   // last_slot starts at "now", so a time that already passed today isn't sent late.
   await sql`
-    insert into sha.subscriptions (endpoint, p256dh, auth, times, days, tz, title, body, url, last_slot)
-    values (${endpoint}, ${sub.keys.p256dh}, ${sub.keys.auth}, ${times}, ${days}, ${tz}, ${title}, ${body}, ${url}, sha.now_slot(${tz}))
+    insert into sha.subscriptions (endpoint, p256dh, auth, times, anchors, days, tz, title, body, lines, action, url, last_slot)
+    values (${endpoint}, ${sub.keys.p256dh}, ${sub.keys.auth}, ${times}, ${anchors}, ${days}, ${tz}, ${title}, ${body},
+            ${lines}, ${action}, ${url}, sha.now_slot(${tz}))
     on conflict (endpoint) do update set
-      p256dh = excluded.p256dh, auth = excluded.auth, times = excluded.times, days = excluded.days,
-      tz = excluded.tz, title = excluded.title, body = excluded.body, url = excluded.url,
+      p256dh = excluded.p256dh, auth = excluded.auth, times = excluded.times, anchors = excluded.anchors,
+      days = excluded.days, tz = excluded.tz, title = excluded.title, body = excluded.body,
+      lines = excluded.lines, action = excluded.action, url = excluded.url,
       last_slot = greatest(sha.subscriptions.last_slot, excluded.last_slot), updated_at = now()`
   return json({ ok: true })
+}
+
+interface Row {
+  endpoint: string; p256dh: string; auth: string; title: string; body: string; url: string
+  times?: string[]; lines?: string[]; anchors?: string[]; action?: string
+}
+
+/** The notification for one reminder time: "{anchor} · {line}". The line rotates by day and time,
+ * so the same time doesn't show the same line two days running. slot: '2026-12-14T09:00' (local). */
+function message(s: Row, slot: string) {
+  const time = slot.slice(11, 16)
+  const i = Math.max(0, (s.times ?? []).indexOf(time))
+  const day = Math.floor(Date.parse(slot.slice(0, 10) + 'T00:00:00Z') / 86400000)
+  const lines = s.lines?.length ? s.lines : [s.body]
+  const line = lines[(((day + i) % lines.length) + lines.length) % lines.length]
+  const anchor = s.anchors?.[i] ?? ''
+  return { title: s.title, body: anchor ? `${anchor} · ${line}` : line, url: s.url, tag: 'sha-reminder', action: s.action || undefined }
 }
 
 /** Sends one notification; forgets the phone if its push service says it's gone. */
@@ -101,17 +129,19 @@ async function sendDue(req: Request) {
   await ensureVapid()
   const due = await sql`select * from sha.claim_due()`
   const results = await Promise.all(
-    due.map((s) => push(s as never, { title: s.title, body: s.body, url: s.url, tag: 'sha-reminder' })),
+    due.map((s) => push(s as never, message(s as unknown as Row, s.slot))),
   )
   return json({ due: due.length, sent: results.filter(Boolean).length })
 }
 
 async function test(b: Record<string, unknown>) {
   const endpoint = text(b.endpoint, 1000)
-  const [s] = await sql`select endpoint, p256dh, auth, title, body, url from sha.subscriptions where endpoint = ${endpoint}`
+  const [s] = await sql`select *, sha.now_slot(tz) as now from sha.subscriptions where endpoint = ${endpoint}`
   if (!s) return json({ error: 'not found' }, 404)
   await ensureVapid()
-  const sent = await push(s as never, { title: s.title, body: s.body, url: s.url, tag: 'sha-test' })
+  // as the first time's reminder would look today
+  const first = (s.times as string[])[0] ?? '00:00'
+  const sent = await push(s as never, { ...message(s as unknown as Row, `${String(s.now).slice(0, 10)}T${first}`), tag: 'sha-test' })
   return json({ sent })
 }
 

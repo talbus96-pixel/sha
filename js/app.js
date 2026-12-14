@@ -114,8 +114,72 @@ applyZenShowTime();
 updateChip();
 drawIdle();
 
+// ---------- opened from a reminder: one tap to start ----------
+// The notification (or calendar event) opens the app with ?r=1, or ?r=go from the notification's
+// "Start" button. Instead of the menu, a card offers the chosen practice: Start, or a longer version.
+let reminderPick = null;   // { p: the practice, minutes, longer }
+
+function showReminderStart() {
+    if (session.state !== 'idle' || Notice.isOpen()) return false;   // never interrupt a practice
+    closeSheet();
+    $('complete').hidden = true;
+    $('welcome').hidden = true;
+    const p = reminderChoice();
+    const minutes = reminderLength();
+    const longer = p.minutes > minutes ? p.minutes : 5;
+    reminderPick = { p, minutes, longer };
+    $('rs-name').textContent = describePractice(p).name;
+    $('rs-start-label').textContent = t('rs.startMin', { n: minutes });
+    $('btn-rs-longer').textContent = t('rs.longer', { n: longer });
+    $('reminder-start').hidden = false;
+    return true;
+}
+
+function startFromReminder(minutes) {
+    $('reminder-start').hidden = true;
+    const { p } = reminderPick;
+    applyPractice(p);
+    settings.technique = p.tech;
+    breathingTab = 'techniques';
+    saveSettings();
+    rebuildProgram();
+    start({ minutes, fromReminder: true });   // this length for this practice only; the usual one is left alone
+}
+
+// The notification's own "Start" button: start at once if the phone lets sound play without a
+// tap here (an installed app on Android usually does); otherwise the card waits for one tap.
+function reminderGo() {
+    if (!showReminderStart()) return;
+    let ctx = null;
+    try { ctx = Sound.ensure(); } catch (e) {}
+    setTimeout(() => {
+        if (ctx && ctx.state === 'running' && !$('reminder-start').hidden) startFromReminder(reminderPick.minutes);
+    }, 300);
+}
+
+$('btn-rs-start').addEventListener('click', () => startFromReminder(reminderPick.minutes));
+$('btn-rs-longer').addEventListener('click', () => startFromReminder(reminderPick.longer));
+$('btn-rs-skip').addEventListener('click', () => { $('reminder-start').hidden = true; });
+$('reminder-start').addEventListener('click', e => { if (e.target === $('reminder-start')) $('reminder-start').hidden = true; });
+
+// The app was already open when the notification was tapped: the service worker tells it.
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.addEventListener('message', e => {
+        if (e.data && e.data.type === 'sha-reminder') e.data.go ? reminderGo() : showReminderStart();
+    });
+}
+
+// Opened from a reminder? Read the flag, then take it out of the address so a reload doesn't repeat it.
+const reminderFlag = new URLSearchParams(location.search).get('r');
+if (reminderFlag) {
+    const url = new URL(location.href);
+    url.searchParams.delete('r');
+    try { history.replaceState(null, '', url.pathname + url.search + url.hash); } catch (e) {}
+    setTimeout(reminderFlag === 'go' ? reminderGo : showReminderStart, 300);
+}
+
 // First time here: a short welcome with one instruction and a one-minute practice. The full tour is one tap away.
-if (firstVisit) {
+if (firstVisit && !reminderFlag) {
     saveSettings();
     setTimeout(showWelcome, 700);
 }
@@ -126,7 +190,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     // going on: not mid-session, with no panel, tour or "Well done" card open.
     const hadVersion = !!navigator.serviceWorker.controller;
     let updateReady = false, reloaded = false;
-    const idle = () => !sessionActive() && !currentSheet && $('complete').hidden && $('welcome').hidden && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
+    const idle = () => !sessionActive() && !currentSheet && $('complete').hidden && $('welcome').hidden && $('reminder-start').hidden && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
     const reloadIfIdle = () => {
         if (updateReady && !reloaded && idle()) {
             reloaded = true;

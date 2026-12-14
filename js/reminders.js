@@ -6,7 +6,11 @@ const Reminders = (() => {
     // days setting → calendar weekdays (null = every day)
     const DAYS = { daily: null, sunthu: 'SU,MO,TU,WE,TH', weekdays: 'MO,TU,WE,TH,FR' };
     const SKIP = { daily: [], sunthu: [5, 6], weekdays: [0, 6] }; // JavaScript day numbers: 0 = Sunday
-    const title = () => I18n.t('event.title');
+    // What the reminders say, set by the app (reminderInfo() in app-menu.js): the practice and
+    // its length as the title, the rotating lines, each time's optional anchor, the "Start" label.
+    let info = null;
+    function configure(next) { info = next; }
+    const title = () => (info && info.title) || I18n.t('event.title');
 
     // Where tapping the reminder should lead: this site when hosted, otherwise the public copy.
     function appUrl() {
@@ -37,8 +41,11 @@ const Reminders = (() => {
         return DAYS[days] ? `FREQ=WEEKLY;BYDAY=${DAYS[days]}` : 'FREQ=DAILY';
     }
 
+    // Opening the app from a reminder shows the start card ("?r=1").
+    const startUrl = () => appUrl() + '?r=1';
+
     function details(minutes) {
-        return I18n.t('event.details', { min: minutes || 5, url: appUrl() });
+        return I18n.t('event.details', { min: minutes || 5, url: startUrl() });
     }
 
     function googleLink(time, days, minutes) {
@@ -70,7 +77,7 @@ const Reminders = (() => {
                 `RRULE:${rule(days)}`,
                 `SUMMARY:${title()}`,
                 `DESCRIPTION:${details(minutes).replace(/[,;]/g, '\\$&')}`,
-                `URL:${appUrl()}`,
+                `URL:${startUrl()}`,
                 'BEGIN:VALARM',
                 'ACTION:DISPLAY',
                 `DESCRIPTION:${title()}`,
@@ -167,7 +174,8 @@ const Reminders = (() => {
         try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
         return {
             action: 'subscribe', subscription: sub.toJSON(), times, days, tz,
-            title: title(), body: I18n.t('push.body'), url: appUrl()
+            title: title(), body: info ? info.lines[0] : I18n.t('push.body'), url: startUrl(),
+            lines: info ? info.lines : [], anchors: info ? info.anchors : [], action: info ? info.action : ''
         };
     }
 
@@ -231,5 +239,5 @@ const Reminders = (() => {
         }
     }
 
-    return { googleLink, icsFile, downloadIcs, label, pushSupport, enablePush, disablePush, syncPush, testPush };
+    return { configure, googleLink, icsFile, downloadIcs, label, pushSupport, enablePush, disablePush, syncPush, testPush };
 })();

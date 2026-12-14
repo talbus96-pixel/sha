@@ -242,6 +242,7 @@ function start(opts) {
         state: settings.prepare ? 'prepare' : 'running',
         time: 0, clock: 0, prep: PREPARE_SECONDS, step: null, breaths: 0, holds: [], trail: [],
         limit: opts && opts.minutes != null ? opts.minutes : null,
+        fromReminder: !!(opts && opts.fromReminder),   // started from a reminder: the Well done card adds a kind word
         startedAt: Date.now()
     });
     settings.lastPractice = snapshotPractice(settings.technique, sessionMinutes());
@@ -293,7 +294,7 @@ function afterResume() {
 
 function stopSession(completed) {
     const wasActive = session.state !== 'idle';
-    const { time, breaths, holds, startedAt } = session;
+    const { time, breaths, holds, startedAt, fromReminder } = session;
     session.state = 'idle';
     session.step = null;
     updateNoticeLink();
@@ -318,6 +319,8 @@ function stopSession(completed) {
         extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
         refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
         Notice.fillQuote($('done-quote'));
+        $('done-note').hidden = !fromReminder;
+        if (fromReminder) $('done-note').textContent = t('rs.after.' + (1 + Math.floor(Math.random() * 5)));
         $('complete').hidden = false;
     }
 }

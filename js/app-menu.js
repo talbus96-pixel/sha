@@ -333,17 +333,48 @@ function setLanguage(code) {
 // ---------- reminders sheet ----------
 
 const MAX_REMINDERS = 4;
-const reminderMinutes = () => (settings.technique === 'wimhof' ? 10 : settings.minutes || 5);
+const REMINDER_TECHS = ['sigh', 'box', 'coherent', 'windDown'];   // no Wim Hof: long holds, and a reminder can come anywhere
+const REMINDER_LENGTHS = [1, 2, 3];                                // short on purpose: the "minimum version" of the habit
+const reminderLength = () => (REMINDER_LENGTHS.includes(settings.reminders.length) ? settings.reminders.length : 2);
+const reminderMinutes = reminderLength;   // the calendar events last as long as the practice
+
+// The practice a reminder offers: a method (with its current pace and sounds) or one of "My practices".
+// If that saved practice was removed since, it quietly goes back to cyclic sighing.
+function reminderChoice() {
+    const r = settings.reminders;
+    if (r.practice && typeof r.practice === 'object') {
+        const kept = settings.practices.find(q => samePractice(q, r.practice) && q.tech !== 'wimhof');
+        if (kept) return kept;
+        r.practice = 'sigh';
+        saveSettings();
+    }
+    if (!REMINDER_TECHS.includes(r.practice)) r.practice = 'sigh';
+    return snapshotPractice(r.practice, settings.minutes);
+}
+
+// What the notification and the calendar say, in the current language.
+function reminderInfo() {
+    const r = settings.reminders;
+    return {
+        title: `${describePractice(reminderChoice()).name} · ${t('practice.minutes', { n: reminderLength() })}`,
+        lines: [1, 2, 3, 4, 5].map(n => t('rs.line.' + n)),
+        anchors: r.times.map((_, i) => (r.anchors[i] || '').trim()),
+        action: t('rs.start')
+    };
+}
 
 function renderReminders() {
     const r = settings.reminders;
+    if (!Array.isArray(r.anchors)) r.anchors = [];
+    while (r.anchors.length < r.times.length) r.anchors.push('');
+    r.anchors.length = r.times.length;
     const list = $('reminder-times');
     list.innerHTML = '';
     r.times.forEach((time, i) => {
-        const row = document.createElement('div');
-        row.className = 'time-row';
-        row.innerHTML = `<input type="time" aria-label="${t('aria.reminderTime')}"><button class="icon-btn" aria-label="${t('aria.removeTime')}"><svg><use href="#i-close"/></svg></button>`;
-        const input = row.querySelector('input');
+        const item = document.createElement('div');
+        item.className = 'time-item';
+        item.innerHTML = `<div class="time-row"><input type="time" aria-label="${t('aria.reminderTime')}"><button class="icon-btn" aria-label="${t('aria.removeTime')}"><svg><use href="#i-close"/></svg></button></div><input type="text" class="anchor-input" maxlength="24" enterkeyhint="done">`;
+        const input = item.querySelector('input[type="time"]');
         input.value = time;
         input.addEventListener('change', () => {
             if (!input.value) return;
@@ -351,21 +382,37 @@ function renderReminders() {
             saveSettings();
             renderReminders();
         });
-        const remove = row.querySelector('button');
+        const anchor = item.querySelector('.anchor-input');
+        anchor.value = r.anchors[i];
+        anchor.placeholder = t('reminders.anchorHint');
+        anchor.setAttribute('aria-label', t('reminders.anchorLabel', { time: Reminders.label(time) }));
+        anchor.addEventListener('input', () => {
+            r.anchors[i] = anchor.value;
+            saveSettings();
+            renderPush();
+        });
+        const remove = item.querySelector('button');
         remove.hidden = r.times.length === 1;
         remove.addEventListener('click', () => {
             r.times.splice(i, 1);
+            r.anchors.splice(i, 1);
             saveSettings();
             renderReminders();
         });
-        list.appendChild(row);
+        list.appendChild(item);
     });
     $('btn-add-time').hidden = r.times.length >= MAX_REMINDERS;
 
     document.querySelectorAll('#reminder-days button').forEach(b => {
         b.classList.toggle('selected', b.dataset.value === r.days);
     });
+    renderReminderPractice();
+    document.querySelectorAll('#reminder-length button').forEach(b => {
+        b.textContent = t('practice.minutes', { n: b.dataset.value });
+        b.classList.toggle('selected', Number(b.dataset.value) === reminderLength());
+    });
 
+    Reminders.configure(reminderInfo());
     const links = $('google-links');
     links.innerHTML = '';
     r.times.forEach(time => {
@@ -380,6 +427,73 @@ function renderReminders() {
     renderPush();
     updateSummaries();
 }
+
+// "What to practise": the four methods, then the saved practices (not Wim Hof).
+function renderReminderPractice() {
+    const box = $('reminder-practice');
+    const current = reminderChoice();
+    const r = settings.reminders;
+    box.innerHTML = '';
+    const row = (items, title) => {
+        if (!items.length) return;
+        if (title) {
+            const h = document.createElement('div');
+            h.className = 'chip-label';
+            h.textContent = title;
+            box.appendChild(h);
+        }
+        const wrap = document.createElement('div');
+        wrap.className = 'chip-row';
+        items.forEach(({ label, value, selected }) => {
+            const b = document.createElement('button');
+            b.className = 'chip' + (selected ? ' selected' : '');
+            b.textContent = label;
+            b.setAttribute('aria-pressed', selected ? 'true' : 'false');
+            b.addEventListener('click', () => {
+                r.practice = typeof value === 'object' ? JSON.parse(JSON.stringify(value)) : value;
+                saveSettings();
+                renderReminders();
+            });
+            wrap.appendChild(b);
+        });
+        box.appendChild(wrap);
+    };
+    row(REMINDER_TECHS.map(id => ({ label: Programs.text(id, 'name'), value: id, selected: r.practice === id })));
+    row(settings.practices.filter(p => p.tech !== 'wimhof').map(p => ({
+        label: describePractice(p).name, value: p, selected: typeof r.practice === 'object' && samePractice(p, current)
+    })), t('practice.title'));
+}
+
+document.querySelectorAll('#reminder-length button').forEach(b => {
+    b.addEventListener('click', () => {
+        settings.reminders.length = Number(b.dataset.value);
+        saveSettings();
+        renderReminders();
+    });
+});
+
+$('btn-add-time').addEventListener('click', () => {
+    const r = settings.reminders;
+    // suggest a time a few hours after the last one
+    const [h, m] = r.times[r.times.length - 1].split(':').map(Number);
+    r.times.push(`${String((h + 4) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
+    r.anchors.push('');
+    saveSettings();
+    renderReminders();
+});
+
+document.querySelectorAll('#reminder-days button').forEach(b => {
+    b.addEventListener('click', () => {
+        settings.reminders.days = b.dataset.value;
+        saveSettings();
+        renderReminders();
+    });
+});
+
+$('btn-ics').addEventListener('click', () => {
+    const r = settings.reminders;
+    Reminders.downloadIcs(r.times, r.days, reminderMinutes());
+});
 
 // Notifications from Sha: the switch, a line saying how it went, and the test button.
 let pushNote = null;   // a message key shown under the switch, e.g. 'reminders.pushDenied'
@@ -396,6 +510,7 @@ function renderPush() {
     $('push-status').hidden = !note;
     if (note) $('push-status').textContent = t(note);
     $('btn-push-test').hidden = !r.push;
+    Reminders.configure(reminderInfo());
     if (r.push) Reminders.syncPush(r.times, r.days);
 }
 
@@ -426,24 +541,3 @@ $('btn-push-test').addEventListener('click', async () => {
     renderPush();
 });
 
-$('btn-add-time').addEventListener('click', () => {
-    const r = settings.reminders;
-    // suggest a time a few hours after the last one
-    const [h, m] = r.times[r.times.length - 1].split(':').map(Number);
-    r.times.push(`${String((h + 4) % 24).padStart(2, '0')}:${String(m).padStart(2, '0')}`);
-    saveSettings();
-    renderReminders();
-});
-
-document.querySelectorAll('#reminder-days button').forEach(b => {
-    b.addEventListener('click', () => {
-        settings.reminders.days = b.dataset.value;
-        saveSettings();
-        renderReminders();
-    });
-});
-
-$('btn-ics').addEventListener('click', () => {
-    const r = settings.reminders;
-    Reminders.downloadIcs(r.times, r.days, reminderMinutes());
-});

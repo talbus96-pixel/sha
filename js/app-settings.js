@@ -58,7 +58,10 @@ const DEFAULTS = {
     airHint: true,        // a small "through your nose / mouth" hint under the countdown, where the technique says so
     glow: true,           // a soft light behind the shape and wave views that swells as you breathe in
     ambientPlaying: false, // "Keep playing in the background": ambience plays even without a session
-    reminders: { times: ['09:00'], days: 'daily', push: false },  // days: daily | sunthu | weekdays (Mon–Fri); push: notifications from Sha's server
+    // days: daily | sunthu | weekdays (Mon–Fri); push: notifications from Sha's server;
+    // anchors: an optional moment for each time ("After coffee"), same order as times;
+    // practice: what a reminder offers, a method id or a saved practice (a copy); length: its minutes (1–3)
+    reminders: { times: ['09:00'], days: 'daily', push: false, anchors: [''], practice: 'sigh', length: 2 },
     lang: I18n.detect(),
     muted: false,
     wimhofCheck: { ok: 0, blocked: false },  // safety question: times answered "none apply", or locked

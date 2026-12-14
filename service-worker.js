@@ -70,27 +70,36 @@ self.addEventListener('fetch', (event) => {
     );
 });
 
-// A breathing reminder arrived from Sha's server (see server/README.md): show it.
+// A breathing reminder arrived from Sha's server (see server/README.md): show it, with a
+// "Start" button where the phone supports buttons on notifications (Android).
 self.addEventListener('push', (event) => {
     let data = {};
     try { data = event.data ? event.data.json() : {}; } catch (e) {}
-    event.waitUntil(self.registration.showNotification(data.title || 'Sha', {
+    const options = {
         body: data.body || '',
         icon: './icons/sha-192.png',
-        tag: data.tag || 'sha-reminder',
-        data: { url: data.url || './' }
-    }));
+        tag: data.tag || 'sha-reminder',   // a new reminder replaces an old one still on the screen
+        data: { url: data.url || './?r=1' }
+    };
+    if (data.action) options.actions = [{ action: 'start', title: data.action }];
+    event.waitUntil(self.registration.showNotification(data.title || 'Sha', options));
 });
 
-// Tapping the notification: bring an open Sha to the front, or open it.
+// Tapping the notification opens the start card (?r=1); its "Start" button starts at once (?r=go).
+// If Sha is already open, it's brought to the front and told to show the card.
 self.addEventListener('notificationclick', (event) => {
     event.notification.close();
+    const go = event.action === 'start';
     const scope = self.registration.scope;
-    const target = new URL((event.notification.data && event.notification.data.url) || './', scope).href;
+    let target = new URL((event.notification.data && event.notification.data.url) || './', scope);
+    if (!target.href.startsWith(scope)) target = new URL('./', scope);
+    target.searchParams.set('r', go ? 'go' : '1');
     event.waitUntil(
         self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
             const open = list.find(c => c.url.startsWith(scope));
-            return open ? open.focus() : self.clients.openWindow(target.startsWith(scope) ? target : scope);
+            if (!open) return self.clients.openWindow(target.href);
+            open.postMessage({ type: 'sha-reminder', go });
+            return open.focus();
         })
     );
 });

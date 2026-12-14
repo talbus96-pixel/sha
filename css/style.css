@@ -1118,6 +1118,34 @@ input[type="range"]::-moz-range-thumb {
 }
 .time-row .icon-btn { width: 40px; height: 40px; }
 .time-row .icon-btn svg { width: 20px; height: 20px; }
+.time-item { display: flex; flex-direction: column; gap: 4px; }
+.anchor-input {
+    font: inherit;
+    font-size: 0.88rem;
+    color: var(--text);
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--surface);
+    padding: 6px 16px 8px;
+    margin-bottom: 6px;
+}
+.anchor-input::placeholder { color: var(--muted); opacity: 0.8; }
+.anchor-input:focus { outline: none; border-bottom-color: var(--accent); }
+
+/* Reminders: what to practise (chips) */
+#reminder-practice .chip-row { margin-top: 8px; }
+.chip-label { margin-top: 12px; font-size: 0.8rem; color: var(--muted); }
+
+/* The card a reminder opens: the practice's name, one big round Start, a longer option, Not now */
+.reminder-start .complete-title { margin-bottom: 22px; }
+.rs-go { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 0 auto; font-weight: 500; color: var(--text); }
+.rs-go svg {
+    width: 96px; height: 96px; padding: 30px 26px 30px 34px; box-sizing: border-box;
+    border-radius: 50%; background: var(--accent); color: var(--on-accent);
+    box-shadow: 0 0 0 10px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.rs-longer { display: block; margin: 10px auto 0; }
+.done-note { margin: -10px 0 20px; font-size: 0.92rem; color: var(--text); line-height: 1.5; }
 
 .calendar-actions { display: flex; flex-direction: column; gap: 8px; margin-bottom: 8px; }
 .secondary-btn {

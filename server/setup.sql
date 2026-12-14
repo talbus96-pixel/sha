@@ -18,11 +18,17 @@ create table if not exists sha.subscriptions (
     title      text not null,                   -- notification text, in the phone's language
     body       text not null,
     url        text not null,                   -- where tapping the notification leads
+    lines      text[] not null default '{}',    -- rotating second lines, in the phone's language
+    anchors    text[] not null default '{}',    -- optional moment for each time ("After coffee"), same order as times
+    action     text not null default '',        -- label of the notification's "Start" button
     last_slot  text,                            -- last reminder sent, e.g. 2026-12-14T09:00 (local)
     created_at timestamptz not null default now(),
     updated_at timestamptz not null default now()
 );
 alter table sha.subscriptions enable row level security;
+alter table sha.subscriptions add column if not exists lines text[] not null default '{}';
+alter table sha.subscriptions add column if not exists anchors text[] not null default '{}';
+alter table sha.subscriptions add column if not exists action text not null default '';
 
 -- Sha's own keys (push keys, timer password). Separate from Ken's.
 create table if not exists sha.secrets (key text primary key, value text not null);
@@ -59,12 +65,15 @@ exception when others then
 end $$;
 
 -- Marks every due phone as sent and hands them to the function, so nobody gets a reminder twice.
-create or replace function sha.claim_due()
-returns table (endpoint text, p256dh text, auth text, title text, body text, url text)
+-- slot (e.g. '2026-12-14T09:00') tells the function which time it is, for its anchor and line.
+drop function if exists sha.claim_due();
+create function sha.claim_due()
+returns table (endpoint text, p256dh text, auth text, title text, body text, url text,
+               slot text, times text[], lines text[], anchors text[], action text)
 language sql set search_path = '' as $$
     update sha.subscriptions s set last_slot = sha.due_slot(s)
     where sha.due_slot(s) is not null
-    returning s.endpoint, s.p256dh, s.auth, s.title, s.body, s.url
+    returning s.endpoint, s.p256dh, s.auth, s.title, s.body, s.url, s.last_slot, s.times, s.lines, s.anchors, s.action
 $$;
 
 -- The phone's current local minute, used when it subscribes so earlier times today aren't sent late.

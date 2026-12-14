@@ -152,10 +152,11 @@ document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         if (Notice.isOpen()) Notice.close();
         else if (!$('welcome').hidden) $('welcome').hidden = true;
+        else if (!$('reminder-start').hidden) $('reminder-start').hidden = true;
         else if (!$('safety').hidden) closeSafety();
         else closeSheet();
     }
-    if (e.code === 'Space' && !currentSheet && $('complete').hidden && $('welcome').hidden && !Notice.isOpen()) {
+    if (e.code === 'Space' && !currentSheet && $('complete').hidden && $('welcome').hidden && $('reminder-start').hidden && !Notice.isOpen()) {
         e.preventDefault();
         if (session.step && session.step.open) endOpenHold();
         else playBtn.click();
