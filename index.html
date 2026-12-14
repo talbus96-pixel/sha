@@ -474,7 +474,7 @@
                         <svg class="fold-chev"><use href="#i-chevron"/></svg>
                     </button>
                     <div class="fold-body" hidden>
-                        <p class="hint" data-i18n="reminders.intro">Reminders are added to your phone’s calendar, so they reach you even when the app is closed. Tap one to come straight back here.</p>
+                        <p class="hint" data-i18n="reminders.intro">Choose times and days. Sha can send you a notification, or you can add the reminders to your phone’s calendar. Either way they reach you even when the app is closed.</p>
                         <h3 class="section-title" data-i18n="reminders.times">Times</h3>
                         <div class="reminder-times" id="reminder-times"></div>
                         <button class="chip" id="btn-add-time" data-i18n="reminders.add">+ Add a time</button>
@@ -484,7 +484,14 @@
                             <button data-value="sunthu" data-i18n="days.sunthu">Sun–Thu</button>
                             <button data-value="weekdays" data-i18n="days.weekdays">Mon–Fri</button>
                         </div>
-                        <h3 class="section-title" data-i18n="reminders.calendar">Add to your calendar</h3>
+                        <h3 class="section-title" data-i18n="reminders.push">Notifications from Sha</h3>
+                        <label class="toggle-row">
+                            <span data-i18n="reminders.pushToggle">Send me a notification at these times</span>
+                            <input type="checkbox" id="opt-push"><span class="switch"></span>
+                        </label>
+                        <p class="hint" id="push-status" hidden></p>
+                        <button class="secondary-btn" id="btn-push-test" hidden data-i18n="reminders.pushTest">Send a test notification</button>
+                        <h3 class="section-title" data-i18n="reminders.calendar">Or add to your calendar</h3>
                         <div class="calendar-actions" id="google-links"></div>
                         <button class="secondary-btn" id="btn-ics" data-i18n="reminders.ics">Apple, Samsung &amp; other calendars</button>
                         <p class="hint" data-i18n="reminders.hint">Google Calendar opens once per time. If the reminder alert comes early, change it to “At time of event”.</p>

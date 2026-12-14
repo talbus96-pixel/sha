@@ -10,7 +10,7 @@ js/audio.js           the sound engine                       (global: Sound)
 js/programs.js        techniques, step timeline, shapes      (global: Programs)
 js/visual.js          draws the four views: shape, wave, sunset, bloom (global: Visual)
 js/figure.js          the breathing person on a technique's page (global: Figure)
-js/reminders.js       calendar reminders (Google link, .ics)  (global: Reminders)
+js/reminders.js       reminders: calendar (Google link, .ics) and notifications  (global: Reminders)
 js/stats.js           practice history and the Breath journal page  (global: Stats)
 js/research.js        studies for the Learn page (owner-supplied) (global: Research)
 js/tour.js            the guided tour                         (global: Tour)
@@ -122,7 +122,8 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - Web pages can't schedule their own notifications while closed, so reminders become **repeating calendar events**.
 - `googleLink(time, days, minutes)` builds a Google Calendar "new event" link that repeats daily or on weekdays. `icsFile()` / `downloadIcs()` build one standard calendar file (.ics) holding every time, each with an alert at the start.
 - Times are written without a time zone ("floating"), so 9:00 means 9:00 wherever the phone is. The event links back to the app (the public site address when the page isn't hosted there).
-- Settings live in `settings.reminders` (`times`, `days`). The sheet is built in `renderReminders()` in `app-menu.js`.
+- Settings live in `settings.reminders` (`times`, `days`, `push`). The sheet is built in `renderReminders()` in `app-menu.js`.
+- **Notifications from Sha** (the switch above the calendar buttons) are the other way: real phone notifications sent by a small server function in Supabase. `pushSupport()`, `enablePush()`, `disablePush()`, `syncPush()` and `testPush()` in `reminders.js` talk to it; `renderPush()` in `app-menu.js` draws the switch and its message; the `push` and `notificationclick` handlers at the end of `service-worker.js` show the notification and open the app. Whenever the times, days or language change, `syncPush()` sends the new set (only if something differs). On iPhone this works only once Sha is added to the Home Screen. The server side, and how to remove it, is described in `server/README.md`.
 
 ## js/stats.js (`Stats`)
 - Each finished session (completed, or stopped after at least 30 seconds) is added to a log in `localStorage` (`breathe.history.v1`): time, technique, breaths, Wim Hof holds. Nothing leaves the phone. A session that's abandoned mid-way (the app is closed, not just backgrounded) is still logged the same way, via a `pagehide` listener in `app-session.js` — best effort, since no web page can catch every way a tab can die.

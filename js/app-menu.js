@@ -377,8 +377,54 @@ function renderReminders() {
         a.textContent = r.times.length > 1 ? t('reminders.googleAt', { time: Reminders.label(time) }) : t('reminders.google');
         links.appendChild(a);
     });
+    renderPush();
     updateSummaries();
 }
+
+// Notifications from Sha: the switch, a line saying how it went, and the test button.
+let pushNote = null;   // a message key shown under the switch, e.g. 'reminders.pushDenied'
+function renderPush() {
+    const r = settings.reminders;
+    const support = Reminders.pushSupport();
+    if (r.push && support !== 'ok') r.push = false;   // e.g. notifications were blocked in the phone's settings since
+    $('opt-push').checked = !!r.push;
+    let note = pushNote;
+    if (!note && support === 'ios') note = 'reminders.pushIos';
+    if (!note && support === 'denied') note = 'reminders.pushDenied';
+    if (!note && support === 'no') note = 'reminders.pushNo';
+    if (!note && r.push) note = 'reminders.pushOn';
+    $('push-status').hidden = !note;
+    if (note) $('push-status').textContent = t(note);
+    $('btn-push-test').hidden = !r.push;
+    if (r.push) Reminders.syncPush(r.times, r.days);
+}
+
+$('opt-push').addEventListener('change', async () => {
+    const r = settings.reminders;
+    const box = $('opt-push');
+    box.disabled = true;
+    pushNote = null;
+    if (box.checked) {
+        const result = await Reminders.enablePush(r.times, r.days);
+        r.push = result === 'on';
+        if (!r.push) pushNote = { ios: 'reminders.pushIos', denied: 'reminders.pushDenied', error: 'reminders.pushError' }[result] || 'reminders.pushNo';
+    } else {
+        r.push = false;
+        await Reminders.disablePush();
+    }
+    box.disabled = false;
+    saveSettings();
+    renderReminders();
+});
+
+$('btn-push-test').addEventListener('click', async () => {
+    const r = settings.reminders;
+    $('btn-push-test').disabled = true;
+    const sent = await Reminders.testPush(r.times, r.days);
+    $('btn-push-test').disabled = false;
+    pushNote = sent ? 'reminders.pushTestSent' : 'reminders.pushError';
+    renderPush();
+});
 
 $('btn-add-time').addEventListener('click', () => {
     const r = settings.reminders;
