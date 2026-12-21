@@ -100,22 +100,29 @@ check('index.html loads every script in js/', () => {
 
 // ---------- the gentle technique stays gentle ----------
 
-check("'rising' (shown to everyone) has no breath holds, no fast breathing and never fills the lungs completely", () => {
+check("'wake' (long breath in, short breath out) stays gentle: one steady rhythm, no holds, not fast, never completely full lungs", () => {
     const sandbox = { I18n: { t: k => k, has: () => false } };
     vm.createContext(sandbox);
     vm.runInContext(read('js/programs.js') + ';globalThis.P = Programs;', sandbox);
     const P = sandbox.P, p = [];
-    const paces = P.TECHNIQUES.rising.controls[0].options.map(o => o[0]);
+    const paces = P.TECHNIQUES.wake.controls[0].options.map(o => o[0]);
     for (const pace of [...paces, 'unknown']) {
-        const steps = P.build({ technique: 'rising', rising: { pace } }).cycle;
-        steps.forEach((s, i) => {
-            if (s.kind !== (i % 2 ? 'out' : 'in')) p.push(`${pace}: step ${i + 1} is '${s.kind}'; only in, out, in, out… is allowed`);
-            if (s.kind === 'in' && !(s.to < 1)) p.push(`${pace}: breath ${i / 2 + 1} fills the lungs completely`);
-            if (s.kind === 'out' && s.secs < steps[i - 1].secs) p.push(`${pace}: a breath out is shorter than its breath in`);
-            if (s.kind === 'out' && 60 / (s.secs + steps[i - 1].secs) > 8.01) p.push(`${pace}: faster than 8 breaths a minute`);
-        });
+        const steps = P.build({ technique: 'wake', wake: { pace } }).cycle;
+        if (steps.map(s => s.kind).join() !== 'in,out') { p.push(`${pace}: only one breath in and one breath out are allowed`); continue; }
+        const [i, o] = steps;
+        if (!(i.secs > o.secs)) p.push(`${pace}: the breath in should be the longer one`);
+        if (!(i.to < 1)) p.push(`${pace}: fills the lungs completely`);
+        if (60 / (i.secs + o.secs) > 10.01) p.push(`${pace}: faster than 10 breaths a minute`);
     }
     return p;
+});
+
+check("'nostril' goes in left, out right, in right, out left, with no holds", () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/programs.js') + ';globalThis.P = Programs;', sandbox);
+    const order = sandbox.P.build({ technique: 'nostril', nostril: { seconds: 4 } }).cycle.map(s => s.label).join();
+    return order === 'step.in.left,step.out.right,step.in.right,step.out.left' ? [] : [`the order is ${order}`];
 });
 
 check('every technique that holds the breath has a word of caution, in every language', () => {
@@ -124,7 +131,7 @@ check('every technique that holds the breath has a word of caution, in every lan
     vm.createContext(sandbox);
     vm.runInContext(src, sandbox);
     const P = sandbox.P, strings = loadStrings(), p = [];
-    const defaults = { sigh: {}, box: { count: 4 }, rising: {}, wimhof: { breaths: 30, rounds: 3 }, coherent: { seconds: 5 }, windDown: {} };
+    const defaults = { sigh: {}, box: { count: 4 }, nostril: { seconds: 4 }, wake: {}, wimhof: { breaths: 30, rounds: 3 }, coherent: { seconds: 5 }, windDown: {} };
     for (const id of Object.keys(P.TECHNIQUES)) {
         const prog = P.build({ ...defaults, technique: id });
         const holds = (prog.cycle || prog.list).some(s => s.kind === 'holdIn' || s.kind === 'holdOut');

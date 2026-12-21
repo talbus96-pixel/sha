@@ -71,14 +71,16 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 - It sits in a `<details>` (`#tech-figure-box`) that is closed each time a technique's page opens; opening it calls `Figure.show()`.
 
 ## js/access.js (`Access`): who can see Wim Hof
-- `techAllowed(id)` in `app-breathing.js` hides `wimhof` from the technique list and from My practices unless `Access.unlocked`. Everyone sees `rising` instead (approved people see both).
+- `techAllowed(id)` in `app-breathing.js` hides `wimhof` from the technique list and from My practices unless `Access.unlocked`.
 - An invitation is the approved email address signed with the owner's private key (ECDSA P-256, built into the browser). The app holds only the public key (`PUBLIC`), so it can check invitations but not make them. `#invite=<signature>` doesn't contain the address: the person types it, and `redeem()` checks that the two match. `#owner=<private key>` turns on the "Approve someone" part of the menu. What a phone keeps is in `localStorage` (`sha.access.v1`) and is checked again at every start (`init()`).
 - **Never commit the private key** (`tests/check.mjs` looks for it). If the owner's link leaks or is lost, make a new pair and replace `PUBLIC`; all earlier invitations then stop working and must be sent again.
 - **Taking an approval back:** run `await Access.revokedId('their@email')` in the browser's console and add the result to `REVOKED`. Only that scrambled form goes into the public code, not the address.
 - This controls what the app shows. It isn't secrecy: the code and its history are public.
 
-## The `rising` technique ("Deepen your breath")
-- `buildRising()` in `programs.js`: the safe stand-in for Wim Hof. What can make someone faint in Wim Hof is fast, heavy breathing followed by a long breath hold, so this one has neither. `tests/check.mjs` fails if anyone adds a hold, goes above 8 breaths a minute, makes a breath out shorter than its breath in, or fills the lungs completely. `peak` on a step says how full the lungs get.
+## Only documented breaths
+The owner's rule: the app only includes breaths that exist in popular or scientific literature; never invent one. An earlier technique, `rising`, was invented here and has been removed (only its name stays in `i18n.js`, for old journal entries).
+- `wake` (long breath in, short breath out, 2:1): yoga's "brahmana" breathing. The long-in, short-out rhythm was tested by Van Diest et al. 2014 (doi 10.1007/s10484-014-9253-x) and Telles et al. 2023 (doi 10.4103/ijoy.ijoy_53_23); neither showed that it energises more than other breathing, and its page says so. `tests/check.mjs` keeps it gentle: no holds, at most 10 breaths a minute, never completely full lungs (`peak`).
+- `nostril` (alternate nostril breathing, nadi shodhana), the version without holds. Review: Nam et al. 2024 (doi 10.1159/000539707). The nostril is in each step's `label`; `airNote` replaces the "through your nose" words with which nostril to close.
 
 ## Nose or mouth (`step.air`)
 - `AIRWAYS` in `programs.js` says, per technique and step kind, whether to breathe through the nose or the mouth, only where that technique's own `steps` text says so. `build()` copies it onto each step as `step.air`.

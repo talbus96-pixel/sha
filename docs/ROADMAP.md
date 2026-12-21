@@ -44,7 +44,8 @@ These are open questions the owner wants to keep thinking about. No code for the
 
 ## Done since the first plan
 - **Clearer techniques:** names that all say what you get, a short line saying what you do, a colour for each, shorter explanations, cautions wherever there are breath holds, and a real pause between cyclic sighing's two breaths in.
-- **Wim Hof by invitation only:** hidden from everyone except the owner and people approved by email (menu → Personal invitation). Everyone else gets **Deepen your breath** (first called "A gentle rising wave"), inspired by it but with no holds and no fast breathing.
+- **Wim Hof by invitation only:** hidden from everyone except the owner and people approved by email (menu → Personal invitation).
+- **Only documented breaths:** the invented "Deepen your breath" was removed; alternate nostril breathing and a long-in, short-out breath from yoga were added.
 - **Calmer breathing figure:** the diaphragm and lungs are gone; the belly and the air at the nose and mouth stand out. Closed until someone asks to see it.
 - The sunset and bloom views were removed; shape and wave stay.
 - **Wisdom quotes:** 46 quotes (Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, Stoicism, modern psychology), checked by the owner, in Hebrew, English and Russian (`js/quotes.js`; sources in `docs/`). One is picked completely at random at the end of every practice: on the "Well done" card and at the end of "Notice your surroundings".

@@ -31,10 +31,11 @@ const STORAGE_KEY = 'breathe.settings.v2';
 const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const DEFAULTS = {
-    technique: 'sigh',           // sigh | box | rising | wimhof (approved people only, js/access.js) | coherent | windDown | custom
+    technique: 'sigh',           // sigh | box | nostril | wake | wimhof (approved people only, js/access.js) | coherent | windDown | custom
     sigh: { pace: 'steady' },
     box: { count: 4 },
-    rising: { pace: 'steady' },
+    nostril: { seconds: 4 },
+    wake: { pace: 'steady' },
     wimhof: { breaths: 30, rounds: 3, pace: 'medium' },
     wimhofExhale: true,          // Wim Hof: a low sound on each quick breath out (button on the main screen)
     coherent: { seconds: 5.5 },
@@ -93,7 +94,7 @@ function loadSettings() {
         if (saved) {
             firstVisit = false;
             const merged = { ...base, ...saved };
-            ['sigh', 'box', 'rising', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
+            ['sigh', 'box', 'nostril', 'wake', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
             // Day became the default theme in version 3; move people off the old default
             if ((saved.version || 0) < 3 && merged.theme === 'night') merged.theme = 'day';
             // cyclic sighing became the default technique in version 4

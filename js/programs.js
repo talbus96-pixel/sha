@@ -59,13 +59,27 @@ const Programs = (() => {
                 return ltr(`${fmt(w.inhale)}-${fmt(w.hold)}-${fmt(w.exhale)}`);
             }
         },
-        // the gentle stand-in for Wim Hof that everyone sees: see buildRising()
-        rising: {
-            color: '#cf5f92',   // rose: soft and growing
+        nostril: {
+            color: '#7f962c',   // moss: clear and even
+            controls: [
+                { key: 'seconds', label: 'control.eachBreath', min: 3, max: 7, step: 0.5, unit: 'unit.s' }
+            ],
+            summary: p => secs(p.seconds)
+        },
+        // a long breath in and a short breath out: see WAKE_PACES
+        wake: {
+            color: '#cf5f92',   // dawn rose: waking up
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['steady', 'pace.steady'], ['slow', 'pace.slow']] }
             ],
-            summary: p => t('pace.' + (RISING_PACES[p.pace] ? p.pace : 'steady'))
+            describe: p => {
+                const w = wakeTimes(p);
+                return t('wake.describe', { a: fmt(w.inhale), b: fmt(w.exhale) });
+            },
+            summary: p => {
+                const w = wakeTimes(p);
+                return ltr(`${fmt(w.inhale)} · ${fmt(w.exhale)}`);
+            }
         },
         wimhof: {
             color: '#de5a35',   // ember: energy
@@ -83,7 +97,8 @@ const Programs = (() => {
     const AIRWAYS = {
         sigh: { in: 'nose', top: 'nose', out: 'mouth' },
         box: { in: 'nose' },
-        rising: { in: 'nose', out: 'mouth' },
+        nostril: { in: 'nose', out: 'nose' },
+        wake: { in: 'nose', out: 'nose' },
         coherent: { in: 'nose' },
         windDown: { in: 'nose', out: 'mouth' }
     };
@@ -99,8 +114,8 @@ const Programs = (() => {
     }
 
     const QUICK_PATTERNS = [
+        { id: 'short', pattern: [4, 2, 4, 2] },   // suggested in words under the buttons ('quick.hint')
         { id: 'relax', pattern: [4, 0, 6, 0] },
-        { id: 'tactical', pattern: [4, 2, 4, 2] },
         { id: 'triangle', pattern: [4, 4, 4, 0] }
     ];
 
@@ -169,7 +184,8 @@ const Programs = (() => {
             const c = settings.box.count;
             return { cycle: withAir('box', cycleFromPattern([c, c, c, c])) };
         }
-        if (t === 'rising') return { cycle: withAir('rising', buildRising(settings.rising)) };
+        if (t === 'nostril') return { cycle: withAir('nostril', buildNostril(settings.nostril)) };
+        if (t === 'wake') return { cycle: withAir('wake', buildWake(settings.wake)) };
         if (t === 'wimhof') return buildWimHof(settings.wimhof);
         if (t === 'coherent') {
             const c = settings.coherent.seconds;
@@ -182,25 +198,30 @@ const Programs = (() => {
         return { cycle: cycleFromPattern(settings.custom.pattern) };
     }
 
-    // "Deepen your breath" (rising), inspired by Wim Hof's waves of breath but without the two things that can
-    // make someone faint there: fast, heavy breathing and holding the breath. KEEP IT THAT WAY:
-    // no holds at all, never more than about 8 breaths a minute, a breath out longer than the breath in,
-    // and never completely full lungs (peak below 1). tests/check.mjs checks these limits.
-    // Four breaths, each a little longer and fuller than the last, then two small ones to rest.
-    const RISING_PACES = { steady: 1, slow: 1.2 };   // multiplies every length; only ever slower
-    const RISING_BREATHS = [[3, 0.45], [3.5, 0.6], [4, 0.75], [4.5, 0.9], [3, 0.4], [3, 0.4]];   // [seconds in, how full]
-    function buildRising(p) {
-        const k = RISING_PACES[p.pace] || RISING_PACES.steady;
-        const steps = [];
-        RISING_BREATHS.forEach(([secs, peak], i) => {
-            const rest = i > 3;
-            steps.push(...finishCycle([
-                { kind: 'in', secs: secs * k, peak, label: rest ? 'step.softIn' : 'step.in' },
-                { kind: 'out', secs: secs * k * 1.5, label: rest ? 'step.softOut' : 'step.outSlow' }
-            ]));
-        });
-        // every breath has the same in/out proportions, so they all share one loop
-        steps.forEach(s => { s.shape = steps[0].shape; });
+    // A long breath in and a short breath out, twice as long in as out (yoga's "brahmana" breathing; the long-in,
+    // short-out rhythm was also tested by Van Diest 2014 and Telles 2023). Everyone sees it, so KEEP IT GENTLE:
+    // one steady rhythm, no holds, at most 10 breaths a minute (an ordinary resting rate or slower) and
+    // never completely full lungs (peak below 1). tests/check.mjs checks these limits.
+    const WAKE_PACES = { steady: { inhale: 4, exhale: 2 }, slow: { inhale: 6, exhale: 3 } };
+    function wakeTimes(p) { return WAKE_PACES[p.pace] || WAKE_PACES.steady; }
+    function buildWake(p) {
+        const w = wakeTimes(p);
+        return finishCycle([
+            { kind: 'in', secs: w.inhale, peak: 0.85 },
+            { kind: 'out', secs: w.exhale }
+        ]);
+    }
+
+    // Alternate nostril breathing, without holds: in left, out right, in right, out left. One cycle is two breaths.
+    // The nostril is in the step's own words, because the exercise can't be followed without it; `airNote` says
+    // which one to close.
+    function buildNostril(p) {
+        const pair = (from, to) => finishCycle([
+            { kind: 'in', secs: p.seconds, label: 'step.in.' + from, airNote: 'air.close.' + to },
+            { kind: 'out', secs: p.seconds, label: 'step.out.' + to, airNote: 'air.close.' + from }
+        ]);
+        const steps = [...pair('left', 'right'), ...pair('right', 'left')];
+        steps.forEach(s => { s.shape = steps[0].shape; });   // each breath goes once round the same loop
         return steps;
     }
 

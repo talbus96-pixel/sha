@@ -324,7 +324,7 @@ function setLanguage(code) {
         phaseLabel.textContent = t('paused');
         phaseCount.textContent = t('pressPlayContinue');
     }
-    if (airway.dataset.air) $('airway-text').textContent = t('air.' + airway.dataset.air);
+    if (airway.dataset.air) $('airway-text').textContent = t(airway.dataset.words);
     setPlayIcon(sessionActive());
     applyMute();
     renderMenu();

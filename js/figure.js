@@ -193,6 +193,8 @@ const Figure = (() => {
         return { cycle };
     }
 
+    const airWords = step => I18n.t(step.airNote || 'air.' + step.air);
+
     const reduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function frame(now) {
@@ -206,7 +208,7 @@ const Figure = (() => {
         if (step.index !== shownIndex && step.kind !== 'turn') {
             shownIndex = step.index;
             const bits = [I18n.t(step.label)];
-            if (step.air) bits.push(I18n.t('air.' + step.air));
+            if (step.air) bits.push(airWords(step));
             caption.textContent = bits.join(' · ');
         }
         draw(line.levelAt(clock), step, now / 1000);
@@ -226,7 +228,7 @@ const Figure = (() => {
         if (reduce()) {
             // no movement: a still picture halfway through a breath in, with its words
             const step = line.stepAt(0);
-            caption.textContent = [I18n.t(step.label)].concat(step.air ? [I18n.t('air.' + step.air)] : []).join(' · ');
+            caption.textContent = [I18n.t(step.label)].concat(step.air ? [airWords(step)] : []).join(' · ');
             requestAnimationFrame(() => draw(0.65, step, 0.4));
             return;
         }
