@@ -115,10 +115,16 @@ updateChip();
 drawIdle();
 
 // First time here: a short welcome with one instruction and a one-minute practice. The full tour is one tap away.
+// Someone arriving with a personal invitation goes straight to it instead.
+const cameWithLink = !!Access.parse(location.hash);
 if (firstVisit) {
     saveSettings();
-    setTimeout(showWelcome, 700);
+    if (!cameWithLink) setTimeout(showWelcome, 700);
 }
+Access.init().then(() => {
+    if (!openAccessLink()) renderAccess();
+});
+window.addEventListener('hashchange', openAccessLink);
 
 // Offline / installable app support (only works when served from a web address, not a file)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

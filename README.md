@@ -2,7 +2,7 @@
 
 A calm, minimalist breathing guide.
 
-A small dot travels along a line: **up while you breathe in, down while you breathe out, and sideways while you hold**. Your breathing timings draw the shape: Box breathing is a square, 4-7-8 is a triangle, and a pattern with no holds is a loop. If you prefer, three other views show the same breath: a scrolling **wave**, a **sunset** (a sun that rises as you breathe in and sinks into the sea as you breathe out, like the app's icon), and a **bloom** (a flower of see-through petals that opens and closes). Gentle sounds mark each step, and you can add real nature recordings in the background.
+A small dot travels along a line: **up while you breathe in, down while you breathe out, and sideways while you hold**. Your breathing timings draw the shape: Box breathing is a square, 4-7-8 is a triangle, and a pattern with no holds is a loop. If you prefer, a second view shows the same breath as a scrolling **wave**. Gentle sounds mark each step, and you can add real nature recordings in the background.
 
 Everything runs in the web browser, on a computer or a phone. There's no account, nothing to download from an app store, and once the app has been opened it also works without internet.
 
@@ -39,7 +39,7 @@ The icon is a sun setting into a calm violet sea, with its ring and a small lave
 
 The main screen is kept minimal:
 - **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew), the app name in the middle, and a 🔊 **Sounds** button on the other side that opens the sounds menu directly. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
-- **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac. Four small buttons under it switch between the four views: **shape**, **wave**, **sunset** and **bloom**. In the sunset and bloom views a thin ring fills up while you hold, so you can see how long is left; in the dark themes a few stars and a small moon come out as the sun sets. Behind the shape and wave, a **soft light** swells as you breathe in and dims as you breathe out (it can be switched off in Options).
+- **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac. Two small buttons under it switch between the two views: **shape** and **wave**. Behind them, a **soft light** swells as you breathe in and dims as you breathe out (it can be switched off in Options).
 - **Nose or mouth:** under the countdown, a small face in profile with air flowing in or out, and the words "through your nose" or "through your mouth". It only appears where the technique's own instructions say so (for example, Let the stress go: in through the nose, out through the mouth). It can be switched off in Options.
 - **At the bottom:**
   - the technique's name (tap it to choose another)
@@ -64,16 +64,28 @@ Tap the technique name at the bottom → **Techniques**. Each technique has an e
 | Find your focus · לחזור לפוקוס · Вернуть фокус | Box breathing |
 | An even, calm rhythm · קצב רגוע ושווה · Ровный спокойный ритм | Coherent breathing |
 | Wind down for sleep · להירגע לפני השינה · Успокоиться перед сном | 4-7-8 breathing |
-| A wave of energy · גל של אנרגיה · Волна энергии | The Wim Hof method |
+| A gentle rising wave · גל שעולה בעדינות · Мягко растущая волна | Inspired by the Wim Hof method |
+| A wave of energy · גל של אנרגיה · Волна энергии | The Wim Hof method (only for people the owner approved) |
 | My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
 
-The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. At the top of each page, a person in profile breathes at that technique's pace: you can see the lungs fill, the **diaphragm** (the curved line under them) move down, and the belly rise past a faint dotted line, with air flowing in at the nose or out of the mouth where the technique says so. Change the pace and the figure follows straight away. In the list, a small line next to each technique shows its rhythm (Wim Hof's quick breaths and long hold, the flat tops of Box breathing…). On the **Custom** tab, a dot travels around your pattern's shape at your chosen pace. Press **Start** to begin.
+The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. At the top of each page, **Show me how it looks** (closed until you tap it) opens a person in profile who breathes at that technique's pace: air flows in at the nose and out of the mouth where the technique says so, and the belly swells out of the body and sinks back. Change the pace and the figure follows straight away. In the list, a small line next to each technique shows its rhythm (Wim Hof's quick breaths and long hold, the flat tops of Box breathing…). On the **Custom** tab, a dot travels around your pattern's shape at your chosen pace. Press **Start** to begin.
 
 | Technique | What it is | You can set |
 |---|---|---|
 | **Cyclic sighing** | Breathe in through the nose, take a short extra sip of air to fill the lungs, then a long, slow breath out. In a 2023 Stanford study, 5 minutes a day lifted mood more than meditation. | Pace: Quick (1.5 + 0.5 · 4 s), Steady (2 + 1 · 6 s), Slow (3 + 1 · 8 s) or Deep (4 + 1 · 10 s). The breath out is always twice the breaths in, so it can't be set up wrong. |
 | **Box breathing** | Breathe in, hold, breathe out, hold, all the same length. Used to stay calm and focused under pressure. | The length of each side |
-| **Wim Hof** | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
+| **A gentle rising wave** | Inspired by Wim Hof's waves of breath, for everyone. Four breaths, each a little longer and fuller than the last, then two small ones to rest. No breath holds, no fast breathing (at most 8 breaths a minute), and never completely full lungs. | Pace: Steady or Slow |
+| **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
+
+## Who can see Wim Hof
+
+The Wim Hof method is hidden from everyone except the owner and the people the owner approves by email. Everyone else sees *A gentle rising wave*. There are no accounts and no server:
+
+1. **The owner** opens a private owner's link once on each device. It must never be shared or put in this project.
+2. **To approve someone:** ☰ Menu → **Personal invitation** (at the bottom) → type their email address → **Create an invitation** → **Send by email**.
+3. **The person** opens the link and types that email address. The link works only together with that address. If the app is already on their home screen, they paste the link in Menu → Personal invitation there.
+
+This decides what the app *shows*. The code of this project is public, so a programmer could still find the technique in it.
 
 ## Custom patterns
 
@@ -109,7 +121,7 @@ In Wim Hof's quick breathing, the cue on each breath in is only a soft tick, bec
 
 In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **guided tour**: 25 short steps that light up each part of the app and explain it. On some steps the person taps the highlighted button themselves (the technique name, Cyclic sighing, and the Menu button), so the tour opens the real screens and explains what's inside. Next / Back / Skip at any time.
 
-Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The view (**shape, wave, sunset or bloom**) is chosen with four small buttons under the main screen, not in the menu.
+Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The view (**shape or wave**) is chosen with two small buttons under the main screen, not in the menu.
 - **Sounds**: breathing cue, cue volume, and the ambience mix (see above). Ambient sounds play as soon as you switch them on — no need to start a breathing session, and they keep playing after a session ends until you switch them off.
 - **Session length**: 1, 3, 5, 10, 15, 20 or 30 minutes, or no limit. (Wim Hof uses rounds instead.) Tapping the length button on the main screen opens this section directly.
 - **Reminders**: see below.
@@ -149,8 +161,9 @@ It can come back later if you miss it.
 | `index.html` | The page structure: the screen, the buttons, the panels. |
 | `css/style.css` | The look: colours, themes, sizes, layout. |
 | `js/programs.js` | The techniques (texts and settings), custom patterns, the timing of each step, and the shape each pattern makes. |
-| `js/visual.js` | Draws the four views (shape, wave, sunset, bloom), the soft light behind them, and the small rhythm lines in the technique list. |
-| `js/figure.js` | The person breathing at the top of each technique's page (lungs, diaphragm, belly, air at the nose or mouth). |
+| `js/visual.js` | Draws the two views (shape, wave), the soft light behind them, and the small rhythm lines in the technique list. |
+| `js/figure.js` | The person breathing on each technique's page (the belly, and air at the nose or mouth). |
+| `js/access.js` | Personal invitations: who can see the Wim Hof method. |
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
 | `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |

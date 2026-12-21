@@ -49,10 +49,13 @@ document.querySelectorAll('#breathing-tabs button').forEach(b => {
     b.addEventListener('click', () => { breathingTab = b.dataset.value; showBreathingHome(); });
 });
 
+// Wim Hof is only there for people the owner approved (js/access.js); everyone else sees 'rising' instead.
+const techAllowed = id => id !== 'wimhof' || Access.unlocked;
+
 function renderTechList() {
     const list = $('tech-list');
     list.innerHTML = '';
-    Object.keys(T).forEach(id => {
+    Object.keys(T).filter(techAllowed).forEach(id => {
         const row = document.createElement('button');
         row.className = 'preset' + (settings.technique === id ? ' selected' : '');
         row.innerHTML = `<canvas class="tech-rhythm" aria-hidden="true"></canvas><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
@@ -78,7 +81,7 @@ function drawRhythmGlyph(cv, id) {
     const { ctx, w, h } = Visual.fit(cv);
     const prog = Figure.demoProgram(settings, id);
     const line = Programs.timeline(prog);
-    const secs = prog.cycle ? Programs.cycleSeconds(prog) * 2 : prog.list.reduce((a, s) => a + s.secs, 0);
+    const secs = prog.cycle ? Programs.cycleSeconds(prog) * (prog.cycle.length > 6 ? 1 : 2) : prog.list.reduce((a, s) => a + s.secs, 0);
     Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs);
 }
 
@@ -87,6 +90,7 @@ function drawRhythmGlyph(cv, id) {
 const SAFETY_ASKS = 3;
 
 function openWimhof() {
+    if (!Access.unlocked) return;
     if (settings.wimhofCheck.ok < SAFETY_ASKS) askSafety();
     else showTechnique('wimhof');
 }
@@ -191,6 +195,7 @@ const wimhofLocked = () => settings.wimhofCheck.blocked;
 
 // One tap: set everything as it was, and start. Wim Hof never skips its safety question.
 function startPractice(p) {
+    if (!techAllowed(p.tech)) return;
     applyPractice(p);
     if (p.tech === 'wimhof' && (wimhofLocked() || settings.wimhofCheck.ok < SAFETY_ASKS)) {
         if (!wimhofLocked()) openWimhof();
@@ -225,8 +230,9 @@ function practiceButton(p, repeat) {
 
 function renderPractices() {
     const box = $('practices');
-    const last = settings.lastPractice;
-    const saved = settings.practices;
+    // practices with a technique this person can't see are kept, but not shown
+    const last = settings.lastPractice && techAllowed(settings.lastPractice.tech) ? settings.lastPractice : null;
+    const saved = settings.practices.filter(p => techAllowed(p.tech));
     box.innerHTML = '';
     if (!last && !saved.length) {
         const empty = document.createElement('p');
@@ -241,7 +247,7 @@ function renderPractices() {
         wrap.appendChild(practiceButton(last, true));
         box.appendChild(wrap);
     }
-    saved.forEach((p, i) => {
+    saved.forEach(p => {
         const wrap = document.createElement('div');
         wrap.className = 'practice-row';
         wrap.appendChild(practiceButton(p, false));
@@ -250,7 +256,7 @@ function renderPractices() {
         remove.setAttribute('aria-label', t('practice.remove'));
         remove.innerHTML = '<svg aria-hidden="true"><use href="#i-close"/></svg>';
         remove.addEventListener('click', () => {
-            settings.practices.splice(i, 1);
+            settings.practices.splice(settings.practices.indexOf(p), 1);
             saveSettings();
             renderPractices();
             refreshSaveButtons();
@@ -325,9 +331,13 @@ function showTechnique(id) {
     });
     $('tech-note').textContent = tx('note') || '';
     renderTechControls();
-    Figure.show($('tech-figure'), $('figure-step'), settings, id);
+    $('tech-figure-box').open = false;   // the moving figure only shows when someone asks for it
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
+
+$('tech-figure-box').addEventListener('toggle', () => {
+    if ($('tech-figure-box').open && detailId) Figure.show($('tech-figure'), $('figure-step'), settings, detailId);
+});
 
 function renderTechControls() {
     const tech = T[detailId];
@@ -363,7 +373,7 @@ function renderTechControls() {
         }
         box.appendChild(row);
     });
-    Figure.update(settings, detailId);   // the figure follows a new pace straight away
+    if ($('tech-figure-box').open) Figure.update(settings, detailId);   // the figure follows a new pace straight away
     if (tech.describe) {
         const hint = document.createElement('p');
         hint.className = 'hint control-hint';
