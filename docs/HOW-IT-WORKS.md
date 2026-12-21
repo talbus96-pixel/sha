@@ -13,7 +13,7 @@ js/figure.js          the breathing person on a technique's page (global: Figure
 js/access.js          personal invitations: who sees Wim Hof (global: Access)
 js/reminders.js       calendar reminders (Google link, .ics)  (global: Reminders)
 js/stats.js           practice history and the Breath journal page  (global: Stats)
-js/research.js        studies for the Learn page (owner-supplied) (global: Research)
+js/research.js        the Learn page: articles and their sources (global: Research)
 js/tour.js            the guided tour                         (global: Tour)
 js/quotes.js          the wisdom quotes, picked at random       (global: Quotes)
 js/notice.js          the "Notice your surroundings" exercise  (global: Notice)
@@ -65,19 +65,22 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 
 ## js/figure.js (`Figure`)
 - `Figure.show(canvas, caption, settings, id)` starts the breathing person on a technique's page; `Figure.update(settings, id)` follows a new pace without starting over. It draws in a 200 × 160 design space (`bodyPath(c, b)` pushes the chest a little and the belly a lot; `bellyLine()` is the coloured front of the belly) and flips itself for Hebrew. The loop stops by itself once the page is hidden, and with "reduce motion" it shows one still picture.
+- `figureProgram()` adds a 0.7-second stop (`turn`) between breathing in and out, in the picture only, so the change of direction is clear.
 - `demoProgram(settings, id)` is the technique's own steps, shortened for Wim Hof (5 quick breaths and a 5-second hold). The technique list's rhythm lines use it too.
 
 - It sits in a `<details>` (`#tech-figure-box`) that is closed each time a technique's page opens; opening it calls `Figure.show()`.
 
 ## js/access.js (`Access`): who can see Wim Hof
-- `techAllowed(id)` in `app-breathing.js` hides `wimhof` from the technique list and from My practices unless `Access.unlocked`. Everyone sees `rising` instead (approved people see both).
+- `techAllowed(id)` in `app-breathing.js` hides `wimhof` from the technique list and from My practices unless `Access.unlocked`.
 - An invitation is the approved email address signed with the owner's private key (ECDSA P-256, built into the browser). The app holds only the public key (`PUBLIC`), so it can check invitations but not make them. `#invite=<signature>` doesn't contain the address: the person types it, and `redeem()` checks that the two match. `#owner=<private key>` turns on the "Approve someone" part of the menu. What a phone keeps is in `localStorage` (`sha.access.v1`) and is checked again at every start (`init()`).
 - **Never commit the private key** (`tests/check.mjs` looks for it). If the owner's link leaks or is lost, make a new pair and replace `PUBLIC`; all earlier invitations then stop working and must be sent again.
 - **Taking an approval back:** run `await Access.revokedId('their@email')` in the browser's console and add the result to `REVOKED`. Only that scrambled form goes into the public code, not the address.
 - This controls what the app shows. It isn't secrecy: the code and its history are public.
 
-## The `rising` technique ("Deepen your breath")
-- `buildRising()` in `programs.js`: the safe stand-in for Wim Hof. What can make someone faint in Wim Hof is fast, heavy breathing followed by a long breath hold, so this one has neither. `tests/check.mjs` fails if anyone adds a hold, goes above 8 breaths a minute, makes a breath out shorter than its breath in, or fills the lungs completely. `peak` on a step says how full the lungs get.
+## Only documented breaths
+The owner's rule: the app only includes breaths that exist in popular or scientific literature; never invent one. An earlier technique, `rising`, was invented here and has been removed (only its name stays in `i18n.js`, for old journal entries).
+- `wake` (long breath in, short breath out, 2:1): yoga's "brahmana" breathing. The long-in, short-out rhythm was tested by Van Diest et al. 2014 (doi 10.1007/s10484-014-9253-x) and Telles et al. 2023 (doi 10.4103/ijoy.ijoy_53_23); neither showed that it energises more than other breathing, and its page says so. `tests/check.mjs` keeps it gentle: no holds, at most 10 breaths a minute, never completely full lungs (`peak`).
+- `nostril` (alternate nostril breathing, nadi shodhana), the version without holds. Review: Nam et al. 2024 (doi 10.1159/000539707). The nostril is in each step's `label`; `airNote` replaces the "through your nose" words with which nostril to close.
 
 ## Nose or mouth (`step.air`)
 - `AIRWAYS` in `programs.js` says, per technique and step kind, whether to breathe through the nose or the mouth, only where that technique's own `steps` text says so. `build()` copies it onto each step as `step.air`.
@@ -143,7 +146,10 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - `render(root)` draws the Breath journal page: a headline for this week, a 5-week calendar where practised days glow (3 shades by minutes), totals, and time per technique. Missed days are never marked. Each technique's row also shows how it was last set up (box: seconds per side; cyclic sighing / Wim Hof / coherent / wind-down: their usual summary; custom: the quick-pattern name or the stage lengths), taken from the most recent session of that kind.
 
 ## js/research.js (`Research`)
-- `ENTRIES` is empty until the owner adds studies (format in the file's header comment). While it is empty the Learn card in the menu stays hidden.
+- The Learn page works like a tiny encyclopedia: `ARTICLES` holds questions (`q`), surprising stories (`story`) and one article per technique (`tech`, same id as the technique), in three languages. The format is in the file's header comment. `[[id|words]]` makes a link to another article.
+- `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. The Wim Hof article only shows to people who can see the technique (`techAllowed`).
+- `level` says how much research there is (not how well a breath works). The labels are a trial: `SHOW_LEVELS = false` removes them everywhere.
+- Write only what the source says, including what wasn't found. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
 
 ## js/tour.js (`Tour`)
 - `STEPS` lists what to light up (a CSS selector, or `null` for a message in the middle of the screen). Each step's title and text are `tour.<key>.title` / `tour.<key>.text` in `i18n.js`.

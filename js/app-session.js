@@ -177,11 +177,12 @@ function updateAirway(step) {
     const air = settings.airHint && step && step.air ? step.air : '';
     if (airway.dataset.air === air && airway.dataset.index === String(step ? step.index : '')) return;
     airway.dataset.air = air;
+    airway.dataset.words = air ? step.airNote || 'air.' + air : '';
     airway.dataset.index = step ? step.index : '';
     airway.classList.toggle('in', !!step && (step.kind === 'in' || step.kind === 'top'));
     airway.hidden = !air;
     if (air) {
-        $('airway-text').textContent = t('air.' + air);
+        $('airway-text').textContent = t(airway.dataset.words);
         // restart the flowing air for each new breath
         airway.classList.remove('flow');
         void airway.offsetWidth;

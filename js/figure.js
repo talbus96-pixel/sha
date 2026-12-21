@@ -175,6 +175,26 @@ const Figure = (() => {
         return { list: p.list.map(s => (s.open ? { ...s, secs: 5, open: false } : s)) };
     }
 
+    // For the picture only: a short stop between breathing in and breathing out, so the change of direction
+    // is easy to see. The practice itself has no such stop. Techniques that already hold there don't need
+    // it, and Wim Hof's quick breaths have no room for it.
+    const TURN_SECONDS = 0.7;
+    function figureProgram(settings, id) {
+        const prog = demoProgram(settings, id);
+        if (!prog.cycle) return prog;
+        const cycle = [];
+        prog.cycle.forEach((s, i) => {
+            cycle.push(s);
+            const next = prog.cycle[i + 1];
+            if ((s.kind === 'in' || s.kind === 'top') && next && next.kind === 'out') {
+                cycle.push({ kind: 'turn', secs: TURN_SECONDS, from: s.to, to: s.to });
+            }
+        });
+        return { cycle };
+    }
+
+    const airWords = step => I18n.t(step.airNote || 'air.' + step.air);
+
     const reduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
     function frame(now) {
@@ -184,10 +204,11 @@ const Figure = (() => {
         last = now;
         let step = line.stepAt(clock);
         if (!step) { clock = 0; step = line.stepAt(0); }
-        if (step.index !== shownIndex) {
+        // during the turn the words of the breath in stay; only the air stops
+        if (step.index !== shownIndex && step.kind !== 'turn') {
             shownIndex = step.index;
             const bits = [I18n.t(step.label)];
-            if (step.air) bits.push(I18n.t('air.' + step.air));
+            if (step.air) bits.push(airWords(step));
             caption.textContent = bits.join(' · ');
         }
         draw(line.levelAt(clock), step, now / 1000);
@@ -199,7 +220,7 @@ const Figure = (() => {
         canvas = canvasEl;
         caption = captionEl;
         readColors();
-        line = Programs.timeline(demoProgram(settings, id));
+        line = Programs.timeline(figureProgram(settings, id));
         clock = 0;
         shownIndex = -1;
         cancelAnimationFrame(raf);
@@ -207,7 +228,7 @@ const Figure = (() => {
         if (reduce()) {
             // no movement: a still picture halfway through a breath in, with its words
             const step = line.stepAt(0);
-            caption.textContent = [I18n.t(step.label)].concat(step.air ? [I18n.t('air.' + step.air)] : []).join(' · ');
+            caption.textContent = [I18n.t(step.label)].concat(step.air ? [airWords(step)] : []).join(' · ');
             requestAnimationFrame(() => draw(0.65, step, 0.4));
             return;
         }
@@ -219,7 +240,7 @@ const Figure = (() => {
     function update(settings, id) {
         if (!canvas) return;
         const at = clock;
-        line = Programs.timeline(demoProgram(settings, id));
+        line = Programs.timeline(figureProgram(settings, id));
         clock = at;
         shownIndex = -1;
         if (reduce()) show(canvas, caption, settings, id);

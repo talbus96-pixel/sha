@@ -52,7 +52,7 @@ document.querySelectorAll('#breathing-tabs button').forEach(b => {
     b.addEventListener('click', () => { breathingTab = b.dataset.value; showBreathingHome(); });
 });
 
-// Wim Hof is only there for people the owner approved (js/access.js); everyone else sees 'rising' instead.
+// Wim Hof is only there for people the owner approved (js/access.js).
 const techAllowed = id => id !== 'wimhof' || Access.unlocked;
 
 function renderTechList() {
@@ -86,7 +86,7 @@ function drawRhythmGlyph(cv, id) {
     const { ctx, w, h } = Visual.fit(cv);
     const prog = Figure.demoProgram(settings, id);
     const line = Programs.timeline(prog);
-    const secs = prog.cycle && prog.cycle.length > 6 ? 37 : Math.max(20, prog.cycle ? Programs.cycleSeconds(prog) : 0);   // 'rising' needs longer, to show it grow
+    const secs = Math.max(20, prog.cycle ? Programs.cycleSeconds(prog) : 0);
     Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs, techColor(id));
 }
 
@@ -344,6 +344,7 @@ function showTechnique(id) {
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
 
+$('btn-tech-learn').addEventListener('click', () => openLearn(detailId, detailId));
 $('tech-figure-box').addEventListener('toggle', () => {
     if ($('tech-figure-box').open && detailId) Figure.show($('tech-figure'), $('figure-step'), settings, detailId);
 });
