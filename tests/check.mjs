@@ -98,6 +98,30 @@ check('index.html loads every script in js/', () => {
     return readdirJs('js').filter(f => !html.includes(`src="${f}"`)).map(f => `${f} exists but index.html doesn't load it`);
 });
 
+// ---------- the gentle technique stays gentle ----------
+
+check("'rising' (shown to everyone) has no breath holds, no fast breathing and never fills the lungs completely", () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/programs.js') + ';globalThis.P = Programs;', sandbox);
+    const P = sandbox.P, p = [];
+    const paces = P.TECHNIQUES.rising.controls[0].options.map(o => o[0]);
+    for (const pace of [...paces, 'unknown']) {
+        const steps = P.build({ technique: 'rising', rising: { pace } }).cycle;
+        steps.forEach((s, i) => {
+            if (s.kind !== (i % 2 ? 'out' : 'in')) p.push(`${pace}: step ${i + 1} is '${s.kind}'; only in, out, in, out… is allowed`);
+            if (s.kind === 'in' && !(s.to < 1)) p.push(`${pace}: breath ${i / 2 + 1} fills the lungs completely`);
+            if (s.kind === 'out' && s.secs < steps[i - 1].secs) p.push(`${pace}: a breath out is shorter than its breath in`);
+            if (s.kind === 'out' && 60 / (s.secs + steps[i - 1].secs) > 8.01) p.push(`${pace}: faster than 8 breaths a minute`);
+        });
+    }
+    return p;
+});
+
+check('the owner\'s private key is not in the app', () =>
+    ['index.html', 'service-worker.js', ...readdirJs('js')].filter(f => /#owner=[\w-]{20,}|\bd:\s*'[\w-]{40,}'/.test(read(f)))
+        .map(f => `${f} seems to contain the owner's private key: remove it and make a new pair of keys`));
+
 // ---------- translations ----------
 
 function loadStrings() {

@@ -50,6 +50,13 @@ const Programs = (() => {
                 return `${fmt(w.inhale)}-${fmt(w.hold)}-${fmt(w.exhale)}`;
             }
         },
+        // the gentle stand-in for Wim Hof that everyone sees: see buildRising()
+        rising: {
+            controls: [
+                { key: 'pace', label: 'control.pace', options: [['steady', 'pace.steady'], ['slow', 'pace.slow']] }
+            ],
+            summary: p => t('pace.' + (RISING_PACES[p.pace] ? p.pace : 'steady'))
+        },
         wimhof: {
             controls: [
                 { key: 'breaths', label: 'control.breaths', min: 20, max: 50, step: 5 },
@@ -65,6 +72,7 @@ const Programs = (() => {
     const AIRWAYS = {
         sigh: { in: 'nose', top: 'nose', out: 'mouth' },
         box: { in: 'nose' },
+        rising: { in: 'nose', out: 'mouth' },
         coherent: { in: 'nose' },
         windDown: { in: 'nose', out: 'mouth' }
     };
@@ -112,7 +120,8 @@ const Programs = (() => {
         let level = 0;
         steps.forEach((s, i) => {
             s.from = level;
-            if (s.kind === 'in') s.to = steps[i + 1] && steps[i + 1].kind === 'top' ? 0.72 : 1;
+            if (s.peak != null) s.to = s.peak;   // a breath that isn't meant to fill the lungs
+            else if (s.kind === 'in') s.to = steps[i + 1] && steps[i + 1].kind === 'top' ? 0.72 : 1;
             else if (s.kind === 'top') s.to = 1;
             else if (s.kind === 'out') s.to = 0;
             else s.to = level;
@@ -147,6 +156,7 @@ const Programs = (() => {
             const c = settings.box.count;
             return { cycle: withAir('box', cycleFromPattern([c, c, c, c])) };
         }
+        if (t === 'rising') return { cycle: withAir('rising', buildRising(settings.rising)) };
         if (t === 'wimhof') return buildWimHof(settings.wimhof);
         if (t === 'coherent') {
             const c = settings.coherent.seconds;
@@ -157,6 +167,28 @@ const Programs = (() => {
             return { cycle: withAir('windDown', cycleFromPattern([w.inhale, w.hold, w.exhale, 0])) };
         }
         return { cycle: cycleFromPattern(settings.custom.pattern) };
+    }
+
+    // "A gentle rising wave", inspired by Wim Hof's waves of breath but without the two things that can
+    // make someone faint there: fast, heavy breathing and holding the breath. KEEP IT THAT WAY:
+    // no holds at all, never more than about 8 breaths a minute, a breath out longer than the breath in,
+    // and never completely full lungs (peak below 1). tests/check.mjs checks these limits.
+    // Four breaths, each a little longer and fuller than the last, then two small ones to rest.
+    const RISING_PACES = { steady: 1, slow: 1.2 };   // multiplies every length; only ever slower
+    const RISING_BREATHS = [[3, 0.45], [3.5, 0.6], [4, 0.75], [4.5, 0.9], [3, 0.4], [3, 0.4]];   // [seconds in, how full]
+    function buildRising(p) {
+        const k = RISING_PACES[p.pace] || RISING_PACES.steady;
+        const steps = [];
+        RISING_BREATHS.forEach(([secs, peak], i) => {
+            const rest = i > 3;
+            steps.push(...finishCycle([
+                { kind: 'in', secs: secs * k, peak, label: rest ? 'step.softIn' : 'step.in' },
+                { kind: 'out', secs: secs * k * 1.5, label: rest ? 'step.softOut' : 'step.outSlow' }
+            ]));
+        });
+        // every breath has the same in/out proportions, so they all share one loop
+        steps.forEach(s => { s.shape = steps[0].shape; });
+        return steps;
     }
 
     function buildWimHof(p) {

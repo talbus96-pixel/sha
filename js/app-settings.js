@@ -31,16 +31,17 @@ const STORAGE_KEY = 'breathe.settings.v2';
 const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const DEFAULTS = {
-    technique: 'sigh',           // sigh | box | wimhof | custom
+    technique: 'sigh',           // sigh | box | rising | wimhof (approved people only, js/access.js) | coherent | windDown | custom
     sigh: { pace: 'steady' },
     box: { count: 4 },
+    rising: { pace: 'steady' },
     wimhof: { breaths: 30, rounds: 3, pace: 'medium' },
     wimhofExhale: true,          // Wim Hof: a low sound on each quick breath out (button on the main screen)
     coherent: { seconds: 5.5 },
     windDown: { pace: 'steady' },
     custom: { pattern: [4, 7, 8, 0] },
     minutes: 5,
-    visual: 'shape',             // shape | wave | sun | bloom (VISUALS)
+    visual: 'shape',             // shape | wave (VISUALS)
     cue: 'bowl',
     ring: 'natural',             // how long the ringing cues sound: natural | breath
     cueVolume: 0.8,
@@ -77,7 +78,7 @@ let firstVisit = true;
 const MAX_PRACTICES = 5;
 const CUE_STYLES = ['bowl', 'chime', 'kalimba', 'marimba', 'harp', 'tone', 'off'];
 const RING_STYLES = ['natural', 'breath'];
-const VISUALS = ['shape', 'wave', 'sun', 'bloom'];   // the ways to see the breath (buttons under the visual)
+const VISUALS = ['shape', 'wave'];   // the ways to see the breath (buttons under the visual)
 function validPractice(p) {
     if (!p || typeof p !== 'object' || !CUE_STYLES.includes(p.cue) || !Number.isFinite(p.minutes)) return false;
     if (!p.ambient || typeof p.ambient !== 'object') return false;
@@ -92,7 +93,7 @@ function loadSettings() {
         if (saved) {
             firstVisit = false;
             const merged = { ...base, ...saved };
-            ['sigh', 'box', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
+            ['sigh', 'box', 'rising', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
             // Day became the default theme in version 3; move people off the old default
             if ((saved.version || 0) < 3 && merged.theme === 'night') merged.theme = 'day';
             // cyclic sighing became the default technique in version 4

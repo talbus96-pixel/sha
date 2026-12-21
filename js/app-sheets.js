@@ -14,6 +14,7 @@ function openSheet(id, fold) {
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
     showUI();
     if (id === 'sheet-settings') {
+        accessNote = '';
         renderMenu();
         openFold(fold || null);
     }
@@ -63,6 +64,7 @@ function renderMenu() {
     renderSettingsSheet();
     renderSoundsSheet();
     renderReminders();
+    renderAccess();
 }
 
 // Opens one section and closes the rest; null closes all.

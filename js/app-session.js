@@ -67,24 +67,12 @@ function render() {
     const at = session.state === 'prepare' || !session.step ? 0 : session.clock;
     const waiting = openHoldActive(step);
     const pulse = waiting ? ((session.clock - step.start) % PULSE_SECONDS) / PULSE_SECONDS : null;
-    // the soft light behind the shape and wave (the sun and the flower bring their own)
-    if (settings.glow && session.state !== 'idle' && (settings.visual === 'shape' || settings.visual === 'wave')) {
+    // the soft light behind the shape and wave
+    if (settings.glow && session.state !== 'idle') {
         Visual.drawGlow(ctx, box, waveLevel(at), Math.min(1, session.time / 1.5));
     }
     if (settings.visual === 'wave') {
         Visual.drawWave(ctx, box, waveLevel, at, waveWindow());
-    } else if (settings.visual === 'sun' || settings.visual === 'bloom') {
-        const active = !!session.step;
-        const holding = active && (step.kind === 'holdIn' || step.kind === 'holdOut');
-        const holdProg = holding && isFinite(step.secs) ? Math.min(1, (session.clock - step.start) / step.secs) : null;
-        if (settings.visual === 'sun') {
-            Visual.drawSun(ctx, box, {
-                level: waveLevel(at), kind: active ? step.kind : null, holdProg, pulse,
-                time: reduceMotion() ? 0 : performance.now() / 1000
-            });
-        } else {
-            Visual.drawBloom(ctx, box, { level: waveLevel(at), holdMix: easeHoldTint(holding), holdProg, pulse });
-        }
     } else {
         const prog = session.step ? line.progress(step, session.clock) : 0;
         let dot = Visual.shapePoint(step, openHoldProgress(step) ?? prog, box);
@@ -104,17 +92,6 @@ function render() {
         }
         Visual.drawShape(ctx, box, step.shape, session.step ? step.edge : -1, dot, session.trail, pulse);
     }
-}
-
-// The bloom view's colour glides to the hold colour over about half a second instead of jumping.
-const holdTint = { v: 0, at: 0 };
-function easeHoldTint(holding) {
-    const now = performance.now();
-    const dt = Math.min(0.25, (now - holdTint.at) / 1000);
-    holdTint.at = now;
-    const target = holding ? 1 : 0;
-    holdTint.v += Math.sign(target - holdTint.v) * Math.min(Math.abs(target - holdTint.v), dt / 0.5);
-    return holdTint.v;
 }
 
 const smoothstep = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); };
@@ -171,7 +148,8 @@ function drawIdle() {
 
 function patternSummary() {
     if (!program.cycle) return '';
-    const per = 60 / Programs.cycleSeconds(program);
+    const breaths = program.cycle.filter(s => s.kind === 'in').length;   // some cycles hold several breaths
+    const per = 60 * breaths / Programs.cycleSeconds(program);
     return t('breathsPerMinute', { n: fmtNum(per) });
 }
 

@@ -1,7 +1,7 @@
-// A person in profile who breathes at the pace of the technique being shown, on each technique's
-// page. Inside the chest the lungs fill, the diaphragm (the curved line under them) moves down and
-// flattens, and the belly rises under a resting hand; when the technique says so, air flows in at
-// the nose or out of the mouth. Drawn on a canvas in a 200 × 160 design space, then scaled to fit.
+// A person in profile who breathes at the pace of the technique being shown, on each technique's page
+// (closed until someone opens it). Two things stand out: the air at the nose or mouth, when the
+// technique says which, and the belly, which swells out of the body as you breathe in and sinks back
+// as you breathe out. Drawn on a canvas in a 200 × 160 design space, then scaled to fit.
 const Figure = (() => {
     const W = 200, H_ = 160;
     let canvas = null, caption = null, line = null, clock = 0, last = 0, raf = 0, shownIndex = -1;
@@ -34,6 +34,16 @@ const Figure = (() => {
     const H = (x, y) => [110 + 0.82 * (x - 110), 55 + 0.82 * (y - 55)];
     const NOSE = H(127.5, 38.5), MOUTH = H(123, 44.5), EYE = H(111, 27);
 
+    // The front of the belly, from the ribs to the lap, pushed forward by b.
+    function bellyCurves(p, b) {
+        p.bezierCurveTo(119 + b * 0.4, 115, 121 + b, 122, 122 + b, 134);
+        p.bezierCurveTo(122 + b, 146, 119 + b * 0.6, 156, 116 + b * 0.2, 164);
+    }
+    function bellyLine(p, c, b) {
+        p.moveTo(123 + c * 0.8 + b * 0.1, 108);
+        bellyCurves(p, b);
+    }
+
     // The outline of head, neck and upper body, with the chest (c) and belly (b) pushed forward as the lungs fill.
     function bodyPath(c, b) {
         const p = new Path2D();
@@ -55,8 +65,7 @@ const Figure = (() => {
         l(107, 61);                       // throat
         p.bezierCurveTo(113, 63, 119, 66, 122 + c * 0.4, 74);                        // collarbone
         p.bezierCurveTo(126 + c, 84, 127 + c, 98, 123 + c * 0.8 + b * 0.1, 108);      // chest
-        p.bezierCurveTo(119 + b * 0.4, 115, 121 + b, 124, 122 + b, 134);             // ribs into the belly
-        p.bezierCurveTo(122 + b, 146, 119 + b * 0.5, 154, 116 + b * 0.2, 164);       // belly to the lap
+        bellyCurves(p, b);
         p.lineTo(70, 164);
         p.bezierCurveTo(66, 130, 64, 104, 66, 88);    // lower back
         p.bezierCurveTo(68, 72, 80, 66, ...H(82, 62)); // shoulder blades up to the neck
@@ -80,8 +89,8 @@ const Figure = (() => {
         if (document.documentElement.dir === 'rtl') { ctx.translate(W + 16, 0); ctx.scale(-1, 1); }
 
         const L = Math.min(1, Math.max(0, level));
-        const c = 2.5 * L + 3 * Math.max(0, L - 0.72);   // the chest lifts a little, mostly at the very top (the extra sip)
-        const b = 12 * L;                                 // the belly does most of the moving
+        const c = 1.5 * L + 3 * Math.max(0, L - 0.72);   // the chest lifts a little, mostly at the very top (the extra sip)
+        const b = -3 + 24 * L;                            // the belly does nearly all of the moving
         const body = bodyPath(c, b);
 
         ctx.lineJoin = 'round';
@@ -89,53 +98,21 @@ const Figure = (() => {
         ctx.fillStyle = rgba(colors.text, 0.05);
         ctx.fill(body);
 
-        // inside the chest: the lungs, and the diaphragm under them
+        // the belly: a soft light that grows with it
         ctx.save();
         ctx.clip(body);
-        const dEnd = 110 + 6 * L, dApex = 90 + 18 * L;   // a high dome when empty; lower and flatter when full
-        const frontX = 121 + c * 0.8;
-        const lungs = new Path2D();
-        lungs.moveTo(73, dEnd - 3);
-        lungs.bezierCurveTo(68, 92, 71 - L, 72, 86, 68 - L * 1.5);
-        lungs.bezierCurveTo(96, 65 - L, 108 + c * 0.3, 66, 114 + c * 0.5, 73);
-        lungs.bezierCurveTo(119 + c, 82, 121 + c, 95, frontX - 1.5, dEnd - 4);
-        lungs.quadraticCurveTo(95, dApex - 3, 73, dEnd - 3);
-        lungs.closePath();
-        ctx.fillStyle = rgba(colors.accent, 0.14 + 0.22 * L);
-        ctx.fill(lungs);
-        ctx.lineWidth = 1.2;
-        ctx.strokeStyle = rgba(colors.accent, 0.45);
-        ctx.stroke(lungs);
-        // the windpipe
-        ctx.beginPath();
-        ctx.moveTo(...H(101, 50));
-        ctx.quadraticCurveTo(99, 62, 95, 68);
-        ctx.lineWidth = 2;
-        ctx.strokeStyle = rgba(colors.accent, 0.35);
-        ctx.stroke();
-        // the belly, gently tinted under the diaphragm
-        ctx.beginPath();
-        ctx.moveTo(64, dEnd + 2);
-        ctx.quadraticCurveTo(95, dApex + 2, frontX + 4, dEnd + 1);
-        ctx.lineTo(frontX + b + 10, 164);
-        ctx.lineTo(64, 164);
-        ctx.closePath();
-        ctx.fillStyle = rgba(colors.hold, 0.05 + 0.06 * L);
-        ctx.fill();
-        // the diaphragm
-        ctx.beginPath();
-        ctx.moveTo(66, dEnd);
-        ctx.quadraticCurveTo(95, dApex, frontX + 2, dEnd - 1);
-        ctx.lineWidth = 2.6;
-        ctx.strokeStyle = rgba(colors.hold, 0.9);
-        ctx.stroke();
+        const bx = 104 + b * 0.55, by = 134, br = 22 + 20 * L;
+        const glow = ctx.createRadialGradient(bx, by, 0, bx, by, br);
+        glow.addColorStop(0, rgba(colors.accent, 0.16 + 0.3 * L));
+        glow.addColorStop(0.55, rgba(colors.accent, 0.1 + 0.18 * L));
+        glow.addColorStop(1, rgba(colors.accent, 0));
+        ctx.fillStyle = glow;
+        ctx.fillRect(40, 80, 140, 84);
         ctx.restore();
 
         // where the belly rests on empty lungs, as a faint dotted line, so you can see it rise past it
         ctx.beginPath();
-        ctx.moveTo(123, 108);
-        ctx.bezierCurveTo(119, 115, 121, 124, 122, 134);
-        ctx.bezierCurveTo(122, 146, 119, 154, 116, 164);
+        bellyLine(ctx, 0, -3);
         ctx.setLineDash([2, 4]);
         ctx.lineWidth = 1.2;
         ctx.strokeStyle = rgba(colors.text, 0.3 * Math.min(1, L * 3));
@@ -146,6 +123,12 @@ const Figure = (() => {
         ctx.lineWidth = 1.8;
         ctx.strokeStyle = rgba(colors.text, 0.5);
         ctx.stroke(body);
+        // the front of the belly, in colour
+        ctx.beginPath();
+        bellyLine(ctx, c, b);
+        ctx.lineWidth = 3.2;
+        ctx.strokeStyle = rgba(colors.accent, 0.9);
+        ctx.stroke();
         ctx.beginPath();
         ctx.arc(EYE[0], EYE[1], 1.2, 0, Math.PI * 2);
         ctx.fillStyle = rgba(colors.text, 0.5);

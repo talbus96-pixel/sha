@@ -43,6 +43,9 @@ These are open questions the owner wants to keep thinking about. No code for the
 - On the owner's Galaxy S23+, Chrome kept a broken "already installed" record from earlier attempts, so the app was installed through **Samsung Internet** instead (≡ → Add page to → Home screen).
 
 ## Done since the first plan
+- **Wim Hof by invitation only:** hidden from everyone except the owner and people approved by email (menu → Personal invitation). Everyone else gets **A gentle rising wave**, inspired by it but with no holds and no fast breathing.
+- **Calmer breathing figure:** the diaphragm and lungs are gone; the belly and the air at the nose and mouth stand out. Closed until someone asks to see it.
+- The sunset and bloom views were removed; shape and wave stay.
 - **Wisdom quotes:** 46 quotes (Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, Stoicism, modern psychology), checked by the owner, in Hebrew, English and Russian (`js/quotes.js`; sources in `docs/`). One is picked completely at random at the end of every practice: on the "Well done" card and at the end of "Notice your surroundings".
 - **Everyday technique names:** each technique is now named by what it does for you ("Let the stress go", "Find your focus", "An even, calm rhythm", "Wind down for sleep", "A wave of energy", "My own rhythm"), with the professional name small underneath, in the same light spirit as "Notice your surroundings".
 - **Notice your surroundings, easier to use:** a quiet link always under the play button on the main screen (no longer inside the Breathing sheet); a full calm screen instead of a small pop-up that a stray tap could close; a short set-up (bowl, soft bell or no sound between prompts; background sounds on or off; both remembered); a sound and a short vibration at each new prompt so you can look up from the phone; a pause button; and an end screen with a quote, Done, and a way on to breathing.
