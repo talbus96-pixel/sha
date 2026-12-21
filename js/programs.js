@@ -60,7 +60,7 @@ const Programs = (() => {
             }
         },
         nostril: {
-            color: '#7f962c',   // moss: clear and even
+            color: '#7f962c',   // moss: a clear head
             controls: [
                 { key: 'seconds', label: 'control.eachBreath', min: 3, max: 7, step: 0.5, unit: 'unit.s' }
             ],
@@ -114,7 +114,7 @@ const Programs = (() => {
     }
 
     const QUICK_PATTERNS = [
-        { id: 'short', pattern: [4, 2, 4, 2] },   // suggested in words under the buttons ('quick.hint')
+        { id: 'short', pattern: [4, 2, 4, 2] },
         { id: 'relax', pattern: [4, 0, 6, 0] },
         { id: 'triangle', pattern: [4, 4, 4, 0] }
     ];

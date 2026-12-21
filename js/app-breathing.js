@@ -344,6 +344,7 @@ function showTechnique(id) {
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
 
+$('btn-tech-learn').addEventListener('click', () => openLearn(detailId, detailId));
 $('tech-figure-box').addEventListener('toggle', () => {
     if ($('tech-figure-box').open && detailId) Figure.show($('tech-figure'), $('figure-step'), settings, detailId);
 });

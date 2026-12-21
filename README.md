@@ -8,7 +8,7 @@ Everything runs in the web browser, on a computer or a phone. There's no account
 
 - **How to open it on a computer or phone:** [docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md)
 - **How the code works (for making changes):** [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
-- **Breath journal and Learn:** the menu has a *Breath journal* card (a calm calendar of the days you practised, with no streaks or pressure) and a *Learn* card that appears once research entries are added.
+- **Breath journal and Learn:** the menu has a *Breath journal* card (a calm calendar of the days you practised, with no streaks or pressure) and a *Learn* card: 18 short articles in plain words, linked to each other and to the techniques, each saying what was tested, what was found, what isn’t known yet, and which studies it rests on. Every technique’s page links to its article.
 - **Future plans:** [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ---
@@ -64,12 +64,12 @@ Tap the technique name at the bottom → **Techniques**. Each technique has an e
 | Find your focus · לחזור לפוקוס · Вернуть фокус | Box breathing |
 | Find your balance · להתאזן · Обрести равновесие | Coherent breathing |
 | Wind down for sleep · להירגע לפני השינה · Успокоиться перед сном | 4-7-8 breathing |
-| Quiet your thoughts · להשקיט את המחשבות · Успокоить мысли | Alternate nostril breathing (nadi shodhana) |
+| Clear your head · לנקות את הראש · Прояснить голову | Alternate nostril breathing (nadi shodhana) |
 | Wake up gently · להתעורר בעדינות · Мягко проснуться | Long breath in, short breath out (brahmana breathing) |
 | Fill up with energy · להתמלא באנרגיה · Зарядиться энергией | The Wim Hof method (only for people the owner approved) |
 | My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
 
-In the list, each technique shows what it does for you, what you do in a few words (including whether there are breath holds), and its own colour: sky blue for relief, amber for focus, green for balance, violet for sleep, moss for quieting thoughts, rose for waking up, ember for energy. The colour also marks the technique on the main screen, on its page and in My practices. Its page shows the professional name, one short sentence, and the rest under "How to do it". Techniques with breath holds carry a word of caution, and so does the Custom tab when a pattern has holds or is very fast.
+In the list, each technique shows what it does for you, what you do in a few words (including whether there are breath holds), and its own colour: sky blue for relief, amber for focus, green for balance, violet for sleep, moss for clearing the head, rose for waking up, ember for energy. The colour also marks the technique on the main screen, on its page and in My practices. Its page shows the professional name, one short sentence, and the rest under "How to do it". Techniques with breath holds carry a word of caution, and so does the Custom tab when a pattern has holds or is very fast.
 
 The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. At the top of each page, **Show me how it looks** (closed until you tap it) opens a person in profile who breathes at that technique's pace: air flows in at the nose and out of the mouth where the technique says so, and the belly swells out of the body and sinks back. Change the pace and the figure follows straight away. In the list, a small line next to each technique shows its rhythm (Wim Hof's quick breaths and long hold, the flat tops of Box breathing…). On the **Custom** tab, a dot travels around your pattern's shape at your chosen pace. Press **Start** to begin.
 

@@ -42,15 +42,40 @@ function openStats() {
 $('btn-open-stats').addEventListener('click', openStats);
 $('btn-stats-back').addEventListener('click', () => openSheet('sheet-settings'));
 
-// The research page stays hidden until the owner has added studies (js/research.js)
-$('btn-open-research').hidden = !Research.hasEntries();
-$('btn-open-research').addEventListener('click', () => {
+// The Learn page (js/research.js). learnTrail: the pages opened so far (null = the list), so Back retraces them;
+// learnFrom: the technique whose page led here, if any, to return to at the end.
+let learnTrail = [], learnFrom = null;
+function openLearn(id = null, fromTech = null) {
+    learnTrail = [id];
+    learnFrom = fromTech;
     openSheet('sheet-research');
-    Research.render($('research-body'));
-});
+    renderLearn();
+}
+function renderLearn() {
+    Research.render($('research-body'), learnTrail[learnTrail.length - 1], {
+        allowed: techAllowed,   // the Wim Hof article shows only to those who see the technique
+        go: id => {
+            learnTrail = id ? [...learnTrail, id] : [null];
+            renderLearn();
+        },
+        tryIt: id => {
+            breathingTab = 'techniques';
+            openBreathing();
+            if (id === 'wimhof') { if (!settings.wimhofCheck.blocked) openWimhof(); }
+            else showTechnique(id);
+        }
+    });
+    $('research-body').scrollTop = 0;
+}
+$('btn-open-research').addEventListener('click', () => openLearn());
 // temporary, see notes.html: the menu card and the top-bar button both open the notebook
 ['btn-open-notes', 'btn-notes'].forEach(id => $(id).addEventListener('click', () => { location.href = 'notes.html'; }));
-$('btn-research-back').addEventListener('click', () => openSheet('sheet-settings'));
+$('btn-research-back').addEventListener('click', () => {
+    learnTrail.pop();
+    if (learnTrail.length) renderLearn();
+    else if (learnFrom) openBreathing(learnFrom);
+    else openSheet('sheet-settings');
+});
 $('btn-length').addEventListener('click', () => {
     if (settings.technique === 'wimhof') openBreathing('wimhof');
     else openSheet('sheet-settings', 'length');

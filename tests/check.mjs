@@ -194,6 +194,32 @@ check('every text the code asks for with t(\'…\') exists', () => {
     return [...new Set(p)];
 });
 
+// ---------- the Learn page ----------
+
+check('Learn: every article is complete in every language, and its links and sources exist', () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/programs.js') + read('js/research.js') + ';globalThis.P = Programs; globalThis.R = Research;', sandbox);
+    const { ARTICLES, SOURCES } = sandbox.R, p = [], used = new Set();
+    for (const [id, a] of Object.entries(ARTICLES)) {
+        const tech = a.kind === 'tech';
+        if (tech !== !!sandbox.P.TECHNIQUES[id]) p.push(`${id}: kind 'tech' is for techniques, and only for them`);
+        if (tech && ![1, 2, 3].includes(a.level)) p.push(`${id}: level must be 1, 2 or 3`);
+        a.sources.forEach(s => { used.add(s); if (!SOURCES[s]) p.push(`${id}: unknown source '${s}'`); });
+        if (!a.sources.length) p.push(`${id}: has no source`);
+        a.related.forEach(r => { if (!ARTICLES[r]) p.push(`${id}: related article '${r}' doesn't exist`); });
+        for (const l of langs) {
+            for (const f of [...(tech ? [] : ['title']), 'short', 'tested', 'found', 'unknown']) {
+                if (!a[l] || !a[l][f]) { p.push(`${id}: '${f}' missing in ${l}`); continue; }
+                for (const m of a[l][f].matchAll(/\[\[(\w+)\|/g)) if (!ARTICLES[m[1]]) p.push(`${id} (${l}): links to '${m[1]}', which doesn't exist`);
+            }
+        }
+    }
+    for (const id of Object.keys(sandbox.P.TECHNIQUES)) if (!ARTICLES[id]) p.push(`technique '${id}' has no article`);
+    for (const s of Object.keys(SOURCES)) if (!used.has(s)) p.push(`source '${s}' isn't used`);
+    return p;
+});
+
 // ---------- CACHE_VERSION bumped? (only with --base) ----------
 
 const baseIdx = process.argv.indexOf('--base');

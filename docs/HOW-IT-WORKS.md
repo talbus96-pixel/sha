@@ -13,7 +13,7 @@ js/figure.js          the breathing person on a technique's page (global: Figure
 js/access.js          personal invitations: who sees Wim Hof (global: Access)
 js/reminders.js       calendar reminders (Google link, .ics)  (global: Reminders)
 js/stats.js           practice history and the Breath journal page  (global: Stats)
-js/research.js        studies for the Learn page (owner-supplied) (global: Research)
+js/research.js        the Learn page: articles and their sources (global: Research)
 js/tour.js            the guided tour                         (global: Tour)
 js/quotes.js          the wisdom quotes, picked at random       (global: Quotes)
 js/notice.js          the "Notice your surroundings" exercise  (global: Notice)
@@ -146,7 +146,10 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - `render(root)` draws the Breath journal page: a headline for this week, a 5-week calendar where practised days glow (3 shades by minutes), totals, and time per technique. Missed days are never marked. Each technique's row also shows how it was last set up (box: seconds per side; cyclic sighing / Wim Hof / coherent / wind-down: their usual summary; custom: the quick-pattern name or the stage lengths), taken from the most recent session of that kind.
 
 ## js/research.js (`Research`)
-- `ENTRIES` is empty until the owner adds studies (format in the file's header comment). While it is empty the Learn card in the menu stays hidden.
+- The Learn page works like a tiny encyclopedia: `ARTICLES` holds questions (`q`), surprising stories (`story`) and one article per technique (`tech`, same id as the technique), in three languages. The format is in the file's header comment. `[[id|words]]` makes a link to another article.
+- `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. The Wim Hof article only shows to people who can see the technique (`techAllowed`).
+- `level` says how much research there is (not how well a breath works). The labels are a trial: `SHOW_LEVELS = false` removes them everywhere.
+- Write only what the source says, including what wasn't found. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
 
 ## js/tour.js (`Tour`)
 - `STEPS` lists what to light up (a CSS selector, or `null` for a message in the middle of the screen). Each step's title and text are `tour.<key>.title` / `tour.<key>.text` in `i18n.js`.
