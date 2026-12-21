@@ -65,6 +65,7 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 
 ## js/figure.js (`Figure`)
 - `Figure.show(canvas, caption, settings, id)` starts the breathing person on a technique's page; `Figure.update(settings, id)` follows a new pace without starting over. It draws in a 200 × 160 design space (`bodyPath(c, b)` pushes the chest a little and the belly a lot; `bellyLine()` is the coloured front of the belly) and flips itself for Hebrew. The loop stops by itself once the page is hidden, and with "reduce motion" it shows one still picture.
+- `figureProgram()` adds a 0.7-second stop (`turn`) between breathing in and out, in the picture only, so the change of direction is clear.
 - `demoProgram(settings, id)` is the technique's own steps, shortened for Wim Hof (5 quick breaths and a 5-second hold). The technique list's rhythm lines use it too.
 
 - It sits in a `<details>` (`#tech-figure-box`) that is closed each time a technique's page opens; opening it calls `Figure.show()`.
