@@ -62,24 +62,26 @@ Tap the technique name at the bottom → **Techniques**. Each technique has an e
 |---|---|
 | Let the stress go · לשחרר את הלחץ · Отпустить напряжение | Cyclic sighing |
 | Find your focus · לחזור לפוקוס · Вернуть фокус | Box breathing |
-| An even, calm rhythm · קצב רגוע ושווה · Ровный спокойный ритм | Coherent breathing |
+| Find your balance · להתאזן · Обрести равновесие | Coherent breathing |
 | Wind down for sleep · להירגע לפני השינה · Успокоиться перед сном | 4-7-8 breathing |
-| A gentle rising wave · גל שעולה בעדינות · Мягко растущая волна | Inspired by the Wim Hof method |
-| A wave of energy · גל של אנרגיה · Волна энергии | The Wim Hof method (only for people the owner approved) |
+| Deepen your breath · להעמיק את הנשימה · Углубить дыхание | Inspired by the Wim Hof method |
+| Fill up with energy · להתמלא באנרגיה · Зарядиться энергией | The Wim Hof method (only for people the owner approved) |
 | My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
+
+In the list, each technique shows what it does for you, what you do in a few words (including whether there are breath holds), and its own colour: sky blue for relief, amber for focus, green for balance, violet for sleep, rose for deepening the breath, ember for energy. The colour also marks the technique on the main screen, on its page and in My practices. Its page shows the professional name, one short sentence, and the rest under "How to do it". Techniques with breath holds carry a word of caution, and so does the Custom tab when a pattern has holds or is very fast.
 
 The table below uses the professional names. **Cyclic sighing** is marked **Recommended**, and the app always opens with it. Other techniques are one tap away, and each keeps your own settings. Each one has a short explanation, a fold-out "How to do it", and a few controls. At the top of each page, **Show me how it looks** (closed until you tap it) opens a person in profile who breathes at that technique's pace: air flows in at the nose and out of the mouth where the technique says so, and the belly swells out of the body and sinks back. Change the pace and the figure follows straight away. In the list, a small line next to each technique shows its rhythm (Wim Hof's quick breaths and long hold, the flat tops of Box breathing…). On the **Custom** tab, a dot travels around your pattern's shape at your chosen pace. Press **Start** to begin.
 
 | Technique | What it is | You can set |
 |---|---|---|
-| **Cyclic sighing** | Breathe in through the nose, take a short extra sip of air to fill the lungs, then a long, slow breath out. In a 2023 Stanford study, 5 minutes a day lifted mood more than meditation. | Pace: Quick (1.5 + 0.5 · 4 s), Steady (2 + 1 · 6 s), Slow (3 + 1 · 8 s) or Deep (4 + 1 · 10 s). The breath out is always twice the breaths in, so it can't be set up wrong. |
+| **Cyclic sighing** | Breathe in through the nose, stop for a moment, take a short extra sip of air to fill the lungs, then a long, slow breath out. In a 2023 Stanford study, 5 minutes a day lifted mood more than meditation. | Pace: Quick (1.5 + 0.7 · 4.4 s), Steady (2 + 1 · 6 s), Slow (3 + 1 · 8 s) or Deep (4 + 1 · 10 s). The breath out is always twice the breaths in, so it can't be set up wrong. The two breaths in are separated by a silent pause of about a second. |
 | **Box breathing** | Breathe in, hold, breathe out, hold, all the same length. Used to stay calm and focused under pressure. | The length of each side |
-| **A gentle rising wave** | Inspired by Wim Hof's waves of breath, for everyone. Four breaths, each a little longer and fuller than the last, then two small ones to rest. No breath holds, no fast breathing (at most 8 breaths a minute), and never completely full lungs. | Pace: Steady or Slow |
+| **Deepen your breath** | Inspired by Wim Hof's waves of breath, for everyone. Four breaths, each a little longer and fuller than the last, then two small ones to rest. No breath holds, no fast breathing (at most 8 breaths a minute), and never completely full lungs. | Pace: Steady or Slow |
 | **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
 
 ## Who can see Wim Hof
 
-The Wim Hof method is hidden from everyone except the owner and the people the owner approves by email. Everyone else sees *A gentle rising wave*. There are no accounts and no server:
+The Wim Hof method is hidden from everyone except the owner and the people the owner approves by email. Everyone else sees *Deepen your breath*. There are no accounts and no server:
 
 1. **The owner** opens a private owner's link once on each device. It must never be shared or put in this project.
 2. **To approve someone:** ☰ Menu → **Personal invitation** (at the bottom) → type their email address → **Create an invitation** → **Send by email**.

@@ -52,6 +52,7 @@ const I18n = (() => {
             // steps
             'step.in': 'Breathe in',
             'step.top': 'Sip in more',
+            'step.pause': 'Pause',
             'step.holdIn': 'Hold',
             'step.out': 'Breathe out',
             'step.holdOut': 'Hold',
@@ -98,20 +99,23 @@ const I18n = (() => {
             // techniques
             'sigh.name': 'Let the stress go',
             'sigh.pro': 'Cyclic sighing',
-            'sigh.tagline': 'The quickest way to calm down',
-            'sigh.intro': 'Two breaths in through the nose, a long one then a short extra sip, followed by a long, slow breath out. In a 2023 Stanford study, five minutes a day lifted mood more than meditation.',
+            'sigh.line': 'Two breaths in, one long breath out',
+            'sigh.intro': 'Two breaths in through the nose, then one long, slow breath out. The long breath out is what calms you down.',
+            'sigh.more': 'In a 2023 Stanford study, five minutes a day lifted mood more than meditation.',
             'sigh.steps': [
                 'Breathe in through your nose until your lungs are nearly full.',
-                'Take a short second sip of air through your nose to fill them completely.',
+                'Pause for a moment, then take a short second sip of air through your nose to fill them completely.',
                 'Breathe out slowly through your mouth until your lungs are empty.',
                 'Keep going for about five minutes.'
             ],
-            'sigh.note': 'Every pace keeps the breath out about twice as long as the two breaths in. That long, slow exhale is what calms you down.',
-            'sigh.describe': 'Breathe in {a} s, sip {b} s, breathe out {c} s',
+            'sigh.note': 'Every pace keeps the breath out about twice as long as the two breaths in.',
+            'sigh.describe': 'Breathe in {a} s, short pause, sip {b} s, breathe out {c} s',
             'box.name': 'Find your focus',
             'box.pro': 'Box breathing',
-            'box.tagline': 'Focus and steady nerves',
-            'box.intro': 'Four equal sides: breathe in, hold, breathe out, hold. Used by athletes, first responders and the US Navy SEALs to stay calm and clear under pressure.',
+            'box.line': 'Four equal parts, with holds',
+            'box.intro': 'Breathe in, hold, breathe out, hold, all the same length.',
+            'box.caution': 'Holding the breath isn’t for everyone. If you are pregnant or have a breathing or heart condition or high blood pressure, choose a technique without holds. If a hold feels uncomfortable or you feel light-headed, go back to breathing normally.',
+            'box.more': 'Used by athletes, first responders and the US Navy SEALs to stay calm and clear under pressure.',
             'box.steps': [
                 'Breathe in through your nose.',
                 'Hold with your lungs full.',
@@ -119,9 +123,11 @@ const I18n = (() => {
                 'Hold with your lungs empty, then begin again.'
             ],
             'box.note': 'New to it? Start with 3 seconds per side. Comfortable? Try 5 or 6.',
-            'rising.name': 'A gentle rising wave',
+            'rising.name': 'Deepen your breath',
             'rising.pro': 'Inspired by the Wim Hof method',
-            'rising.intro': 'Four breaths, each a little longer and fuller than the one before, then two small ones to rest. It borrows the idea of waves of breath from the Wim Hof method, but not the fast breathing or the breath holds. Everything here is slow and easy.',
+            'rising.line': 'Breaths that slowly grow, no holds',
+            'rising.intro': 'Four breaths that slowly grow, then two small ones to rest. No fast breathing and no holds.',
+            'rising.more': 'The idea of waves of breath comes from the Wim Hof method, without its fast breathing and breath holds.',
             'rising.steps': [
                 'Breathe in through your nose and let your belly rise. The first breath is small.',
                 'Breathe out slowly through your mouth.',
@@ -129,10 +135,11 @@ const I18n = (() => {
                 'Take two small, soft breaths to rest, and the next wave begins.'
             ],
             'rising.note': 'If the pace doesn’t feel comfortable, just breathe the way you normally do. This is not the Wim Hof method itself, and it is not affiliated with it.',
-            'wimhof.name': 'A wave of energy',
+            'wimhof.name': 'Fill up with energy',
             'wimhof.pro': 'The Wim Hof method',
-            'wimhof.tagline': 'Energise and reset',
-            'wimhof.intro': 'Rounds of deep, quick breaths, then a hold on empty lungs for as long as feels comfortable, then a deep recovery breath. Many people feel energised and clear-headed afterwards.',
+            'wimhof.line': 'Quick breaths, then a long hold',
+            'wimhof.intro': 'Rounds of quick, deep breaths, then a hold on empty lungs for as long as feels comfortable.',
+            'wimhof.more': 'After the hold comes one deep recovery breath. Many people feel energised and clear-headed afterwards.',
             'wimhof.caution': 'Always sit or lie down. Never practise in or near water, while driving, or anywhere fainting could be dangerous. Tingling and light-headedness are common; stop if you feel unwell. If you are pregnant or have epilepsy, heart problems or high blood pressure, ask a doctor first.',
             'wimhof.steps': [
                 'Breathe in fully, then let the air go without forcing it out. Follow the rhythm.',
@@ -140,10 +147,11 @@ const I18n = (() => {
                 'Take a deep breath in and hold it for 15 seconds, then let go. That is one round.'
             ],
             'wimhof.note': 'Your hold times are shown at the end.',
-            'coherent.name': 'An even, calm rhythm',
+            'coherent.name': 'Find your balance',
             'coherent.pro': 'Coherent breathing',
-            'coherent.tagline': 'Steady and even',
-            'coherent.intro': 'Equal breaths in and out, with no holds, at about 5\u20136 breaths a minute. Researchers call this rate "coherent" because it brings heart rate and breathing into a smooth rhythm together.',
+            'coherent.line': 'Equal breaths in and out, no holds',
+            'coherent.intro': 'Slow, equal breaths in and out, about 5\u20136 a minute.',
+            'coherent.more': 'Researchers call this rate “coherent” because it brings heart rate and breathing into a smooth rhythm together.',
             'coherent.steps': [
                 'Breathe in slowly through your nose.',
                 'Breathe out slowly, the same length as the breath in.',
@@ -152,8 +160,8 @@ const I18n = (() => {
             'coherent.note': 'Most people find 5 or 5.5 seconds a side comfortable to start with.',
             'windDown.name': 'Wind down for sleep',
             'windDown.pro': '4-7-8 breathing',
-            'windDown.tagline': 'A slow count toward sleep',
-            'windDown.intro': 'Breathe in, hold, and breathe out for much longer, in a fixed 4:7:8 rhythm. Often used at bedtime, or any time you want to slow down.',
+            'windDown.line': 'A long hold and a longer breath out',
+            'windDown.intro': 'Breathe in, hold, then breathe out for even longer. Often used at bedtime.',
             'windDown.steps': [
                 'Breathe in quietly through your nose.',
                 'Hold your breath.',
@@ -161,8 +169,10 @@ const I18n = (() => {
                 'Begin again.'
             ],
             'windDown.note': 'The three sides always stay in this ratio; the pace only makes all three longer or shorter together.',
-            'windDown.caution': 'The long hold isn\u2019t for everyone. If you have a breathing or heart condition, or feel light-headed, breathe normally instead.',
+            'windDown.caution': 'Holding the breath isn’t for everyone. If you are pregnant or have a breathing or heart condition or high blood pressure, choose a technique without holds. If a hold feels uncomfortable or you feel light-headed, go back to breathing normally.',
             'windDown.describe': 'Breathe in {a} s, hold {b} s, breathe out {c} s',
+            'caution.holds': 'Holding the breath isn’t for everyone. If you are pregnant or have a breathing or heart condition or high blood pressure, choose a technique without holds. If a hold feels uncomfortable or you feel light-headed, go back to breathing normally.',   // Custom, when the pattern has holds
+            'caution.fast': 'This is fast breathing, and it can make you dizzy. Sit down, never do it in water or while driving, and stop if you feel light-headed.',   // Custom, more than 15 breaths a minute
             'control.pace': 'Pace',
             'control.eachSide': 'Each side',
             'control.breaths': 'Breaths',
@@ -469,6 +479,7 @@ const I18n = (() => {
 
             'step.in': 'שאיפה',
             'step.top': 'עוד שאיפה קצרה',
+            'step.pause': 'רגע…',
             'step.holdIn': 'עצירה',
             'step.out': 'נשיפה',
             'step.holdOut': 'עצירה',
@@ -512,20 +523,23 @@ const I18n = (() => {
 
             'sigh.name': 'לשחרר את הלחץ',
             'sigh.pro': 'אנחה מחזורית',
-            'sigh.tagline': 'הדרך המהירה ביותר להירגע',
-            'sigh.intro': 'שתי שאיפות דרך האף, ארוכה ואחריה עוד שאיפה קצרה, ואז נשיפה ארוכה ואיטית. במחקר של אוניברסיטת סטנפורד מ־2023, חמש דקות ביום שיפרו את מצב הרוח יותר ממדיטציה.',
+            'sigh.line': 'שתי שאיפות ונשיפה אחת ארוכה',
+            'sigh.intro': 'שתי שאיפות דרך האף, ואז נשיפה אחת ארוכה ואיטית. הנשיפה הארוכה היא מה שמרגיע.',
+            'sigh.more': 'במחקר של אוניברסיטת סטנפורד מ־2023, חמש דקות ביום שיפרו את מצב הרוח יותר ממדיטציה.',
             'sigh.steps': [
                 'שאפו דרך האף עד שהריאות כמעט מלאות.',
-                'קחו עוד שאיפה קצרה דרך האף כדי למלא אותן עד הסוף.',
+                'עצרו לרגע, ואז קחו עוד שאיפה קצרה דרך האף כדי למלא אותן עד הסוף.',
                 'נשפו לאט דרך הפה עד שהריאות מתרוקנות.',
                 'המשיכו כך כחמש דקות.'
             ],
-            'sigh.note': 'בכל קצב, הנשיפה ארוכה בערך פי שניים משתי השאיפות יחד. הנשיפה הארוכה והאיטית היא מה שמרגיע.',
-            'sigh.describe': 'שאיפה {a} ש׳, שאיפה קצרה {b} ש׳, נשיפה {c} ש׳',
+            'sigh.note': 'בכל קצב, הנשיפה ארוכה בערך פי שניים משתי השאיפות יחד.',
+            'sigh.describe': 'שאיפה {a} ש׳, הפסקה קצרה, עוד שאיפה {b} ש׳, נשיפה {c} ש׳',
             'box.name': 'לחזור לפוקוס',
-            'box.pro': 'נשימת קופסה',
-            'box.tagline': 'ריכוז ושקט תחת לחץ',
-            'box.intro': 'ארבע צלעות שוות: שאיפה, עצירה, נשיפה, עצירה. ספורטאים, צוותי חירום ולוחמי הקומנדו של הצי האמריקאי משתמשים בה כדי להישאר רגועים וממוקדים תחת לחץ.',
+            'box.pro': 'נשימה מרובעת',
+            'box.line': 'ארבעה חלקים שווים, עם עצירות',
+            'box.intro': 'שאיפה, עצירה, נשיפה, עצירה, כולן באותו אורך.',
+            'box.caution': 'עצירת נשימה לא מתאימה לכולם. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות. אם העצירה לא נוחה או שיש לכם סחרחורת, חזרו לנשום כרגיל.',
+            'box.more': 'ספורטאים, צוותי חירום ולוחמי הקומנדו של הצי האמריקאי משתמשים בה כדי להישאר רגועים וממוקדים תחת לחץ.',
             'box.steps': [
                 'שאפו דרך האף.',
                 'עצרו כשהריאות מלאות.',
@@ -533,9 +547,11 @@ const I18n = (() => {
                 'עצרו כשהריאות ריקות, ואז התחילו מחדש.'
             ],
             'box.note': 'חדשים בזה? התחילו ב־3 שניות לכל צלע. נוח לכם? נסו 5 או 6.',
-            'rising.name': 'גל שעולה בעדינות',
+            'rising.name': 'להעמיק את הנשימה',
             'rising.pro': 'בהשראת שיטת וים הוף',
-            'rising.intro': 'ארבע נשימות, כל אחת קצת יותר ארוכה ומלאה מהקודמת, ואחריהן שתי נשימות קטנות למנוחה. הרעיון של גלי נשימה לקוח משיטת וים הוף, אבל בלי הנשימות המהירות ובלי עצירות הנשימה שלה. הכול כאן איטי ונינוח.',
+            'rising.line': 'נשימות שגדלות לאט, בלי עצירות',
+            'rising.intro': 'ארבע נשימות שגדלות לאט, ואחריהן שתי נשימות קטנות למנוחה. בלי נשימות מהירות ובלי עצירות.',
+            'rising.more': 'הרעיון של גלי נשימה לקוח משיטת וים הוף, בלי הנשימות המהירות ובלי עצירות הנשימה שלה.',
             'rising.steps': [
                 'שאפו דרך האף ותנו לבטן להתרחב. הנשימה הראשונה קטנה.',
                 'נשפו לאט דרך הפה.',
@@ -543,10 +559,11 @@ const I18n = (() => {
                 'קחו שתי נשימות קטנות ורכות למנוחה, והגל הבא מתחיל.'
             ],
             'rising.note': 'אם הקצב לא נוח לכם, פשוט חזרו לנשום כרגיל. זו אינה שיטת וים הוף עצמה, ואין קשר רשמי בינה לבין השיטה.',
-            'wimhof.name': 'גל של אנרגיה',
+            'wimhof.name': 'להתמלא באנרגיה',
             'wimhof.pro': 'שיטת וים הוף',
-            'wimhof.tagline': 'אנרגיה ואיפוס',
-            'wimhof.intro': 'סבבים של נשימות עמוקות ומהירות, אחריהם עצירה עם ריאות ריקות כל עוד זה נוח, ולבסוף נשימת התאוששות עמוקה. אנשים רבים מרגישים אחר כך מלאי אנרגיה וצלולים.',
+            'wimhof.line': 'נשימות מהירות ואז עצירה ארוכה',
+            'wimhof.intro': 'סבבים של נשימות עמוקות ומהירות, ואחריהם עצירה עם ריאות ריקות כל עוד זה נוח.',
+            'wimhof.more': 'אחרי העצירה באה נשימת התאוששות עמוקה אחת. אנשים רבים מרגישים אחר כך מלאי אנרגיה וצלולים.',
             'wimhof.caution': 'תמיד בישיבה או בשכיבה. לעולם לא במים או לידם, בזמן נהיגה, או בכל מקום שבו התעלפות עלולה להיות מסוכנת. עקצוצים וסחרחורת קלה הם תופעה נפוצה; הפסיקו אם אתם לא מרגישים טוב. בהיריון, או אם יש לכם אפילפסיה, בעיות לב או לחץ דם גבוה, התייעצו קודם עם רופא.',
             'wimhof.steps': [
                 'שאפו עמוק, ואז שחררו את האוויר בלי לדחוף אותו החוצה. עקבו אחרי הקצב.',
@@ -554,10 +571,11 @@ const I18n = (() => {
                 'שאפו עמוק והחזיקו 15 שניות, ואז שחררו. זה סבב אחד.'
             ],
             'wimhof.note': 'זמני העצירה שלכם יוצגו בסוף.',
-            'coherent.name': 'קצב רגוע ושווה',
+            'coherent.name': 'להתאזן',
             'coherent.pro': 'נשימה קוהרנטית',
-            'coherent.tagline': 'קצובה ואחידה',
-            'coherent.intro': 'שאיפה ונשיפה שוות באורכן, בלי עצירות, בקצב של כ־5–6 נשימות בדקה. חוקרים קוראים לקצב הזה "קוהרנטי" כי הוא מביא את קצב הלב והנשימה לפעול יחד בקצב חלק.',
+            'coherent.line': 'שאיפה ונשיפה שוות, בלי עצירות',
+            'coherent.intro': 'שאיפות ונשיפות איטיות ושוות, בערך \u20665–6\u2069 בדקה.',
+            'coherent.more': 'חוקרים קוראים לקצב הזה "קוהרנטי" כי הוא מביא את קצב הלב והנשימה לפעול יחד בקצב חלק.',
             'coherent.steps': [
                 'שאפו לאט דרך האף.',
                 'נשפו לאט, באותו האורך של השאיפה.',
@@ -565,9 +583,9 @@ const I18n = (() => {
             ],
             'coherent.note': 'לרוב האנשים נוח להתחיל עם 5 או 5.5 שניות לכל צד.',
             'windDown.name': 'להירגע לפני השינה',
-            'windDown.pro': 'נשימת 4‑7‑8',
-            'windDown.tagline': 'ספירה איטית לקראת שינה',
-            'windDown.intro': 'שאיפה, עצירה ונשיפה ארוכה בהרבה, ביחס קבוע של 4:7:8. נפוץ לפני השינה, או בכל פעם שרוצים להאט.',
+            'windDown.pro': 'נשימת \u20664‑7‑8\u2069',
+            'windDown.line': 'עצירה ארוכה ונשיפה ארוכה עוד יותר',
+            'windDown.intro': 'שאיפה, עצירה, ואז נשיפה ארוכה עוד יותר. נפוץ לפני השינה.',
             'windDown.steps': [
                 'שאפו בשקט דרך האף.',
                 'עצרו את הנשימה.',
@@ -575,8 +593,10 @@ const I18n = (() => {
                 'התחילו שוב.'
             ],
             'windDown.note': 'שלושת הצדדים תמיד נשארים ביחס הזה; הקצב רק מאריך או מקצר את כולם יחד.',
-            'windDown.caution': 'העצירה הארוכה לא מתאימה לכולם. אם יש לכם בעיית נשימה או לב, או שאתם מרגישים סחרחורת, נשמו כרגיל במקום.',
+            'windDown.caution': 'עצירת נשימה לא מתאימה לכולם. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות. אם העצירה לא נוחה או שיש לכם סחרחורת, חזרו לנשום כרגיל.',
             'windDown.describe': 'שאיפה {a} ש׳, עצירה {b} ש׳, נשיפה {c} ש׳',
+            'caution.holds': 'עצירת נשימה לא מתאימה לכולם. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות. אם העצירה לא נוחה או שיש לכם סחרחורת, חזרו לנשום כרגיל.',   // Custom, when the pattern has holds
+            'caution.fast': 'זו נשימה מהירה, והיא עלולה לגרום לסחרחורת. שבו, לעולם אל תתרגלו כך במים או בזמן נהיגה, והפסיקו אם אתם מרגישים סחרחורת.',   // Custom, more than 15 breaths a minute
             'control.pace': 'קצב',
             'control.eachSide': 'כל צלע',
             'control.breaths': 'נשימות',
@@ -878,6 +898,7 @@ const I18n = (() => {
 
             'step.in': 'Вдох',
             'step.top': 'Ещё вдох',
+            'step.pause': 'Пауза',
             'step.holdIn': 'Задержка',
             'step.out': 'Выдох',
             'step.holdOut': 'Задержка',
@@ -921,20 +942,23 @@ const I18n = (() => {
 
             'sigh.name': 'Отпустить напряжение',
             'sigh.pro': 'Циклический вздох',
-            'sigh.tagline': 'Самый быстрый способ успокоиться',
-            'sigh.intro': 'Два вдоха через нос (длинный, а за ним короткий дополнительный) и долгий медленный выдох. В исследовании Стэнфорда 2023 года пять минут в день улучшали настроение сильнее, чем медитация.',
+            'sigh.line': 'Два вдоха и один долгий выдох',
+            'sigh.intro': 'Два вдоха через нос, затем один долгий медленный выдох. Именно долгий выдох успокаивает.',
+            'sigh.more': 'В исследовании Стэнфорда 2023 года пять минут в день улучшали настроение сильнее, чем медитация.',
             'sigh.steps': [
                 'Вдохните через нос, пока лёгкие почти не наполнятся.',
-                'Сделайте короткий второй вдох через нос, чтобы наполнить их полностью.',
+                'Остановитесь на мгновение, затем сделайте короткий второй вдох через нос, чтобы наполнить их полностью.',
                 'Медленно выдохните через рот, пока лёгкие не опустеют.',
                 'Продолжайте около пяти минут.'
             ],
-            'sigh.note': 'В любом темпе выдох примерно вдвое длиннее двух вдохов вместе. Именно долгий медленный выдох успокаивает.',
-            'sigh.describe': 'Вдох {a} с, довдох {b} с, выдох {c} с',
+            'sigh.note': 'В любом темпе выдох примерно вдвое длиннее двух вдохов вместе.',
+            'sigh.describe': 'Вдох {a} с, короткая пауза, довдох {b} с, выдох {c} с',
             'box.name': 'Вернуть фокус',
             'box.pro': 'Квадратное дыхание',
-            'box.tagline': 'Концентрация и спокойствие',
-            'box.intro': 'Четыре равные стороны: вдох, задержка, выдох, задержка. Его используют спортсмены, спасатели и бойцы спецназа ВМС США, чтобы сохранять спокойствие и ясность под давлением.',
+            'box.line': 'Четыре равные части, с задержками',
+            'box.intro': 'Вдох, задержка, выдох, задержка, всё одинаковой длины.',
+            'box.caution': 'Задержка дыхания подходит не всем. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек. Если задержка неприятна или кружится голова, вернитесь к обычному дыханию.',
+            'box.more': 'Его используют спортсмены, спасатели и бойцы спецназа ВМС США, чтобы сохранять спокойствие и ясность под давлением.',
             'box.steps': [
                 'Вдохните через нос.',
                 'Задержите дыхание с полными лёгкими.',
@@ -942,9 +966,11 @@ const I18n = (() => {
                 'Задержите дыхание с пустыми лёгкими и начните снова.'
             ],
             'box.note': 'Только начинаете? Начните с 3 секунд на сторону. Комфортно? Попробуйте 5 или 6.',
-            'rising.name': 'Мягко растущая волна',
+            'rising.name': 'Углубить дыхание',
             'rising.pro': 'По мотивам метода Вима Хофа',
-            'rising.intro': 'Четыре вдоха, каждый чуть длиннее и полнее предыдущего, затем два небольших для отдыха. Идея волн дыхания взята из метода Вима Хофа, но без его быстрого дыхания и без задержек. Здесь всё медленно и легко.',
+            'rising.line': 'Медленно растущие вдохи, без задержек',
+            'rising.intro': 'Четыре медленно растущих вдоха, затем два небольших для отдыха. Без быстрого дыхания и без задержек.',
+            'rising.more': 'Идея волн дыхания взята из метода Вима Хофа, но без его быстрого дыхания и задержек.',
             'rising.steps': [
                 'Вдохните через нос и позвольте животу подняться. Первый вдох небольшой.',
                 'Медленно выдохните через рот.',
@@ -952,10 +978,11 @@ const I18n = (() => {
                 'Сделайте два небольших мягких вдоха для отдыха, и начнётся следующая волна.'
             ],
             'rising.note': 'Если ритм вам неудобен, просто дышите как обычно. Это не сам метод Вима Хофа, и официально с ним не связано.',
-            'wimhof.name': 'Волна энергии',
+            'wimhof.name': 'Зарядиться энергией',
             'wimhof.pro': 'Метод Вим Хофа',
-            'wimhof.tagline': 'Энергия и перезагрузка',
-            'wimhof.intro': 'Раунды глубоких быстрых вдохов, затем задержка на выдохе, пока комфортно, и глубокий восстановительный вдох. Многие после этого чувствуют прилив сил и ясность.',
+            'wimhof.line': 'Быстрые вдохи, затем долгая задержка',
+            'wimhof.intro': 'Раунды быстрых глубоких вдохов, затем задержка на выдохе, пока комфортно.',
+            'wimhof.more': 'После задержки следует один глубокий восстановительный вдох. Многие после этого чувствуют прилив сил и ясность.',
             'wimhof.caution': 'Всегда выполняйте сидя или лёжа. Никогда не практикуйте в воде или рядом с ней, за рулём или там, где обморок может быть опасен. Покалывание и лёгкое головокружение — обычное явление; остановитесь, если почувствуете себя плохо. При беременности, эпилепсии, проблемах с сердцем или высоком давлении сначала посоветуйтесь с врачом.',
             'wimhof.steps': [
                 'Глубоко вдохните, затем отпустите воздух, не выталкивая его. Следуйте ритму.',
@@ -963,10 +990,11 @@ const I18n = (() => {
                 'Глубоко вдохните и задержите дыхание на 15 секунд, затем отпустите. Это один раунд.'
             ],
             'wimhof.note': 'Время ваших задержек будет показано в конце.',
-            'coherent.name': 'Ровный спокойный ритм',
+            'coherent.name': 'Обрести равновесие',
             'coherent.pro': 'Когерентное дыхание',
-            'coherent.tagline': 'Ровно и размеренно',
-            'coherent.intro': 'Равные по длине вдох и выдох, без задержек, около 5\u20136 дыханий в минуту. Такой темп называют «когерентным», потому что он сводит пульс и дыхание в единый плавный ритм.',
+            'coherent.line': 'Равные вдох и выдох, без задержек',
+            'coherent.intro': 'Медленные равные вдохи и выдохи, около 5\u20136 в минуту.',
+            'coherent.more': 'Такой темп называют «когерентным», потому что он сводит пульс и дыхание в единый плавный ритм.',
             'coherent.steps': [
                 'Медленно вдохните через нос.',
                 'Медленно выдохните, так же долго, как вдох.',
@@ -975,8 +1003,8 @@ const I18n = (() => {
             'coherent.note': 'Большинству удобно начать с 5 или 5.5 секунды на сторону.',
             'windDown.name': 'Успокоиться перед сном',
             'windDown.pro': 'Дыхание 4‑7‑8',
-            'windDown.tagline': 'Медленный счёт ко сну',
-            'windDown.intro': 'Вдох, задержка и гораздо более долгий выдох, в постоянном ритме 4:7:8. Часто используется перед сном или когда хочется замедлиться.',
+            'windDown.line': 'Долгая задержка и ещё более долгий выдох',
+            'windDown.intro': 'Вдох, задержка, затем ещё более долгий выдох. Часто используется перед сном.',
             'windDown.steps': [
                 'Тихо вдохните через нос.',
                 'Задержите дыхание.',
@@ -984,8 +1012,10 @@ const I18n = (() => {
                 'Начните заново.'
             ],
             'windDown.note': 'Соотношение трёх фаз всегда одинаковое; темп лишь удлиняет или укорачивает их все вместе.',
-            'windDown.caution': 'Долгая задержка подходит не всем. Если у вас проблемы с дыханием или сердцем, либо кружится голова, дышите обычным образом.',
+            'windDown.caution': 'Задержка дыхания подходит не всем. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек. Если задержка неприятна или кружится голова, вернитесь к обычному дыханию.',
             'windDown.describe': 'Вдох {a} с, задержка {b} с, выдох {c} с',
+            'caution.holds': 'Задержка дыхания подходит не всем. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек. Если задержка неприятна или кружится голова, вернитесь к обычному дыханию.',   // Custom, when the pattern has holds
+            'caution.fast': 'Это быстрое дыхание, от него может закружиться голова. Сядьте, никогда не делайте так в воде или за рулём и остановитесь, если почувствуете головокружение.',   // Custom, more than 15 breaths a minute
             'control.pace': 'Темп',
             'control.eachSide': 'Каждая сторона',
             'control.breaths': 'Вдохи',

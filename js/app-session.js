@@ -194,6 +194,7 @@ function updateReadout(step) {
     phaseLabel.textContent = t(step.label);
     if (step.open) phaseCount.textContent = fmtTime(session.clock - step.start);
     else if (step.count) phaseCount.textContent = step.count;
+    else if (step.kind === 'pause') phaseCount.textContent = '\u00a0';   // too short to count
     else phaseCount.textContent = Math.max(1, Math.ceil(step.start + step.secs - session.clock));
 }
 
@@ -437,7 +438,7 @@ function breathPulses(step) {
 }
 
 function vibrate(step) {
-    if (!settings.vibrate || !canVibrate || step.cueKind === 'powerIn' || step.cueKind === 'powerOut') return;
+    if (!settings.vibrate || !canVibrate || ['powerIn', 'powerOut', 'pause'].includes(step.cueKind)) return;
     const pattern = settings.vibrateFollow
         ? breathPulses(step)
         : { in: 40, top: 20, out: [30, 80, 30], retain: [60, 60, 60] }[step.cueKind] || 15;

@@ -93,10 +93,14 @@ const Visual = (() => {
 
         if (shape.type === 'loop') {
             const g = loopGeometry(box);
+            const gap = shape.arcs.length > 1 ? 0.012 : 0;
+            const PAUSE_GAP = 0.03;   // a wider opening where the dot stops for a moment
             shape.arcs.forEach(([a, b], i) => {
-                const gap = shape.arcs.length > 1 ? 0.012 : 0;
+                if (shape.kinds[i] === 'pause') return;
+                const from = a + (shape.kinds[i - 1] === 'pause' ? PAUSE_GAP : gap);
+                const to = b - (shape.kinds[i + 1] === 'pause' ? PAUSE_GAP : gap);
                 ctx.beginPath();
-                ctx.arc(g.cx, g.cy, g.r, loopAngle(a + gap), loopAngle(b - gap));
+                ctx.arc(g.cx, g.cy, g.r, loopAngle(from), loopAngle(to));
                 ctx.strokeStyle = withAlpha(edgeColor(shape.kinds[i]), i === activeEdge ? 0.95 : 0.28);
                 ctx.stroke();
             });
@@ -223,14 +227,14 @@ const Visual = (() => {
 
     // ---------- a technique's rhythm, small ----------
     // For the technique list: the lung level over a cycle or two, as a little line with a soft fill.
-    function drawRhythm(ctx, box, levelAt, secs) {
+    function drawRhythm(ctx, box, levelAt, secs, color = colors.accent) {
         const pts = [];
         for (let x = 0; x <= box.w; x += 1) {
             pts.push([box.x + x, box.y + box.h - levelAt(secs * x / box.w) * box.h]);
         }
         const grad = ctx.createLinearGradient(0, box.y, 0, box.y + box.h);
-        grad.addColorStop(0, withAlpha(colors.accent, 0.22));
-        grad.addColorStop(1, withAlpha(colors.accent, 0));
+        grad.addColorStop(0, withAlpha(color, 0.3));
+        grad.addColorStop(1, withAlpha(color, 0.05));
         ctx.beginPath();
         ctx.moveTo(box.x, box.y + box.h);
         pts.forEach(p => ctx.lineTo(p[0], p[1]));
@@ -243,7 +247,7 @@ const Visual = (() => {
         ctx.lineWidth = 1.6;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
-        ctx.strokeStyle = withAlpha(colors.accent, 0.9);
+        ctx.strokeStyle = color;
         ctx.stroke();
     }
 

@@ -595,7 +595,7 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .notice-link.in-session .when-session { display: inline; }
 
 /* My practices (saved set-ups) */
-.practices { margin-bottom: 4px; }
+.practices { margin: 14px 0 4px; }
 .practice-row { display: flex; align-items: center; gap: 4px; margin-top: 8px; }
 .practice-row:first-of-type { margin-top: 0; }
 .practice-row .preset { flex: 1; min-width: 0; }
@@ -700,7 +700,7 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .back-btn { margin-inline-start: -12px; }
 .sheet-head h2 { flex: 1; }
 
-.tech-pro { margin: -6px 0 10px; font-size: 0.85rem; color: var(--muted); }
+.tech-pro { display: flex; align-items: center; gap: 8px; margin: -6px 0 10px; font-size: 0.85rem; color: var(--muted); }
 /* the breathing figure at the top of a technique's page */
 .tech-figure { margin: 0 0 10px; }
 .tech-figure summary { cursor: pointer; color: var(--accent); font-size: 0.9rem; padding: 6px 0; }
@@ -782,7 +782,9 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .preset.selected { border-color: var(--accent); background: var(--accent-soft); }
 .preset-name { font-size: 1rem; }
 .preset-text { flex: 1; min-width: 0; }
-.tech-rhythm { flex: none; width: 40px; height: 28px; opacity: 0.9; }
+.tech-rhythm { flex: none; width: 48px; height: 40px; padding: 5px 4px; border-radius: 12px; background: color-mix(in srgb, var(--tech) 13%, transparent); }
+/* each technique's own colour (Programs.TECHNIQUES), as a small dot beside its name */
+.tech-dot { flex: none; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--tech, var(--muted)); }
 .tech-list .preset { gap: 10px; padding-inline: 14px 12px; }
 .preset.locked .tech-rhythm { opacity: 0.4; }
 .preset-desc { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
