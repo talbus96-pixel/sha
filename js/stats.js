@@ -95,7 +95,7 @@ const Stats = (() => {
         if (id === 'custom') {
             const quick = Programs.QUICK_PATTERNS.find(q => q.pattern.every((v, i) => v === detail[i]));
             if (quick) return t('quick.' + quick.id);
-            return detail.filter(n => n > 0).map(Programs.fmt).join(' · ');
+            return Programs.ltr(detail.filter(n => n > 0).map(Programs.fmt).join('-'));
         }
         const tech = Programs.TECHNIQUES[id];
         return tech && tech.summary ? tech.summary(detail) : '';

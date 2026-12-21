@@ -5,6 +5,8 @@
 
 let breathingTab = settings.technique === 'custom' ? 'custom' : 'techniques';
 
+const techColor = id => (T[id] ? T[id].color : 'var(--muted)');   // your own rhythm stays neutral
+
 function updateChip() {
     const tech = settings.technique;
     if (tech === 'custom') {
@@ -16,6 +18,7 @@ function updateChip() {
         $('pattern-name').textContent = Programs.text(tech, 'name');
         $('pattern-nums').textContent = T[tech].summary(settings[tech]);
     }
+    $('btn-pattern').style.setProperty('--tech', techColor(tech));
     const wim = tech === 'wimhof';
     $('btn-exhale-tone').hidden = !wim;
     $('stage').classList.toggle('has-tone', wim);
@@ -59,10 +62,11 @@ function renderTechList() {
         const row = document.createElement('button');
         row.className = 'preset' + (settings.technique === id ? ' selected' : '');
         row.innerHTML = `<canvas class="tech-rhythm" aria-hidden="true"></canvas><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>`;
-        // the everyday name in large type, the professional name small underneath
+        row.style.setProperty('--tech', techColor(id));
+        // what it does for you in large type, what you do small underneath; the professional name is on its page
         row.querySelector('.preset-name').textContent = Programs.text(id, 'name');
         if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
-        row.querySelector('.preset-desc').textContent = Programs.text(id, 'pro');
+        row.querySelector('.preset-desc').textContent = Programs.text(id, 'line');
         const locked = id === 'wimhof' && settings.wimhofCheck.blocked;
         if (locked) {
             row.classList.add('locked');
@@ -77,12 +81,13 @@ function renderTechList() {
 }
 
 // The little line at the start of each technique: how the breath rises and falls, at the chosen pace.
+// All use the same stretch of time, so a slow breath looks wider than a quick one.
 function drawRhythmGlyph(cv, id) {
     const { ctx, w, h } = Visual.fit(cv);
     const prog = Figure.demoProgram(settings, id);
     const line = Programs.timeline(prog);
-    const secs = prog.cycle ? Programs.cycleSeconds(prog) * (prog.cycle.length > 6 ? 1 : 2) : prog.list.reduce((a, s) => a + s.secs, 0);
-    Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs);
+    const secs = prog.cycle && prog.cycle.length > 6 ? 37 : Math.max(20, prog.cycle ? Programs.cycleSeconds(prog) : 0);   // 'rising' needs longer, to show it grow
+    Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs, techColor(id));
 }
 
 // ---------- Wim Hof safety check ----------
@@ -157,7 +162,7 @@ function describePractice(p) {
     if (p.tech === 'custom') {
         const quick = Programs.QUICK_PATTERNS.find(q => q.pattern.every((v, i) => v === p.params[i]));
         name = t(quick ? 'quick.' + quick.id : 'custom');
-        summary = p.params.filter(n => n > 0).map(fmtNum).join(' · ');
+        summary = Programs.ltr(p.params.filter(n => n > 0).map(fmtNum).join('-'));
     } else {
         name = Programs.text(p.tech, 'name');
         summary = T[p.tech].summary(p.params);
@@ -215,7 +220,8 @@ function practiceButton(p, repeat) {
     const d = describePractice(p);
     const row = document.createElement('button');
     row.className = 'preset' + (repeat ? ' repeat' : '');
-    row.innerHTML = `<div><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="play-mark" aria-hidden="true"><use href="#i-play"/></svg>`;
+    row.style.setProperty('--tech', techColor(p.tech));
+    row.innerHTML = `<span class="tech-dot" aria-hidden="true"></span><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="play-mark" aria-hidden="true"><use href="#i-play"/></svg>`;
     row.querySelector('.preset-name').textContent = repeat ? t('practice.repeatLast') : d.name;
     row.querySelector('.preset-desc').textContent = repeat ? `${d.name} · ${d.detail}` : d.detail;
     if (p.tech === 'wimhof' && wimhofLocked()) {
@@ -318,6 +324,7 @@ function showTechnique(id) {
     $('btn-tech-back').hidden = false;
     $('pattern-title').textContent = tx('name');
     if (T[id].recommended) $('pattern-title').appendChild(badge());
+    $('tech-detail').style.setProperty('--tech', techColor(id));
     $('tech-pro').textContent = tx('pro');
     $('tech-intro').textContent = tx('intro');
     $('tech-caution').hidden = !tx('caution');
@@ -329,6 +336,8 @@ function showTechnique(id) {
         li.textContent = text;
         steps.appendChild(li);
     });
+    $('tech-more').textContent = tx('more') || '';
+    $('tech-more').hidden = !tx('more');
     $('tech-note').textContent = tx('note') || '';
     renderTechControls();
     $('tech-figure-box').open = false;   // the moving figure only shows when someone asks for it
@@ -408,6 +417,7 @@ $('btn-tech-start').addEventListener('click', () => {
     start();
 });
 
+const FAST_CYCLE = 4;   // seconds: shorter than this is more than 15 breaths a minute
 function renderCustom() {
     const p = settings.custom.pattern;
     const grid = $('stepper-grid');
@@ -429,6 +439,11 @@ function renderCustom() {
 
     const cycle = p.reduce((a, b) => a + b, 0);
     $('bpm-hint').textContent = t('bpmHint', { c: fmtNum(cycle), n: fmtNum(60 / cycle) });
+
+    // a word of care for long holds and for very fast breathing, only when the pattern has them
+    const warn = [p[1] > 0 || p[3] > 0 ? t('caution.holds') : '', cycle < FAST_CYCLE ? t('caution.fast') : ''].filter(Boolean);
+    $('custom-caution').hidden = !warn.length;
+    $('custom-caution').textContent = warn.join(' ');
 
     const chips = $('quick-patterns');
     chips.innerHTML = '';

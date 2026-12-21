@@ -118,6 +118,21 @@ check("'rising' (shown to everyone) has no breath holds, no fast breathing and n
     return p;
 });
 
+check('every technique that holds the breath has a word of caution, in every language', () => {
+    const src = read('js/programs.js') + ';globalThis.P = Programs;';
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(src, sandbox);
+    const P = sandbox.P, strings = loadStrings(), p = [];
+    const defaults = { sigh: {}, box: { count: 4 }, rising: {}, wimhof: { breaths: 30, rounds: 3 }, coherent: { seconds: 5 }, windDown: {} };
+    for (const id of Object.keys(P.TECHNIQUES)) {
+        const prog = P.build({ ...defaults, technique: id });
+        const holds = (prog.cycle || prog.list).some(s => s.kind === 'holdIn' || s.kind === 'holdOut');
+        if (holds) for (const l of Object.keys(strings)) if (!strings[l][`${id}.caution`]) p.push(`'${id}.caution' missing in ${l}`);
+    }
+    return p;
+});
+
 check('the owner\'s private key is not in the app', () =>
     ['index.html', 'service-worker.js', ...readdirJs('js')].filter(f => /#owner=[\w-]{20,}|\bd:\s*'[\w-]{40,}'/.test(read(f)))
         .map(f => `${f} seems to contain the owner's private key: remove it and make a new pair of keys`));

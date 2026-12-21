@@ -1,18 +1,24 @@
 // Breathing programs: the techniques, custom patterns, the step timeline, and the shape of each cycle.
 //
 // A program is a list of steps. Each step has a kind:
-//   in, top (an extra sip of air), holdIn (hold with full lungs), out, holdOut (hold with empty lungs)
+//   in, pause (a short stop between two breaths in), top (an extra sip of air), holdIn (hold with full lungs), out, holdOut (hold with empty lungs)
 // plus its length in seconds and the lung level it goes from and to (0 = empty, 1 = full).
 // Repeating programs give a `cycle`; programs with a fixed end (Wim Hof) give a `list`.
 const Programs = (() => {
     const t = (key, vars) => I18n.t(key, vars);
+    // numbers with signs between them (4-7-8, 2 + 1 · 6) keep their left-to-right order inside Hebrew text
+    const ltr = s => `\u2066${s}\u2069`;
     const secs = n => `${fmt(n)} ${t('unit.s')}`;
 
-    // Texts come from i18n.js under '<id>.name', '<id>.tagline', '<id>.intro', '<id>.steps',
-    // '<id>.note' and '<id>.caution'; read them with text(id, 'intro').
+    // Texts come from i18n.js under '<id>.name' (what it does for you), '<id>.line' (what you do, in a few words),
+    // '<id>.pro' (professional name), '<id>.intro', '<id>.steps', '<id>.more', '<id>.note' and '<id>.caution';
+    // read them with text(id, 'intro').
+    // color: each technique's own colour, by its character, wherever techniques are listed. They are
+    // middle tones that show on light and dark themes alike. Never the only difference between two rows.
     const TECHNIQUES = {
         sigh: {
             recommended: true,
+            color: '#2f8fcb',   // open sky: relief
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['quick', 'pace.quick'], ['steady', 'pace.steady'], ['slow', 'pace.slow'], ['deep', 'pace.deep']] }
             ],
@@ -22,22 +28,25 @@ const Programs = (() => {
             },
             summary: p => {
                 const s = sighTimes(p);
-                return `${fmt(s.inhale)} + ${fmt(s.top)} · ${fmt(s.exhale)}`;
+                return ltr(`${fmt(s.inhale)} + ${fmt(s.top)} · ${fmt(s.exhale)}`);
             }
         },
         box: {
+            color: '#b9800f',   // a warm spotlight: focus
             controls: [
                 { key: 'count', label: 'control.eachSide', min: 2, max: 10, step: 0.5, unit: 'unit.s' }
             ],
             summary: p => secs(p.count)
         },
         coherent: {
+            color: '#2f9a63',   // green: balance
             controls: [
                 { key: 'seconds', label: 'control.eachSide', min: 4, max: 7, step: 0.5, unit: 'unit.s' }
             ],
             summary: p => secs(p.seconds)
         },
         windDown: {
+            color: '#7a6bd6',   // dusk violet: sleep
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['gentle', 'pace.gentle'], ['steady', 'pace.steady'], ['deep', 'pace.deep']] }
             ],
@@ -47,17 +56,19 @@ const Programs = (() => {
             },
             summary: p => {
                 const w = windDownTimes(p);
-                return `${fmt(w.inhale)}-${fmt(w.hold)}-${fmt(w.exhale)}`;
+                return ltr(`${fmt(w.inhale)}-${fmt(w.hold)}-${fmt(w.exhale)}`);
             }
         },
         // the gentle stand-in for Wim Hof that everyone sees: see buildRising()
         rising: {
+            color: '#cf5f92',   // rose: soft and growing
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['steady', 'pace.steady'], ['slow', 'pace.slow']] }
             ],
             summary: p => t('pace.' + (RISING_PACES[p.pace] ? p.pace : 'steady'))
         },
         wimhof: {
+            color: '#de5a35',   // ember: energy
             controls: [
                 { key: 'breaths', label: 'control.breaths', min: 20, max: 50, step: 5 },
                 { key: 'rounds', label: 'control.rounds', min: 1, max: 5, step: 1 },
@@ -103,12 +114,13 @@ const Programs = (() => {
     };
     function windDownTimes(p) { return WINDDOWN_PACES[p.pace] || WINDDOWN_PACES.steady; }
 
-    // Cyclic sighing paces: the breath out is always twice the two breaths in combined.
+    // Cyclic sighing paces: the breath out is always twice the two breaths in combined. The pause between
+    // the two breaths in is a real, silent stop, so the second one is clearly a separate breath.
     const SIGH_PACES = {
-        quick: { inhale: 1.5, top: 0.5, exhale: 4 },
-        steady: { inhale: 2, top: 1, exhale: 6 },
-        slow: { inhale: 3, top: 1, exhale: 8 },
-        deep: { inhale: 4, top: 1, exhale: 10 }
+        quick: { inhale: 1.5, pause: 0.7, top: 0.7, exhale: 4.4 },
+        steady: { inhale: 2, pause: 1, top: 1, exhale: 6 },
+        slow: { inhale: 3, pause: 1, top: 1, exhale: 8 },
+        deep: { inhale: 4, pause: 1.2, top: 1, exhale: 10 }
     };
     function sighTimes(p) { return SIGH_PACES[p.pace] || SIGH_PACES.steady; }
     const RECOVERY_HOLD = 15;
@@ -121,7 +133,7 @@ const Programs = (() => {
         steps.forEach((s, i) => {
             s.from = level;
             if (s.peak != null) s.to = s.peak;   // a breath that isn't meant to fill the lungs
-            else if (s.kind === 'in') s.to = steps[i + 1] && steps[i + 1].kind === 'top' ? 0.72 : 1;
+            else if (s.kind === 'in') s.to = steps[i + 1] && steps[i + 1].kind === 'pause' ? 0.72 : 1;
             else if (s.kind === 'top') s.to = 1;
             else if (s.kind === 'out') s.to = 0;
             else s.to = level;
@@ -147,6 +159,7 @@ const Programs = (() => {
             return {
                 cycle: withAir('sigh', finishCycle([
                     { kind: 'in', secs: p.inhale },
+                    { kind: 'pause', secs: p.pause },
                     { kind: 'top', secs: p.top },
                     { kind: 'out', secs: p.exhale, label: 'step.outSlow' }
                 ]))
@@ -169,7 +182,7 @@ const Programs = (() => {
         return { cycle: cycleFromPattern(settings.custom.pattern) };
     }
 
-    // "A gentle rising wave", inspired by Wim Hof's waves of breath but without the two things that can
+    // "Deepen your breath" (rising), inspired by Wim Hof's waves of breath but without the two things that can
     // make someone faint there: fast, heavy breathing and holding the breath. KEEP IT THAT WAY:
     // no holds at all, never more than about 8 breaths a minute, a breath out longer than the breath in,
     // and never completely full lungs (peak below 1). tests/check.mjs checks these limits.
@@ -293,11 +306,13 @@ const Programs = (() => {
         const hasHold = steps.some(s => s.kind === 'holdIn' || s.kind === 'holdOut');
         const vis = s => (isFinite(s.secs) ? s.secs : s.vis);
         if (!hasHold) {
-            const total = steps.reduce((a, s) => a + vis(s), 0);
+            // the dot stands still during a pause, so a pause takes no room on the loop
+            const room = s => (s.kind === 'pause' ? 0 : vis(s));
+            const total = steps.reduce((a, s) => a + room(s), 0);
             let acc = 0;
             const arcs = steps.map(s => {
                 const a = acc / total;
-                acc += vis(s);
+                acc += room(s);
                 return [a, acc / total];
             });
             return { type: 'loop', arcs, kinds: steps.map(s => s.kind) };
@@ -319,5 +334,5 @@ const Programs = (() => {
         return { type: 'poly', edges, kinds: steps.map(s => s.kind), minX: Math.min(...xs), maxX: Math.max(...xs) };
     }
 
-    return { TECHNIQUES, QUICK_PATTERNS, text, build, timeline, cycleSeconds, fmt };
+    return { TECHNIQUES, QUICK_PATTERNS, text, build, timeline, cycleSeconds, fmt, ltr };
 })();

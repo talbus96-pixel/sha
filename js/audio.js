@@ -283,6 +283,9 @@ const Sound = (() => {
         } else if (FALLING.includes(kind)) {
             v.out.gain.linearRampToValueAtTime(0.07, t + seconds);
             v.filter.frequency.exponentialRampToValueAtTime(260, t + seconds);
+        } else if (kind === 'pause') {
+            // a clear dip between the two breaths in, so the second one is heard as a new breath
+            v.out.gain.linearRampToValueAtTime(0.07, t + Math.min(0.35, seconds * 0.5));
         } else if (v.out.gain.value < 0.06) {
             // resuming during a hold on empty lungs: bring the quiet drone back in
             v.out.gain.linearRampToValueAtTime(0.07, t + 1);
@@ -393,7 +396,7 @@ const Sound = (() => {
         lowTick();
     }
 
-    // kind: 'in' | 'top' (extra sip in) | 'holdIn' | 'out' | 'holdOut' | 'retain' | 'powerIn' | 'powerOut'
+    // kind: 'in' | 'pause' (a short, silent stop) | 'top' (extra sip in) | 'holdIn' | 'out' | 'holdOut' | 'retain' | 'powerIn' | 'powerOut'
     // seconds: how long the step lasts.
     function cue(kind, seconds) {
         if (!ctx || cueStyle === 'off') return;
