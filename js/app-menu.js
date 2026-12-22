@@ -110,13 +110,19 @@ const BALL_COLORS = [
     ['rose', '#e85d75']
 ];
 
+// The moon/sun button says what it will switch to (also called after a language change).
+function labelThemeButton() {
+    $('btn-theme').setAttribute('aria-label', t(isDark(settings.theme) ? 'aria.themeLight' : 'aria.themeDark'));
+}
+
 function applyTheme() {
     if (isDark(settings.theme)) settings.lastDark = settings.theme; else settings.lastLight = settings.theme;
     document.body.dataset.theme = settings.theme;
     if (settings.ballColor) document.body.style.setProperty('--ball', settings.ballColor);
     else document.body.style.removeProperty('--ball');
     $('theme-icon').setAttribute('href', isDark(settings.theme) ? '#i-sun' : '#i-moon');
-    $('btn-theme').setAttribute('aria-label', t(isDark(settings.theme) ? 'aria.themeLight' : 'aria.themeDark'));
+    labelThemeButton();
+    document.documentElement.style.colorScheme = isDark(settings.theme) ? 'dark' : 'light';   // scrollbars and the like
     const color = getComputedStyle(document.body).getPropertyValue('--bg-bottom').trim();
     document.querySelector('meta[name="theme-color"]').setAttribute('content', color);
     Visual.readColors();
@@ -135,6 +141,8 @@ function followPhone() {
     renderSettingsSheet();
 }
 if (darkQuery) darkQuery.addEventListener('change', followPhone);
+// The phone may have turned dark while the app was asleep in the background, so look again on return.
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') followPhone(); });
 // Picking a look that goes against the phone means "I want this": stop following the phone,
 // or the app would switch it back the next time it opens.
 function stopFollowingIfOpposite() {
@@ -327,6 +335,7 @@ function setLanguage(code) {
     if (airway.dataset.air) $('airway-text').textContent = t(airway.dataset.words);
     setPlayIcon(sessionActive());
     applyMute();
+    labelThemeButton();
     renderMenu();
 }
 
