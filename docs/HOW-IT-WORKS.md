@@ -79,7 +79,7 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 
 ## Only documented breaths
 The owner's rule: the app only includes breaths that exist in popular or scientific literature; never invent one. An earlier technique, `rising`, was invented here and has been removed (only its name stays in `i18n.js`, for old journal entries).
-- `wake` (long breath in, short breath out, 2:1): yoga's "brahmana" breathing. The long-in, short-out rhythm was tested by Van Diest et al. 2014 (doi 10.1007/s10484-014-9253-x) and Telles et al. 2023 (doi 10.4103/ijoy.ijoy_53_23); neither showed that it energises more than other breathing, and its page says so. `tests/check.mjs` keeps it gentle: no holds, at most 10 breaths a minute, never completely full lungs (`peak`).
+- `wake` (long breath in, short breath out, 2:1): yoga's "brahmana" breathing. The long-in, short-out rhythm was tested by Van Diest et al. 2014 (doi 10.1007/s10484-014-9253-x) and Telles et al. 2023 (doi 10.4103/ijoy.ijoy_53_23); neither showed that it energises more than other breathing, so the app only says that yoga considers it energising; don't claim more. `tests/check.mjs` keeps it gentle: no holds, at most 10 breaths a minute, never completely full lungs (`peak`).
 - `nostril` (alternate nostril breathing, nadi shodhana), the version without holds. Review: Nam et al. 2024 (doi 10.1159/000539707). The nostril is in each step's `label`; `airNote` replaces the "through your nose" words with which nostril to close.
 
 ## Nose or mouth (`step.air`)
@@ -150,7 +150,7 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. The Wim Hof article only shows to people who can see the technique (`techAllowed`).
 - In Learn, techniques go by their professional name (`<id>.pro`), with the everyday name and colour under it, and in the article also the yoga name (`<id>.yoga`), only where a documented one exists: box, nostril, wake.
 - `level` says how much research there is (not how well a breath works). The labels are a trial: `SHOW_LEVELS = false` removes them everywhere.
-- Write only what the source says, including what wasn't found. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
+- The page is there to encourage (the owner's wish): no general doubts, only cautions of real use (`note`, shown as "Good to know"). Still, write only what the source says and never claim an effect it didn't find. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
 
 ## js/tour.js (`Tour`)
 - `STEPS` lists what to light up (a CSS selector, or `null` for a message in the middle of the screen). Each step's title and text are `tour.<key>.title` / `tour.<key>.text` in `i18n.js`.
