@@ -11,7 +11,7 @@ const Programs = (() => {
     const secs = n => `${fmt(n)} ${t('unit.s')}`;
 
     // Texts come from i18n.js under '<id>.name' (what it does for you), '<id>.line' (what you do, in a few words),
-    // '<id>.pro' (professional name), '<id>.intro', '<id>.steps', '<id>.more', '<id>.note' and '<id>.caution';
+    // '<id>.pro' (professional name), '<id>.yoga' (its yoga name, only where a documented one exists), '<id>.intro', '<id>.steps', '<id>.more', '<id>.note' and '<id>.caution';
     // read them with text(id, 'intro').
     // color: each technique's own colour, by its character, wherever techniques are listed. They are
     // middle tones that show on light and dark themes alike. Never the only difference between two rows.
@@ -60,6 +60,7 @@ const Programs = (() => {
             }
         },
         nostril: {
+            fromYoga: true,     // its page shows the yoga name too
             color: '#7f962c',   // moss: a clear head
             controls: [
                 { key: 'seconds', label: 'control.eachBreath', min: 3, max: 7, step: 0.5, unit: 'unit.s' }
@@ -68,6 +69,7 @@ const Programs = (() => {
         },
         // a long breath in and a short breath out: see WAKE_PACES
         wake: {
+            fromYoga: true,
             color: '#cf5f92',   // dawn rose: waking up
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['steady', 'pace.steady'], ['slow', 'pace.slow']] }

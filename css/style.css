@@ -1302,7 +1302,9 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 /* a link inside a sentence, so it wraps like the words around it */
 .learn-link { display: inline; padding: 0; background: none; color: var(--accent); font: inherit; text-align: start; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .tech-learn { display: block; margin-top: 10px; padding: 6px 0; font-size: 0.9rem; }
-.learn-level { display: inline-flex; align-items: center; gap: 7px; font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
+/* under a technique's professional name: its everyday name, its yoga name, how much research */
+.learn-under { display: flex; flex-wrap: wrap; gap: 2px 16px; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.learn-also, .learn-level { display: inline-flex; align-items: center; gap: 7px; }
 .learn-dots { display: inline-flex; gap: 3px; }
 .learn-dots i { width: 6px; height: 6px; border-radius: 50%; box-sizing: border-box; border: 1px solid var(--muted); }
 .learn-dots i.on { background: var(--muted); }

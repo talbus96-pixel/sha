@@ -148,6 +148,7 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 ## js/research.js (`Research`)
 - The Learn page works like a tiny encyclopedia: `ARTICLES` holds questions (`q`), surprising stories (`story`) and one article per technique (`tech`, same id as the technique), in three languages. The format is in the file's header comment. `[[id|words]]` makes a link to another article.
 - `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. The Wim Hof article only shows to people who can see the technique (`techAllowed`).
+- In Learn, techniques go by their professional name (`<id>.pro`), with the everyday name and colour under it, and in the article also the yoga name (`<id>.yoga`), only where a documented one exists: box, nostril, wake.
 - `level` says how much research there is (not how well a breath works). The labels are a trial: `SHOW_LEVELS = false` removes them everywhere.
 - Write only what the source says, including what wasn't found. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
 

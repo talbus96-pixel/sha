@@ -2,7 +2,7 @@
 // to the techniques. Menu → Learn, and "What does the research say?" on each technique's page.
 //
 // Kinds: q (a common question) · story (a surprising finding) · tech (one per technique; its id is the technique's).
-// Every article has, in all three languages: title (not for tech: the technique's own name is used), short (the
+// Every article has, in all three languages: title (not for tech: its professional name is used), short (the
 // answer in a sentence or two), tested, found, unknown. [[id|words]] inside a text links to another article.
 // Write only what the source itself says. sources point to SOURCES below.
 //
@@ -311,7 +311,8 @@ const Research = (() => {
 
     const t = (key, vars) => I18n.t(key, vars);
     const words = a => a[I18n.lang] || a.en;
-    const titleOf = id => (ARTICLES[id].kind === 'tech' ? Programs.text(id, 'name') : words(ARTICLES[id]).title);
+    // here techniques go by their professional name; the everyday name comes under it (see alsoCalled)
+    const titleOf = id => (ARTICLES[id].kind === 'tech' ? Programs.text(id, 'pro') : words(ARTICLES[id]).title);
 
     function el(tag, cls, text) {
         const e = document.createElement(tag);
@@ -328,6 +329,15 @@ const Research = (() => {
         for (let i = 1; i <= 3; i++) dots.appendChild(el('i', i <= level ? 'on' : ''));
         mark.append(dots, el('span', '', t('research.level.' + level)));
         return mark;
+    }
+
+    // the name the technique has everywhere else in the app, beside its colour
+    function alsoCalled(id) {
+        const line = el('span', 'learn-also');
+        const dot = el('span', 'tech-dot');
+        dot.style.setProperty('--tech', Programs.TECHNIQUES[id].color);
+        line.append(dot, el('span', '', Programs.text(id, 'name')));
+        return line;
     }
 
     function link(id, text, go) {
@@ -356,14 +366,14 @@ const Research = (() => {
                 : Object.keys(ARTICLES).filter(id => ARTICLES[id].kind === kind);
             ids.filter(nav.allowed).forEach(id => {
                 const row = el('button', 'preset');
-                if (kind === 'tech') {
-                    const dot = el('span', 'tech-dot');
-                    dot.style.setProperty('--tech', Programs.TECHNIQUES[id].color);
-                    row.appendChild(dot);
-                }
                 const text = el('div', 'preset-text');
                 text.appendChild(el('div', 'preset-name', titleOf(id)));
-                if (kind === 'tech' && SHOW_LEVELS) text.appendChild(levelMark(ARTICLES[id].level));
+                if (kind === 'tech') {
+                    const under = el('div', 'learn-under');
+                    under.appendChild(alsoCalled(id));
+                    if (SHOW_LEVELS) under.appendChild(levelMark(ARTICLES[id].level));
+                    text.appendChild(under);
+                }
                 row.appendChild(text);
                 row.insertAdjacentHTML('beforeend', '<svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>');
                 row.addEventListener('click', () => nav.go(id));
@@ -377,7 +387,14 @@ const Research = (() => {
     function renderArticle(root, id, nav) {
         const a = ARTICLES[id], w = words(a);
         root.appendChild(el('h3', 'learn-title', titleOf(id)));
-        if (a.level && SHOW_LEVELS) root.appendChild(levelMark(a.level));
+        if (a.kind === 'tech') {
+            const under = el('div', 'learn-under');
+            under.appendChild(alsoCalled(id));
+            const yoga = Programs.text(id, 'yoga');
+            if (yoga) under.appendChild(el('span', '', t('research.yoga', { name: yoga })));
+            if (SHOW_LEVELS) under.appendChild(levelMark(a.level));
+            root.appendChild(under);
+        }
         root.appendChild(fill(el('p', 'learn-short'), w.short, nav));
         ['tested', 'found', 'unknown'].forEach(part => {
             const box = el('div', 'research-entry');

@@ -325,7 +325,7 @@ function showTechnique(id) {
     $('pattern-title').textContent = tx('name');
     if (T[id].recommended) $('pattern-title').appendChild(badge());
     $('tech-detail').style.setProperty('--tech', techColor(id));
-    $('tech-pro').textContent = tx('pro');
+    $('tech-pro').textContent = tx('pro') + (T[id].fromYoga ? ` (${tx('yoga')})` : '');
     $('tech-intro').textContent = tx('intro');
     $('tech-caution').hidden = !tx('caution');
     $('tech-caution').textContent = tx('caution') || '';
