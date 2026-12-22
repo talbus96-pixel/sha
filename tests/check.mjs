@@ -211,7 +211,11 @@ check('Learn: every article is complete in every language, and its links and sou
         for (const l of langs) {
             for (const f of [...(tech ? [] : ['title']), 'short', 'tested', 'found', ...(a.en.note ? ['note'] : [])]) {
                 if (!a[l] || !a[l][f]) { p.push(`${id}: '${f}' missing in ${l}`); continue; }
-                for (const m of a[l][f].matchAll(/\[\[(\w+)\|/g)) if (!ARTICLES[m[1]]) p.push(`${id} (${l}): links to '${m[1]}', which doesn't exist`);
+                for (const m of a[l][f].matchAll(/\[\[(\w+)(\|)?/g)) {
+                    const to = ARTICLES[m[1]];
+                    if (!to) p.push(`${id} (${l}): links to '${m[1]}', which doesn't exist`);
+                    else if ((to.kind === 'tech') === !!m[2]) p.push(`${id} (${l}): '${m[1]}': write [[id]] for a technique (its name is filled in) and [[id|words]] for any other article`);
+                }
             }
         }
     }

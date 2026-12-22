@@ -27,12 +27,14 @@ function updateChip() {
 }
 
 function openBreathing(detailId) {
+    learnReturn = null;
     openSheet('sheet-pattern');
     if (detailId) showTechnique(detailId);
     else showBreathingHome();
 }
 
 function showBreathingHome() {
+    learnReturn = null;
     $('breathing-home').hidden = false;
     $('tech-detail').hidden = true;
     $('btn-tech-back').hidden = true;
@@ -73,7 +75,10 @@ function renderTechList() {
             row.querySelector('.preset-desc').textContent = t('safety.locked');
             row.addEventListener('click', () => attachRecheck(row));
         } else {
-            row.addEventListener('click', () => (id === 'wimhof' ? openWimhof() : showTechnique(id)));
+            row.addEventListener('click', () => {
+                if (id === 'wimhof') openWimhof();
+                else { showTechnique(id); focusTitle($('pattern-title')); }
+            });
         }
         list.appendChild(row);
         drawRhythmGlyph(row.querySelector('.tech-rhythm'), id);
@@ -325,7 +330,7 @@ function showTechnique(id) {
     $('pattern-title').textContent = tx('name');
     if (T[id].recommended) $('pattern-title').appendChild(badge());
     $('tech-detail').style.setProperty('--tech', techColor(id));
-    $('tech-pro').textContent = tx('pro') + (T[id].fromYoga ? ` (${tx('yoga')})` : '');
+    $('tech-pro').textContent = Programs.officialName(id);
     $('tech-intro').textContent = tx('intro');
     $('tech-caution').hidden = !tx('caution');
     $('tech-caution').textContent = tx('caution') || '';
@@ -405,7 +410,10 @@ function stepperInline(valueHtml, onChange) {
     return wrap;
 }
 
-$('btn-tech-back').addEventListener('click', showBreathingHome);
+$('btn-tech-back').addEventListener('click', () => {
+    if (learnReturn === detailId) returnToLearn();   // came from "Try this breath" in its article
+    else { showBreathingHome(); focusTitle($('pattern-title')); }
+});
 
 $('btn-tech-start').addEventListener('click', () => {
     settings.technique = detailId;
