@@ -8,7 +8,7 @@ Everything runs in the web browser, on a computer or a phone. There's no account
 
 - **How to open it on a computer or phone:** [docs/HOW-TO-RUN.md](docs/HOW-TO-RUN.md)
 - **How the code works (for making changes):** [docs/HOW-IT-WORKS.md](docs/HOW-IT-WORKS.md)
-- **Breath journal and Learn:** the menu has a *Breath journal* card (a calm calendar of the days you practised, with no streaks or pressure) and a *Learn* card: 18 short articles in plain words, linked to each other and to the techniques, each saying what was tested, what was found, what isn’t known yet, and which studies it rests on. Every technique’s page links to its article.
+- **Breath journal and Learn:** the menu has a *Breath journal* card (a calm calendar of the days you practised, with no streaks or pressure) and a *Learn* card: 18 short articles in plain words, linked to each other and to the techniques, each saying what was tested, what was found, and which studies it rests on. Every technique’s page links to its article.
 - **Future plans:** [docs/ROADMAP.md](docs/ROADMAP.md)
 
 ---
@@ -78,7 +78,7 @@ The table below uses the professional names. **Cyclic sighing** is marked **Reco
 | **Cyclic sighing** | Breathe in through the nose, stop for a moment, take a short extra sip of air to fill the lungs, then a long, slow breath out. In a 2023 Stanford study, 5 minutes a day lifted mood more than meditation. | Pace: Quick (1.5 + 0.7 · 4.4 s), Steady (2 + 1 · 6 s), Slow (3 + 1 · 8 s) or Deep (4 + 1 · 10 s). The breath out is always twice the breaths in, so it can't be set up wrong. The two breaths in are separated by a silent pause of about a second. |
 | **Box breathing** | Breathe in, hold, breathe out, hold, all the same length. Used to stay calm and focused under pressure. | The length of each side |
 | **Alternate nostril breathing** | In through one nostril, out through the other, then switch. The screen says which nostril each time. No breath holds. | The length of each side |
-| **Long breath in, short breath out** | A breath in twice as long as the breath out, at a steady rhythm. Yoga considers it energising; studies haven't shown that. No holds, at most 10 breaths a minute, never completely full lungs. | Pace: Steady (4 · 2 s) or Slow (6 · 3 s) |
+| **Long breath in, short breath out** | A breath in twice as long as the breath out, at a steady rhythm. Yoga considers it energising. No holds, at most 10 breaths a minute, never completely full lungs. | Pace: Steady (4 · 2 s) or Slow (6 · 3 s) |
 | **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
 
 ## Who can see Wim Hof

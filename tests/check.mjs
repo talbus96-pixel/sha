@@ -209,7 +209,7 @@ check('Learn: every article is complete in every language, and its links and sou
         if (!a.sources.length) p.push(`${id}: has no source`);
         a.related.forEach(r => { if (!ARTICLES[r]) p.push(`${id}: related article '${r}' doesn't exist`); });
         for (const l of langs) {
-            for (const f of [...(tech ? [] : ['title']), 'short', 'tested', 'found', 'unknown']) {
+            for (const f of [...(tech ? [] : ['title']), 'short', 'tested', 'found', ...(a.en.note ? ['note'] : [])]) {
                 if (!a[l] || !a[l][f]) { p.push(`${id}: '${f}' missing in ${l}`); continue; }
                 for (const m of a[l][f].matchAll(/\[\[(\w+)\|/g)) if (!ARTICLES[m[1]]) p.push(`${id} (${l}): links to '${m[1]}', which doesn't exist`);
             }
