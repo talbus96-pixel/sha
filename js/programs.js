@@ -60,7 +60,6 @@ const Programs = (() => {
             }
         },
         nostril: {
-            fromYoga: true,     // its page shows the yoga name too
             color: '#7f962c',   // moss: a clear head
             controls: [
                 { key: 'seconds', label: 'control.eachBreath', min: 3, max: 7, step: 0.5, unit: 'unit.s' }
@@ -69,7 +68,6 @@ const Programs = (() => {
         },
         // a long breath in and a short breath out: see WAKE_PACES
         wake: {
-            fromYoga: true,
             color: '#cf5f92',   // dawn rose: waking up
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['steady', 'pace.steady'], ['slow', 'pace.slow']] }
@@ -113,6 +111,12 @@ const Programs = (() => {
     function text(id, field) {
         const key = `${id}.${field}`;
         return I18n.has(key) ? t(key) : null;
+    }
+
+    // The small line under a technique's name, on its page and in its article: the professional name, and the yoga name if it has one
+    function officialName(id) {
+        const yoga = text(id, 'yoga');
+        return text(id, 'pro') + (yoga ? ` (${t('yogaName', { name: yoga })})` : '');
     }
 
     const QUICK_PATTERNS = [
@@ -357,5 +361,5 @@ const Programs = (() => {
         return { type: 'poly', edges, kinds: steps.map(s => s.kind), minX: Math.min(...xs), maxX: Math.max(...xs) };
     }
 
-    return { TECHNIQUES, QUICK_PATTERNS, text, build, timeline, cycleSeconds, fmt, ltr };
+    return { TECHNIQUES, QUICK_PATTERNS, text, officialName, build, timeline, cycleSeconds, fmt, ltr };
 })();

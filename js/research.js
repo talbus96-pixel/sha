@@ -2,15 +2,16 @@
 // to the techniques. Menu → Learn, and "What does the research say?" on each technique's page.
 //
 // Kinds: q (a common question) · story (a surprising finding) · tech (one per technique; its id is the technique's).
-// Every article has, in all three languages: title (not for tech: its professional name is used), short (the
-// answer in a sentence or two), tested, found, and, only when it is of real use (safety), note. [[id|words]] inside a text links to another article.
+// Every article has, in all three languages: title (not for tech: the technique's everyday name is used), short (the
+// answer in a sentence or two), tested, found, and, only when it is of real use (safety), note. [[id]] inside a text links to a technique's
+// article, always by its current name; [[id|words]] links to any other article.
 // The page is there to encourage: no general doubts. But write only what the source itself says, and never claim an
 // effect it didn't find. sources point to SOURCES below.
 //
 // level (tech only): how much research there is, not how well it works: 3 many studies · 2 early studies · 1 yoga tradition.
 const Research = (() => {
-    // A trial, by the owner's wish: set to false and the "how much research" labels disappear everywhere.
-    const SHOW_LEVELS = true;
+    // The "how much research" labels were tried and turned off. Set to true to bring them back.
+    const SHOW_LEVELS = false;
 
     const doi = d => 'https://doi.org/' + d;
     const SOURCES = {
@@ -39,15 +40,15 @@ const Research = (() => {
             en: { title: 'Why does slow breathing calm us?',
                 short: 'When you breathe slowly, your heartbeat speeds up and slows down more, along with your breath. That is a common sign that the part of the nervous system that helps the body rest is more active.',
                 tested: 'A large 2022 review brought together 223 studies of slow breathing and what it does to the heart.',
-                found: 'The heartbeat varied more during the practice, right after it, and also after a longer period of practising. In a small separate experiment, people felt more relaxed when the breath out was longer than the breath in, as in [[sigh|cyclic sighing]].' },
+                found: 'The heartbeat varied more during the practice, right after it, and also after a longer period of practising. In a small separate experiment, people felt more relaxed when the breath out was longer than the breath in, as in the exercise [[sigh]].' },
             he: { title: 'למה נשימה איטית מרגיעה?',
                 short: 'כשנושמים לאט, הדופק עולה ויורד יותר, יחד עם הנשימה. זה סימן מקובל לכך שהחלק במערכת העצבים שעוזר לגוף לנוח פעיל יותר.',
                 tested: 'סקירה גדולה מ־2022 איחדה 223 מחקרים על נשימה איטית ועל מה שהיא עושה ללב.',
-                found: 'הדופק השתנה יותר בזמן התרגול, מיד אחריו, וגם אחרי תקופה של תרגול. בניסוי קטן אחר אנשים הרגישו רגועים יותר כשהנשיפה הייתה ארוכה מהשאיפה, כמו ב[[sigh|אנחה מחזורית]].' },
+                found: 'הדופק השתנה יותר בזמן התרגול, מיד אחריו, וגם אחרי תקופה של תרגול. בניסוי קטן אחר אנשים הרגישו רגועים יותר כשהנשיפה הייתה ארוכה מהשאיפה, כמו בתרגיל [[sigh]].' },
             ru: { title: 'Почему медленное дыхание успокаивает?',
                 short: 'Когда вы дышите медленно, пульс сильнее ускоряется и замедляется вместе с дыханием. Это известный признак того, что активнее работает часть нервной системы, помогающая телу отдыхать.',
                 tested: 'Большой обзор 2022 года объединил 223 исследования медленного дыхания и его влияния на сердце.',
-                found: 'Пульс менялся сильнее во время практики, сразу после неё и после более долгого периода занятий. В другом небольшом эксперименте люди чувствовали себя спокойнее, когда выдох был длиннее вдоха, как в [[sigh|циклическом вздохе]].' } },
+                found: 'Пульс менялся сильнее во время практики, сразу после неё и после более долгого периода занятий. В другом небольшом эксперименте люди чувствовали себя спокойнее, когда выдох был длиннее вдоха, как в упражнении [[sigh]].' } },
         stress: { kind: 'q', sources: ['finchamMeta'], related: ['time', 'pace', 'sigh'],
             en: { title: 'Do breathing exercises really reduce stress?',
                 short: 'Yes. On average, people who did breathing exercises felt less stressed.',
@@ -104,17 +105,17 @@ const Research = (() => {
             en: { title: 'Who should be careful?',
                 short: 'Slow, comfortable breathing is considered safe for most people. Holding the breath and fast or forceful breathing need care.',
                 tested: 'One review collected reports of people harmed while doing yoga. Another report looked at drownings linked to holding the breath under water.',
-                found: 'The advice for beginners is to avoid forceful breathing. Never practise in water or while driving. If you are pregnant, or have a breathing or heart condition or high blood pressure, choose a technique without holds, such as [[coherent|coherent breathing]].',
+                found: 'The advice for beginners is to avoid forceful breathing. Never practise in water or while driving. If you are pregnant, or have a breathing or heart condition or high blood pressure, choose a technique without holds, such as [[coherent]].',
                 note: 'If you have a medical condition, ask your doctor first. If something feels wrong, stop and breathe normally.' },
             he: { title: 'מי צריך להיזהר?',
                 short: 'נשימה איטית ונוחה נחשבת בטוחה לרוב האנשים. עצירות נשימה ונשימה מהירה או מאומצת דורשות זהירות.',
                 tested: 'סקירה אחת אספה דיווחים על אנשים שנפגעו בזמן יוגה. דוח אחר בדק מקרי טביעה שקשורים לעצירת נשימה מתחת למים.',
-                found: 'ההמלצה למתחילים היא להימנע מנשימה מאומצת. לעולם אל תתרגלו במים או בזמן נהיגה. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות, כמו [[coherent|נשימה קוהרנטית]].',
+                found: 'ההמלצה למתחילים היא להימנע מנשימה מאומצת. לעולם אל תתרגלו במים או בזמן נהיגה. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות, כמו [[coherent]].',
                 note: 'אם יש לכם מצב רפואי, שאלו קודם רופא. אם משהו לא מרגיש טוב, הפסיקו וחזרו לנשום כרגיל.' },
             ru: { title: 'Кому стоит быть осторожнее?',
                 short: 'Медленное удобное дыхание считается безопасным для большинства людей. Задержки, быстрое или усиленное дыхание требуют осторожности.',
                 tested: 'Один обзор собрал сообщения о людях, пострадавших во время йоги. Другой отчёт изучил случаи утопления, связанные с задержкой дыхания под водой.',
-                found: 'Новичкам советуют избегать усиленного дыхания. Никогда не занимайтесь в воде или за рулём. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек, например [[coherent|когерентное дыхание]].',
+                found: 'Новичкам советуют избегать усиленного дыхания. Никогда не занимайтесь в воде или за рулём. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек, например [[coherent]].',
                 note: 'Если у вас есть заболевание, сначала спросите врача. Если что-то не так, остановитесь и дышите как обычно.' } },
 
         // ---------- stories ----------
@@ -122,15 +123,15 @@ const Research = (() => {
             en: { title: 'Why do we sigh when nobody’s listening?',
                 short: 'Even on a perfectly ordinary day, your lungs have a reason to sigh. Every few minutes we take a deeper breath without noticing, and it reopens tiny air sacs that have closed.',
                 tested: 'Researchers looked in the brains of mice for what turns an ordinary breath into a sigh.',
-                found: 'A small group of cells in the breathing centre does it. When its signals were blocked, the mice stopped sighing but kept breathing. To sigh on purpose, try [[sigh|cyclic sighing]].' },
+                found: 'A small group of cells in the breathing centre does it. When its signals were blocked, the mice stopped sighing but kept breathing. To sigh on purpose, try [[sigh]].' },
             he: { title: 'למה אנחנו נאנחים גם כשאף אחד לא שומע?',
                 short: 'גם ביום הכי רגיל, לריאות שלכם יש סיבה להיאנח. כל כמה דקות אנחנו לוקחים נשימה עמוקה יותר בלי לשים לב, והיא פותחת מחדש שקיקי אוויר זעירים שנסגרו.',
                 tested: 'חוקרים חיפשו במוח של עכברים מה הופך נשימה רגילה לאנחה.',
-                found: 'קבוצה קטנה של תאים במרכז הנשימה עושה את זה. כשחסמו את האותות שלה, העכברים הפסיקו להיאנח אבל המשיכו לנשום. רוצים להיאנח בכוונה? נסו [[sigh|אנחה מחזורית]].' },
+                found: 'קבוצה קטנה של תאים במרכז הנשימה עושה את זה. כשחסמו את האותות שלה, העכברים הפסיקו להיאנח אבל המשיכו לנשום. רוצים להיאנח בכוונה? נסו את [[sigh]].' },
             ru: { title: 'Почему мы вздыхаем, даже когда никто не слышит?',
                 short: 'Даже в самый обычный день у ваших лёгких есть причина вздохнуть. Каждые несколько минут мы незаметно делаем более глубокий вдох, и он снова открывает крошечные воздушные мешочки, которые закрылись.',
                 tested: 'Учёные искали в мозге мышей то, что превращает обычный вдох во вздох.',
-                found: 'Это делает небольшая группа клеток в дыхательном центре. Когда её сигналы заблокировали, мыши перестали вздыхать, но продолжали дышать. Хотите вздохнуть намеренно? Попробуйте [[sigh|циклический вздох]].' } },
+                found: 'Это делает небольшая группа клеток в дыхательном центре. Когда её сигналы заблокировали, мыши перестали вздыхать, но продолжали дышать. Хотите вздохнуть намеренно? Попробуйте [[sigh]].' } },
         print: { kind: 'story', sources: ['soroka'], related: ['nose', 'nostril'],
             en: { title: 'Could someone recognise you by your breath?',
                 short: 'It seems so. The way you breathe over a whole day is almost as personal as a fingerprint.',
@@ -159,15 +160,15 @@ const Research = (() => {
                 found: 'Быстрая музыка повышала пульс, давление и объём вдыхаемого воздуха. В тишине всё это снижалось, даже ниже исходного уровня.' } },
         mantra: { kind: 'story', sources: ['mantra'], related: ['coherent', 'silence', 'calm'],
             en: { title: 'What do a prayer, a mantra and slow breathing share?',
-                short: 'A rhythm. Reciting a prayer or a mantra can bring the breath to about six a minute, much like [[coherent|coherent breathing]].',
+                short: 'A rhythm. Reciting a prayer or a mantra can bring the breath to about six a minute, much like the exercise [[coherent]].',
                 tested: '23 healthy adults recited the Ave Maria in Latin or a yoga mantra, while their breathing and heartbeat were measured.',
                 found: 'At six recitations a minute, the rhythms of the heart and the blood vessels became stronger and moved together.' },
             he: { title: 'מה משותף לתפילה, למנטרה ולנשימה איטית?',
-                short: 'הקצב. אמירה של תפילה או מנטרה יכולה להביא את הנשימה לכשש פעמים בדקה, בדומה ל[[coherent|נשימה קוהרנטית]].',
+                short: 'הקצב. אמירה של תפילה או מנטרה יכולה להביא את הנשימה לכשש פעמים בדקה, בדומה לתרגיל [[coherent]].',
                 tested: '23 מבוגרים בריאים אמרו את תפילת "אווה מריה" בלטינית או מנטרה מהיוגה, ובזמן הזה מדדו להם את הנשימה והדופק.',
                 found: 'בקצב של שש פעמים בדקה, המקצבים של הלב וכלי הדם התחזקו ופעלו יחד.' },
             ru: { title: 'Что общего у молитвы, мантры и медленного дыхания?',
-                short: 'Ритм. Чтение молитвы или мантры может привести дыхание примерно к шести разам в минуту, почти как [[coherent|когерентное дыхание]].',
+                short: 'Ритм. Чтение молитвы или мантры может привести дыхание примерно к шести разам в минуту, почти как в упражнении [[coherent]].',
                 tested: '23 здоровых взрослых читали «Аве Мария» на латыни или йогическую мантру, а учёные измеряли дыхание и пульс.',
                 found: 'При шести повторениях в минуту ритмы сердца и сосудов усиливались и совпадали.' } },
         brain: { kind: 'story', sources: ['yackle'], related: ['calm', 'sighs', 'nose'],
@@ -241,13 +242,13 @@ const Research = (() => {
         wake: { kind: 'tech', level: 1, sources: ['vandiest', 'telles'], related: ['sigh', 'calm', 'pace'],
             en: { short: 'In yoga, a long breath in and a short breath out is considered energising.',
                 tested: 'Two small experiments, with 30 and 40 people, compared a long breath in with a long breath out.',
-                found: 'In the larger one, people felt livelier and less anxious afterwards, whichever rhythm they used. In the other, a long breath out was the more relaxing one. So choose by how you want to feel: to calm down, try [[sigh|cyclic sighing]].' },
+                found: 'In the larger one, people felt livelier and less anxious afterwards, whichever rhythm they used. In the other, a long breath out was the more relaxing one. So choose by how you want to feel: to calm down, try [[sigh]].' },
             he: { short: 'ביוגה, שאיפה ארוכה ונשיפה קצרה נחשבות מעוררות.',
                 tested: 'שני ניסויים קטנים, עם 30 ו־40 אנשים, השוו שאיפה ארוכה לנשיפה ארוכה.',
-                found: 'בגדול מביניהם אנשים הרגישו אחר כך ערניים יותר ופחות חרדים, בכל קצב שבדקו. בשני, נשיפה ארוכה הייתה המרגיעה יותר. אז בחרו לפי מה שאתם צריכים: כדי להירגע, נסו [[sigh|אנחה מחזורית]].' },
+                found: 'בגדול מביניהם אנשים הרגישו אחר כך ערניים יותר ופחות חרדים, בכל קצב שבדקו. בשני, נשיפה ארוכה הייתה המרגיעה יותר. אז בחרו לפי מה שאתם צריכים: כדי להירגע, נסו את [[sigh]].' },
             ru: { short: 'В йоге долгий вдох и короткий выдох считаются бодрящими.',
                 tested: 'Два небольших эксперимента, с 30 и 40 участниками, сравнили долгий вдох с долгим выдохом.',
-                found: 'В большем из них люди потом чувствовали себя бодрее и спокойнее при любом ритме. В другом долгий выдох расслаблял сильнее. Выбирайте по тому, что вам нужно: чтобы успокоиться, попробуйте [[sigh|циклический вздох]].' } },
+                found: 'В большем из них люди потом чувствовали себя бодрее и спокойнее при любом ритме. В другом долгий выдох расслаблял сильнее. Выбирайте по тому, что вам нужно: чтобы успокоиться, попробуйте [[sigh]].' } },
         // shown only to people the owner approved, like the technique itself
         wimhof: { kind: 'tech', level: 2, sources: ['kox', 'drowning'], related: ['safe', 'brain'],
             en: { short: 'In the laboratory, people trained in this method raised their adrenaline by themselves, and their bodies reacted with less inflammation.',
@@ -266,8 +267,8 @@ const Research = (() => {
 
     const t = (key, vars) => I18n.t(key, vars);
     const words = a => a[I18n.lang] || a.en;
-    // here techniques go by their professional name; the everyday name comes under it (see alsoCalled)
-    const titleOf = id => (ARTICLES[id].kind === 'tech' ? Programs.text(id, 'pro') : words(ARTICLES[id]).title);
+    // one name everywhere in the app: the everyday name. The professional name is always the small line under it.
+    const titleOf = id => (ARTICLES[id].kind === 'tech' ? Programs.text(id, 'name') : words(ARTICLES[id]).title);
 
     function el(tag, cls, text) {
         const e = document.createElement(tag);
@@ -286,13 +287,10 @@ const Research = (() => {
         return mark;
     }
 
-    // the name the technique has everywhere else in the app, beside its colour
-    function alsoCalled(id) {
-        const line = el('span', 'learn-also');
+    function techDot(id) {
         const dot = el('span', 'tech-dot');
         dot.style.setProperty('--tech', Programs.TECHNIQUES[id].color);
-        line.append(dot, el('span', '', Programs.text(id, 'name')));
-        return line;
+        return dot;
     }
 
     function link(id, text, go) {
@@ -301,12 +299,18 @@ const Research = (() => {
         return b;
     }
 
-    // Fills `node` with text, turning [[id|words]] into links. Articles this person may not see stay plain words.
+    const QUOTES = { en: '“”', he: '""', ru: '«»' };
+    const quoted = id => { const [open, close] = QUOTES[I18n.lang] || QUOTES.en; return open + titleOf(id) + close; };
+
+    // Fills `node` with text, turning [[id]] and [[id|words]] into links. Articles this person may not see stay plain words.
     function fill(node, text, nav) {
         text.split(/(\[\[[^\]]+\]\])/).forEach(part => {
-            const m = part.match(/^\[\[(\w+)\|(.+)\]\]$/);
+            const m = part.match(/^\[\[(\w+)(?:\|(.+))?\]\]$/);
             if (!m) node.append(part);
-            else node.append(nav.allowed(m[1]) ? link(m[1], m[2], nav.go) : m[2]);
+            else {
+                const words = m[2] || quoted(m[1]);
+                node.append(nav.allowed(m[1]) ? link(m[1], words, nav.go) : words);
+            }
         });
         return node;
     }
@@ -315,7 +319,8 @@ const Research = (() => {
         root.appendChild(el('p', 'research-note', t('research.note')));
         ['q', 'tech', 'story'].forEach(kind => {
             root.appendChild(el('h3', 'learn-heading', t('research.group.' + kind)));
-            const list = el('div', 'preset-list learn-list');
+            const glyphs = [];
+            const list = el('div', 'preset-list' + (kind === 'tech' ? ' tech-list' : ''));
             // techniques in the same order as in the techniques list
             const ids = kind === 'tech' ? Object.keys(Programs.TECHNIQUES).filter(id => ARTICLES[id])
                 : Object.keys(ARTICLES).filter(id => ARTICLES[id].kind === kind);
@@ -324,10 +329,14 @@ const Research = (() => {
                 const text = el('div', 'preset-text');
                 text.appendChild(el('div', 'preset-name', titleOf(id)));
                 if (kind === 'tech') {
-                    const under = el('div', 'learn-under');
-                    under.appendChild(alsoCalled(id));
-                    if (SHOW_LEVELS) under.appendChild(levelMark(ARTICLES[id].level));
-                    text.appendChild(under);
+                    // the same row as in the techniques list, with the professional name as its small line
+                    const cv = el('canvas', 'tech-rhythm');
+                    cv.setAttribute('aria-hidden', 'true');
+                    row.style.setProperty('--tech', Programs.TECHNIQUES[id].color);
+                    row.appendChild(cv);
+                    glyphs.push([cv, id]);
+                    text.appendChild(el('div', 'preset-desc', Programs.text(id, 'pro')));
+                    if (SHOW_LEVELS) text.appendChild(levelMark(ARTICLES[id].level));
                 }
                 row.appendChild(text);
                 row.insertAdjacentHTML('beforeend', '<svg class="chev" width="20" height="20"><use href="#i-chevron"/></svg>');
@@ -335,20 +344,21 @@ const Research = (() => {
                 list.appendChild(row);
             });
             root.appendChild(list);
+            glyphs.forEach(([cv, id]) => nav.drawGlyph(cv, id));   // only now, when they have a size
             if (kind === 'tech' && SHOW_LEVELS) root.appendChild(el('p', 'research-note', t('research.levelNote')));
         });
     }
 
     function renderArticle(root, id, nav) {
         const a = ARTICLES[id], w = words(a);
-        root.appendChild(el('h3', 'learn-title', titleOf(id)));
+        const title = el('h3', 'learn-title', titleOf(id));
+        title.tabIndex = -1;   // so the reader's place moves here when the page changes
+        root.appendChild(title);
         if (a.kind === 'tech') {
-            const under = el('div', 'learn-under');
-            under.appendChild(alsoCalled(id));
-            const yoga = Programs.text(id, 'yoga');
-            if (yoga) under.appendChild(el('span', '', t('research.yoga', { name: yoga })));
-            if (SHOW_LEVELS) under.appendChild(levelMark(a.level));
-            root.appendChild(under);
+            const line = el('p', 'tech-pro');
+            line.append(techDot(id), el('span', '', Programs.officialName(id)));
+            root.appendChild(line);
+            if (SHOW_LEVELS) root.appendChild(levelMark(a.level));
         }
         root.appendChild(fill(el('p', 'learn-short'), w.short, nav));
         ['tested', 'found', 'note'].filter(part => w[part]).forEach(part => {
@@ -380,7 +390,9 @@ const Research = (() => {
         root.appendChild(el('h3', 'learn-heading', t('research.related')));
         const chips = el('div', 'chip-row learn-related');
         a.related.filter(nav.allowed).forEach(r => {
-            const b = el('button', 'chip', titleOf(r));
+            const b = el('button', 'chip');
+            if (ARTICLES[r].kind === 'tech') b.appendChild(techDot(r));   // tells a breath from an article
+            b.append(titleOf(r));
             b.addEventListener('click', () => nav.go(r));
             chips.appendChild(b);
         });
@@ -390,7 +402,7 @@ const Research = (() => {
         root.appendChild(chips);
     }
 
-    // id: an article, or null for the list. nav: { allowed(id), go(id), tryIt(techniqueId) }
+    // id: an article, or null for the list. nav: { allowed(id), go(id), tryIt(techniqueId), drawGlyph(canvas, techniqueId) }
     function render(root, id, nav) {
         root.innerHTML = '';
         if (id) renderArticle(root, id, nav);

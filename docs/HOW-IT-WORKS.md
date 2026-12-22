@@ -146,10 +146,10 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - `render(root)` draws the Breath journal page: a headline for this week, a 5-week calendar where practised days glow (3 shades by minutes), totals, and time per technique. Missed days are never marked. Each technique's row also shows how it was last set up (box: seconds per side; cyclic sighing / Wim Hof / coherent / wind-down: their usual summary; custom: the quick-pattern name or the stage lengths), taken from the most recent session of that kind.
 
 ## js/research.js (`Research`)
-- The Learn page works like a tiny encyclopedia: `ARTICLES` holds questions (`q`), surprising stories (`story`) and one article per technique (`tech`, same id as the technique), in three languages. The format is in the file's header comment. `[[id|words]]` makes a link to another article.
-- `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. The Wim Hof article only shows to people who can see the technique (`techAllowed`).
-- In Learn, techniques go by their professional name (`<id>.pro`), with the everyday name and colour under it, and in the article also the yoga name (`<id>.yoga`), only where a documented one exists: box, nostril, wake.
-- `level` says how much research there is (not how well a breath works). The labels are a trial: `SHOW_LEVELS = false` removes them everywhere.
+- The Learn page works like a tiny encyclopedia: `ARTICLES` holds questions (`q`), surprising stories (`story`) and one article per technique (`tech`, same id as the technique), in three languages. The format is in the file's header comment. `[[id]]` links to a technique's article by its current name, `[[id|words]]` to any other article.
+- `openLearn(id, fromTech)` in `app-sheets.js` opens it and keeps the trail for the Back button. After "Try this breath", Back returns to the article (`learnReturn`). The Wim Hof article only shows to people who can see the technique (`techAllowed`).
+- **One name everywhere:** a technique's title is always its everyday name (`<id>.name`): in the techniques list, on its page, in Learn, in links and chips. The professional name is only ever the small line under it (`Programs.officialName(id)`, which adds the yoga name for box, nostril and wake). Rows in Learn look like rows in the techniques list.
+- `level` says how much research there is. The labels were tried and are off (`SHOW_LEVELS`).
 - The page is there to encourage (the owner's wish): no general doubts, only cautions of real use (`note`, shown as "Good to know"). Still, write only what the source says and never claim an effect it didn't find. `tests/check.mjs` checks that every article is complete, every link and source exists, and every technique has an article.
 
 ## js/tour.js (`Tour`)

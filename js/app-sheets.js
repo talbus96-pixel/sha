@@ -44,7 +44,8 @@ $('btn-stats-back').addEventListener('click', () => openSheet('sheet-settings'))
 
 // The Learn page (js/research.js). learnTrail: the pages opened so far (null = the list), so Back retraces them;
 // learnFrom: the technique whose page led here, if any, to return to at the end.
-let learnTrail = [], learnFrom = null;
+// learnReturn: the technique opened with "Try this breath", whose Back returns to the article.
+let learnTrail = [], learnFrom = null, learnReturn = null;
 function openLearn(id = null, fromTech = null) {
     learnTrail = [id];
     learnFrom = fromTech;
@@ -57,22 +58,36 @@ function renderLearn() {
         go: id => {
             learnTrail = id ? [...learnTrail, id] : [null];
             renderLearn();
+            focusLearn();
         },
+        drawGlyph: drawRhythmGlyph,
         tryIt: id => {
             breathingTab = 'techniques';
             openBreathing();
             if (id === 'wimhof') { if (!settings.wimhofCheck.blocked) openWimhof(); }
             else showTechnique(id);
+            learnReturn = id;
         }
     });
     $('research-body').scrollTop = 0;
 }
+function returnToLearn() {
+    learnReturn = null;
+    openSheet('sheet-research');
+    renderLearn();
+}
+// When a page changes inside an open sheet, keyboard and screen-reader users start from its title
+function focusTitle(title) {
+    title.tabIndex = -1;
+    title.focus({ preventScroll: true });
+}
+const focusLearn = () => focusTitle($('research-body').querySelector('.learn-title') || $('research-title'));
 $('btn-open-research').addEventListener('click', () => openLearn());
 // temporary, see notes.html: the menu card and the top-bar button both open the notebook
 ['btn-open-notes', 'btn-notes'].forEach(id => $(id).addEventListener('click', () => { location.href = 'notes.html'; }));
 $('btn-research-back').addEventListener('click', () => {
     learnTrail.pop();
-    if (learnTrail.length) renderLearn();
+    if (learnTrail.length) { renderLearn(); focusLearn(); }
     else if (learnFrom) openBreathing(learnFrom);
     else openSheet('sheet-settings');
 });
