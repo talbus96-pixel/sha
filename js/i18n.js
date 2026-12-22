@@ -152,7 +152,7 @@ const I18n = (() => {
                 'Keep the rhythm steady. Two to five minutes are enough.'
             ],
             'wake.note': 'Want to calm down instead? Choose a technique with a long breath out.',
-            'wake.caution': 'With high blood pressure or strong anxiety, a calming technique is a better choice. Light-headed? Go back to breathing normally.',
+            'wake.caution': 'If you have high blood pressure or strong anxiety, choose a calming technique instead. Light-headed? Go back to breathing normally.',
             'wake.describe': 'Breathe in {a} s, breathe out {b} s',
             'wimhof.name': 'Fill up with energy',
             'wimhof.pro': 'The Wim Hof method',
@@ -614,7 +614,7 @@ const I18n = (() => {
                 'שמרו על קצב קבוע. שתיים עד חמש דקות מספיקות.'
             ],
             'wake.note': 'רוצים דווקא להירגע? בחרו טכניקה עם נשיפה ארוכה.',
-            'wake.caution': 'עם לחץ דם גבוה או חרדה חזקה, עדיפה טכניקה מרגיעה. סחרחורת? חזרו לנשום כרגיל.',
+            'wake.caution': 'אם יש לכם לחץ דם גבוה או חרדה חזקה, בחרו במקומה טכניקה מרגיעה. סחרחורת? חזרו לנשום כרגיל.',
             'wake.describe': 'שאיפה {a} ש׳, נשיפה {b} ש׳',
             'wimhof.name': 'להתמלא באנרגיה',
             'wimhof.pro': 'שיטת וים הוף',
@@ -1071,7 +1071,7 @@ const I18n = (() => {
                 'Держите ровный ритм. Достаточно двух–пяти минут.'
             ],
             'wake.note': 'Хотите, наоборот, успокоиться? Выберите технику с долгим выдохом.',
-            'wake.caution': 'При высоком давлении или сильной тревоге лучше подойдёт успокаивающая техника. Кружится голова? Вернитесь к обычному дыханию.',
+            'wake.caution': 'При высоком давлении или сильной тревоге выберите успокаивающую технику. Кружится голова? Вернитесь к обычному дыханию.',
             'wake.describe': 'Вдох {a} с, выдох {b} с',
             'wimhof.name': 'Зарядиться энергией',
             'wimhof.pro': 'Метод Вим Хофа',
