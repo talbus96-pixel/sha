@@ -1,9 +1,11 @@
 /* ---------- Themes ---------- */
+/* color-scheme tells the browser to draw its own parts (the clock icon, drop-down lists, scrollbars) light or dark to match */
 [data-theme="night"] {
+    color-scheme: dark;
     --bg-top: #16203a;
     --bg-bottom: #0b1020;
     --text: #e8edf7;
-    --muted: rgba(232, 237, 247, 0.56);
+    --muted: rgba(232, 237, 247, 0.68);
     --faint: rgba(232, 237, 247, 0.14);
     --surface: rgba(255, 255, 255, 0.06);
     --surface-strong: rgba(255, 255, 255, 0.1);
@@ -18,10 +20,11 @@
 }
 
 [data-theme="dusk"] {
+    color-scheme: dark;
     --bg-top: #33223f;
     --bg-bottom: #160f1f;
     --text: #f6ebe6;
-    --muted: rgba(246, 235, 230, 0.58);
+    --muted: rgba(246, 235, 230, 0.68);
     --faint: rgba(246, 235, 230, 0.14);
     --surface: rgba(255, 255, 255, 0.06);
     --surface-strong: rgba(255, 255, 255, 0.1);
@@ -36,10 +39,11 @@
 }
 
 [data-theme="forest"] {
+    color-scheme: dark;
     --bg-top: #1b3530;
     --bg-bottom: #0b1714;
     --text: #e9f3ee;
-    --muted: rgba(233, 243, 238, 0.56);
+    --muted: rgba(233, 243, 238, 0.68);
     --faint: rgba(233, 243, 238, 0.14);
     --surface: rgba(255, 255, 255, 0.06);
     --surface-strong: rgba(255, 255, 255, 0.1);
@@ -55,6 +59,7 @@
 
 :root,
 [data-theme="day"] {
+    color-scheme: light;
     --bg-top: #f7f3ec;
     --bg-bottom: #e4ebf0;
     --text: #27303d;
@@ -73,6 +78,7 @@
 }
 
 [data-theme="sunrise"] {
+    color-scheme: light;
     --bg-top: #fff6ec;
     --bg-bottom: #fde2d4;
     --text: #3d2c2a;
@@ -91,6 +97,7 @@
 }
 
 [data-theme="meadow"] {
+    color-scheme: light;
     --bg-top: #f6faee;
     --bg-bottom: #d9eedd;
     --text: #243a2c;
@@ -109,6 +116,7 @@
 }
 
 [data-theme="lavender"] {
+    color-scheme: light;
     --bg-top: #faf6fe;
     --bg-bottom: #e5dcf4;
     --text: #342d46;
@@ -127,6 +135,7 @@
 }
 
 [data-theme="lagoon"] {
+    color-scheme: light;
     --bg-top: #f1fbfa;
     --bg-bottom: #d0ecef;
     --text: #20383e;
@@ -179,6 +188,8 @@ button:focus-visible, input:focus-visible + .switch, summary:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
+
+::placeholder { color: var(--muted); opacity: 1; }
 
 svg { display: block; }
 
@@ -1128,7 +1139,6 @@ input[type="range"]::-moz-range-thumb {
     color: var(--text);
     background: transparent;
     border: none;
-    color-scheme: light dark;
     font-variant-numeric: tabular-nums;
 }
 .time-row .icon-btn { width: 40px; height: 40px; }

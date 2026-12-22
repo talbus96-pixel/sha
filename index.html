@@ -7,7 +7,7 @@
     <meta name="description" content="A calm, minimalist paced-breathing guide with gentle sounds and nature ambience.">
 
     <!-- Phone / "Add to Home Screen" support -->
-    <meta name="theme-color" content="#d4ecee">
+    <meta name="theme-color" content="#d0ecef">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -20,6 +20,21 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body data-theme="lagoon">
+    <script>
+        // Put the saved look on before anything is drawn, so a dark app never opens with a flash of light.
+        // The full version of this is applyTheme() and followPhone() in js/app-menu.js.
+        (() => {
+            const body = document.body, look = () => getComputedStyle(body);
+            let s = null;
+            try { s = JSON.parse(localStorage.getItem('breathe.settings.v2')); } catch (e) {}
+            s = { theme: 'lagoon', lastLight: 'lagoon', lastDark: 'night', autoDark: !s, ...s };
+            body.dataset.theme = s.theme;
+            const phoneDark = !!window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches;
+            if (s.autoDark && window.matchMedia && phoneDark !== (look().colorScheme === 'dark')) body.dataset.theme = phoneDark ? s.lastDark : s.lastLight;
+            document.documentElement.style.colorScheme = look().colorScheme;
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', look().getPropertyValue('--bg-bottom').trim());
+        })();
+    </script>
 
     <!-- Reusable icons -->
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">

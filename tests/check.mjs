@@ -144,6 +144,23 @@ check('the owner\'s private key is not in the app', () =>
     ['index.html', 'service-worker.js', ...readdirJs('js')].filter(f => /#owner=[\w-]{20,}|\bd:\s*'[\w-]{40,}'/.test(read(f)))
         .map(f => `${f} seems to contain the owner's private key: remove it and make a new pair of keys`));
 
+// ---------- light and dark ----------
+
+check('every theme has its colours, and the dark ones are marked dark both in style.css and in the app', () => {
+    const css = read('css/style.css');
+    const ids = [...read('js/app-settings.js').match(/const THEMES = \[([\s\S]*?)\n\]/)[1].matchAll(/id: '(\w+)'/g)].map(m => m[1]);
+    const dark = [...read('js/app-menu.js').match(/const DARK_THEMES = \[(.*?)\]/)[1].matchAll(/'(\w+)'/g)].map(m => m[1]);
+    const p = ids.length ? [] : ['no themes found in THEMES'];
+    dark.filter(id => !ids.includes(id)).forEach(id => p.push(`'${id}' is in DARK_THEMES but not in THEMES`));
+    for (const id of ids) {
+        const block = (css.match(new RegExp(`\\[data-theme="${id}"\\] \\{([^}]*)\\}`)) || [])[1];
+        if (!block) { p.push(`'${id}' has no colours in style.css`); continue; }
+        const want = dark.includes(id) ? 'dark' : 'light';
+        if (!block.includes(`color-scheme: ${want};`)) p.push(`'${id}' should say "color-scheme: ${want};" in style.css`);
+    }
+    return p;
+});
+
 // ---------- translations ----------
 
 function loadStrings() {
