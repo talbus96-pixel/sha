@@ -233,7 +233,9 @@ check('the tour and the questionnaire have all their texts', () => {
     const stops = [...read('js/tour.js').matchAll(/\{ key: '(\w+)'/g)].map(m => m[1]);
     const keys = stops.flatMap(k => [`tour.${k}.title`, `tour.${k}.text`]);
     for (const q of sandbox.S.QUESTIONS) keys.push(`survey.q.${q.id}`, `survey.msg.${q.id}`, ...(q.options || []).map(o => `survey.${q.id}.${o}`));
+    keys.push('survey.copied', 'survey.thanks', 'survey.msg.title', 'survey.msg.pass', 'survey.feel.low', 'survey.feel.high');
     const p = keys.filter(k => !(k in STRINGS.en)).map(k => `'${k}'`);
+    for (const [, id] of read('js/tour.js').matchAll(/target: '#([\w-]+)'/g)) if (!read('index.html').includes(`id="${id}"`)) p.push(`the tour points at #${id}, which isn't in index.html`);
     if (!stops.length || stops.length > 6) p.push(`the tour has ${stops.length} stops; it should stay at 6 or fewer`);
     return p;
 });

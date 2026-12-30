@@ -546,6 +546,8 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 .done-more { margin-top: 10px; line-height: 1.35; }
 .done-more small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
 .done-more[hidden] { display: none; }
+/* on a short screen the quote gives its place to that button */
+@media (max-height: 720px) { .with-more .quote { display: none; } }
 
 /* First-visit welcome */
 .welcome-card { padding: 34px 24px 14px; }
@@ -791,7 +793,7 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .tech-bedtime { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 4px 0 -8px; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
 .tech-bedtime[hidden] { display: none; }
 #bedtime-others { display: contents; }
-.tech-bedtime .learn-link { padding: 9px 0; }
+.tech-bedtime .learn-link { padding: 11px 0; }
 .bedtime-mark { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
 .bedtime-mark svg { flex: none; width: 14px; height: 14px; }
 
@@ -1263,6 +1265,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 
 .tour-actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
     margin-top: 16px;
@@ -1350,13 +1353,14 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 
 /* Share, and the questionnaire */
 .people-links { flex-wrap: wrap; margin: 0; }
-.people-links .menu-link { flex: 1 1 140px; }   /* one under the other on a very narrow phone */
+.people-links .menu-link { flex: 1 1 8.75rem; }   /* one under the other on a very narrow phone */
 .people-links .menu-link-text strong { white-space: normal; }
 .share-status { margin: 0 4px; white-space: pre-line; user-select: text; -webkit-user-select: text; }
 .share-status:empty { display: none; }
 .copy-field { position: fixed; inset-block-start: 0; opacity: 0; font-size: 1rem; }
 .survey-intro { margin-top: 0; }
 .survey-question { margin: 22px 0 10px; font-size: 1rem; font-weight: 500; }
+#btn-survey-no, #survey-body .segmented button { min-height: 44px; }
 .survey-ends { display: flex; justify-content: space-between; margin: 6px 4px 0; font-size: 0.82rem; color: var(--muted); }
 .survey-options { margin-top: 0; }
 .survey-options .chip { min-height: 44px; font-size: 0.9rem; color: var(--text); }

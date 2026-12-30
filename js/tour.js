@@ -89,7 +89,7 @@ const Tour = (() => {
         root.querySelector('.tour-next').focus({ preventScroll: true });
     }
 
-    // Moves the lit-up window over the target and puts the card above or below it.
+    // Moves the lit-up window over the target and puts the card above, below or beside it.
     function place() {
         const step = STEPS[index];
         const el = step.target && document.querySelector(step.target);
@@ -108,6 +108,15 @@ const Tour = (() => {
         const box = { x: r.left - pad, y: r.top - pad, w: r.width + pad * 2, h: r.height + pad * 2 };
         Object.assign(spot.style, { left: box.x + 'px', top: box.y + 'px', width: box.w + 'px', height: box.h + 'px' });
 
+        const fits = box.y + box.h + GAP + ch <= vh - MARGIN || box.y - GAP - ch >= MARGIN;
+        if (!fits && vw > vh) {   // a phone on its side: beside the target, on the side with more room
+            const roomLeft = box.x - GAP - MARGIN, roomRight = vw - box.x - box.w - GAP - MARGIN;
+            if (Math.max(roomLeft, roomRight) >= cw) {
+                card.style.left = (roomRight >= roomLeft ? box.x + box.w + GAP : box.x - GAP - cw) + 'px';
+                card.style.top = Math.max(MARGIN, Math.min(vh - ch - MARGIN, box.y + box.h / 2 - ch / 2)) + 'px';
+                return;
+            }
+        }
         let top;
         if (box.y + box.h + GAP + ch <= vh - MARGIN) top = box.y + box.h + GAP;   // below
         else if (box.y - GAP - ch >= MARGIN) top = box.y - GAP - ch;               // above

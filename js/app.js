@@ -68,10 +68,13 @@ $('btn-tour').addEventListener('click', () => {
 // ---------- the questionnaire (js/survey.js) ----------
 
 // Offered once, when "Done" is tapped after the 5th practice or later. Not before sleep: a questionnaire is the
-// last thing to show someone who has just wound down, so it waits for their next practice.
+// last thing to show someone who has just wound down, so it waits for a practice in the daytime.
+let surveyShownAt = 0;
 function offerSurvey() {
-    if (session.bedtime || !Survey.due(Stats.count())) return;
-    Survey.markAsked();
+    const hour = new Date().getHours();
+    if (session.bedtime || hour >= 21 || hour < 5) return;
+    if (!Survey.due(Stats.count()) || !Survey.markAsked()) return;
+    surveyShownAt = Date.now();
     $('survey-ask').hidden = false;
     $('btn-survey-yes').focus();
 }
@@ -79,7 +82,8 @@ $('btn-survey-yes').addEventListener('click', () => {
     $('survey-ask').hidden = true;
     openSurvey();
 });
-$('btn-survey-no').addEventListener('click', () => { $('survey-ask').hidden = true; });
+// the second half of a double tap on "Done" can land here: it isn't an answer
+$('btn-survey-no').addEventListener('click', () => { if (Date.now() - surveyShownAt > 500) $('survey-ask').hidden = true; });
 
 // ---------- start up ----------
 
@@ -116,7 +120,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     // going on: not mid-session, with no panel, tour or "Well done" card open.
     const hadVersion = !!navigator.serviceWorker.controller;
     let updateReady = false, reloaded = false;
-    const idle = () => !sessionActive() && !currentSheet && !cardOpen() && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
+    const idle = () => session.state === 'idle' && !currentSheet && !cardOpen() && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
     const reloadIfIdle = () => {
         if (updateReady && !reloaded && idle()) {
             reloaded = true;

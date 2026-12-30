@@ -16,6 +16,8 @@ const session = {
     breaths: 0,
     holds: [],          // Wim Hof hold times
     limit: null,        // minutes for this session only (the first-visit practice); null = the saved length
+    tech: null,         // what this session is, noted when it starts: the choice on the screen may change before it is logged
+    detail: null,
     bedtime: false,     // a practice before sleep: no questions afterwards (offerSurvey in app.js)
     trail: [],
     lastFrame: 0,
@@ -223,6 +225,7 @@ function start(opts) {
         state: settings.prepare ? 'prepare' : 'running',
         time: 0, clock: 0, prep: PREPARE_SECONDS, step: null, breaths: 0, holds: [], trail: [],
         limit: opts && opts.minutes != null ? opts.minutes : null,
+        tech: settings.technique, detail: techDetail(),
         bedtime: settings.technique === 'windDown' || !!(opts && opts.bedtime),
         startedAt: Date.now()
     });
@@ -288,11 +291,9 @@ function stopSession(completed) {
     stopBtn.disabled = true;
     document.body.classList.remove('running');
     showUI();
-    line = Programs.timeline(program);
-    holdSpan = dotBlend = null;
-    drawIdle();
+    rebuildProgram();   // also picks up a pace or rounds that were changed during the session
     if (wasActive && (completed || time >= 30)) {
-        Stats.add({ tech: settings.technique, secs: time, breaths, holds, detail: techDetail(), start: startedAt });
+        Stats.add({ tech: session.tech, secs: time, breaths, holds, detail: session.detail, start: startedAt });
         countUp($('done-time'), time, fmtTime);
         countUp($('done-breaths'), breaths, n => String(Math.round(n)));
         const extra = $('done-extra');
@@ -301,7 +302,8 @@ function stopSession(completed) {
         refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
         Notice.fillQuote($('done-quote'));
         // 4-7-8 is short on purpose, so its card offers a breath without holds to go on with (not to someone who stopped it early)
-        $('btn-done-more').hidden = !(completed && settings.technique === 'windDown');
+        $('btn-done-more').hidden = !(completed && session.tech === 'windDown');
+        $('complete').classList.toggle('with-more', !$('btn-done-more').hidden);
         $('done-more-name').textContent = t('done.more', { name: Programs.text(BEDTIME_NEXT, 'name') });
         $('done-more-hint').textContent = t('done.moreHint', { time: settings.minutes > 0 ? t('length.min', { n: settings.minutes }) : t('length.none') });
         $('complete').hidden = false;
@@ -410,6 +412,7 @@ $('btn-done').addEventListener('click', () => {
 const BEDTIME_NEXT = 'coherent';   // the breath to go on with after 4-7-8, for the usual session length
 $('btn-done-more').addEventListener('click', () => {
     $('complete').hidden = true;
+    closeSheet();
     settings.technique = BEDTIME_NEXT;
     saveSettings();
     rebuildProgram();
@@ -427,7 +430,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => {
     if (session.state === 'idle') return;
     if (session.time >= 30) {
-        Stats.add({ tech: settings.technique, secs: session.time, breaths: session.breaths, holds: session.holds, detail: techDetail(), start: session.startedAt });
+        Stats.add({ tech: session.tech, secs: session.time, breaths: session.breaths, holds: session.holds, detail: session.detail, start: session.startedAt });
     }
     session.state = 'idle';
 });

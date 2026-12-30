@@ -422,14 +422,20 @@ $('btn-ics').addEventListener('click', () => {
 
 // Hands a text (and a link) to the phone's own share window, where the person picks an app and a friend. Where
 // there is no such window (most computers) the text is copied instead. Nothing is sent by the app itself.
-// Returns 'shared', 'copied', 'cancelled' (they closed the window) or 'failed'.
+// Returns 'shared', 'copied', 'cancelled' (they closed the window), 'busy' (a second tap while it is open) or 'failed'.
+let sharing = false;
 async function shareText(text, url) {
+    if (sharing) return 'busy';
     if (navigator.share) {
+        sharing = true;
         try {
             await navigator.share(url ? { text, url } : { text });
             return 'shared';
         } catch (e) {
             if (e.name === 'AbortError') return 'cancelled';
+            if (e.name === 'InvalidStateError') return 'busy';
+        } finally {
+            sharing = false;
         }
     }
     return await copyText(url ? `${text}\n${url}` : text) ? 'copied' : 'failed';
@@ -453,9 +459,14 @@ async function copyText(text) {
 // Always the public address, never the one in the address bar: that one could hold someone's personal invitation.
 $('btn-share').addEventListener('click', async () => {
     const result = await shareText(t('share.text'), Reminders.PUBLIC_URL);
-    $('share-status').textContent = result === 'copied' ? t('share.copied')
-        : result === 'failed' ? `${t('share.failed')} ${Reminders.PUBLIC_URL}` : '';
+    showStatus($('share-status'), result === 'copied' ? t('share.copied')
+        : result === 'failed' ? `${t('share.failed')} ${Reminders.PUBLIC_URL}` : '');
 });
+// A line that appears under a button, scrolled to where it can be read.
+function showStatus(el, text) {
+    el.textContent = text;
+    if (text) el.scrollIntoView({ block: 'center' });
+}
 
 function openSurvey() {
     Survey.markAsked();   // someone who found it alone won't be offered it again

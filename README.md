@@ -138,7 +138,7 @@ Below it, a short list of sections. Tap a heading to open it; opening one closes
   - **Dot color**: match the theme, or pick from a curated set of colors, independent of the theme.
 - **Options**: the 3-second get-ready countdown, vibration (Android only; iPhones don't let websites vibrate), with an extra switch **Pulse through the whole breath**: one pulse a second, longer and stronger as you breathe in, double and softer as you breathe out, still while you hold, keeping the screen on during a session, whether the time left stays visible during calm mode, the **nose or mouth** hint, and the **soft light** that breathes with you.
 - **Share with friends**: opens the phone's own share window with a short, ready message and the app's address (on a computer, both are copied).
-- **Tell us what you think**: a short questionnaire: a rating, what people liked, what got in their way and what they would add, all by tapping answers, and an optional line in their own words. The app itself sends nothing: the button turns the answers into a ready message, and the person chooses whom to send it to. It also offers itself **once**, after the 5th practice (not right after a bedtime one), and never again.
+- **Tell us what you think**: a short questionnaire: a rating, what people liked, what got in their way and what they would add, all by tapping answers, and an optional line in their own words. The app itself sends nothing: the button turns the answers into a ready message, and the person chooses whom to send it to. It also offers itself **once**, after the 5th practice (not late in the evening or right after a bedtime one), and never again.
 - **About**: what the app is, and the sound credits.
 
 ## Reminders

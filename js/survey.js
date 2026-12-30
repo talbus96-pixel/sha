@@ -20,12 +20,12 @@ const Survey = (() => {
         { id: 'words', kind: 'words' }
     ];
 
-    // If the phone keeps no storage, it is better never to offer than to offer every time.
+    // If the phone keeps no storage (markAsked returns false), it is better never to offer than to offer every time.
     function due(practices) {
         try { return practices >= AFTER && !localStorage.getItem(KEY); } catch (e) { return false; }
     }
     function markAsked() {
-        try { localStorage.setItem(KEY, new Date().toISOString().slice(0, 10)); } catch (e) {}
+        try { localStorage.setItem(KEY, new Date().toISOString().slice(0, 10)); return true; } catch (e) { return false; }
     }
 
     let answers = {};   // { feel: 4, liked: ['dot'], words: '…' }, kept while the app is open, so closing by mistake loses nothing
@@ -39,7 +39,7 @@ const Survey = (() => {
             if (q.kind === 'words') return t('survey.msg.words', { text: answers.words.trim() });
             return t('survey.msg.' + q.id, { list: q.options.filter(o => answers[q.id].includes(o)).map(o => t(`survey.${q.id}.${o}`)).join(' · ') });
         });
-        return [t('survey.msg.title'), ...lines].join('\n');
+        return [t('survey.msg.title'), ...lines, t('survey.msg.pass')].join('\n');
     }
 
     function el(tag, cls, text) {
@@ -64,6 +64,8 @@ const Survey = (() => {
             root.appendChild(box);
             if (q.kind === 'rate') {
                 const ends = el('div', 'survey-ends');
+                ends.id = 'survey-ends';
+                box.setAttribute('aria-describedby', ends.id);
                 ends.append(el('span', '', t('survey.feel.low')), el('span', '', t('survey.feel.high')));
                 root.appendChild(ends);
             }
@@ -78,8 +80,8 @@ const Survey = (() => {
         send.addEventListener('click', async () => {
             const text = message();
             const result = await hooks.share(text);
-            if (result === 'cancelled') return;
-            if (result === 'failed') { status.textContent = `${t('share.failed')}\n${text}`; return; }
+            if (result === 'cancelled' || result === 'busy') return;
+            if (result === 'failed') { showStatus(status, `${t('share.failed')}\n${text}`); return; }
             answers = {};
             const thanks = el('p', 'survey-thanks', t(result === 'copied' ? 'survey.copied' : 'survey.thanks'));
             thanks.setAttribute('role', 'status');
