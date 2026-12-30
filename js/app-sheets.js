@@ -12,7 +12,7 @@ function openSheet(id, fold) {
     closeSheet();
     currentSheet = $(id);
     if (id === 'sheet-sounds' || id === 'sheet-settings') placeSounds(id);
-    backdrop.classList.toggle('light', id === 'sheet-sounds');
+    backdrop.classList.toggle('light', id in PANEL_BUTTONS);
     backdrop.hidden = false;
     currentSheet.hidden = false;
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
@@ -194,21 +194,30 @@ function placeSounds(sheetId) {
     const home = sheetId === 'sheet-sounds' ? $('sounds-pop-body') : document.querySelector('[data-fold="sounds"] .fold-body');
     home.appendChild($('sounds-controls'));
 }
-// Puts the panel's tab exactly over the button, wherever the button is now.
-function anchorSounds() {
-    const r = $('btn-mute').getBoundingClientRect();
+// Panels that grow out of a button in the top bar. This puts the panel's tab exactly over its button, wherever that is now.
+const PANEL_BUTTONS = { 'sheet-sounds': 'btn-mute', 'sheet-lang': 'btn-lang-top' };
+function anchorPanel(id) {
+    const r = $(PANEL_BUTTONS[id]).getBoundingClientRect();
+    const right = document.documentElement.clientWidth - r.right;
     const rtl = document.documentElement.dir === 'rtl';
-    const pop = $('sheet-sounds').style;
+    const pop = $(id).style;
+    pop.setProperty('--tab', `${r.width}px`);
     pop.setProperty('--pop-top', `${r.top}px`);
-    pop.setProperty('--pop-end', `${rtl ? r.left : document.documentElement.clientWidth - r.right}px`);
+    pop.setProperty('--pop-start', `${rtl ? right : r.left}px`);
+    pop.setProperty('--pop-end', `${rtl ? r.left : right}px`);
 }
 $('btn-mute').addEventListener('click', () => {
-    anchorSounds();
+    anchorPanel('sheet-sounds');
     openSheet('sheet-sounds');
     renderSoundsSheet();
     previewAmbience();
 });
-window.addEventListener('resize', () => { if (currentSheet && currentSheet.id === 'sheet-sounds') anchorSounds(); });
+$('btn-lang-top').addEventListener('click', () => {
+    renderLanguagePicker();
+    anchorPanel('sheet-lang');
+    openSheet('sheet-lang');
+});
+window.addEventListener('resize', () => { if (currentSheet && currentSheet.id in PANEL_BUTTONS) anchorPanel(currentSheet.id); });
 
 [['opt-mute-all', 'muted'], ['opt-ambient-play', 'ambientPlaying']].forEach(([id, key]) => {
     $(id).addEventListener('change', e => {

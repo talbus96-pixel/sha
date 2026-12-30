@@ -290,23 +290,28 @@ if (!('wakeLock' in navigator)) $('row-wake').hidden = true;
 
 // ---------- language picker (top corner of the menu) ----------
 
+// The same list in two places: the menu's corner, and the panel of the globe button in the top bar.
 function renderLanguagePicker() {
     const current = I18n.LANGUAGES.find(([c]) => c === settings.lang) || I18n.LANGUAGES[0];
     $('lang-current').textContent = current[1];
-    const pop = $('lang-pop');
-    pop.innerHTML = '';
-    I18n.LANGUAGES.forEach(([code, name]) => {
+    fillLanguages($('lang-pop'), closeLanguagePicker);
+    fillLanguages($('lang-panel-body'), closeSheet);
+}
+function fillLanguages(box, close) {
+    box.replaceChildren(...I18n.LANGUAGES.map(([code, name]) => {
         const b = document.createElement('button');
-        b.className = 'lang-option' + (settings.lang === code ? ' selected' : '');
+        const on = settings.lang === code;
+        b.className = 'lang-option' + (on ? ' selected' : '');
+        b.setAttribute('aria-pressed', on);
         b.lang = code;
-        b.innerHTML = '<span></span><span class="check">✓</span>';
+        b.innerHTML = '<span></span><span class="check" aria-hidden="true">✓</span>';
         b.firstChild.textContent = name;
         b.addEventListener('click', () => {
-            closeLanguagePicker();
+            close();
             setLanguage(code);
         });
-        pop.appendChild(b);
-    });
+        return b;
+    }));
 }
 
 function closeLanguagePicker() {
