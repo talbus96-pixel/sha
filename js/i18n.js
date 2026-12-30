@@ -112,7 +112,7 @@ const I18n = (() => {
                 'Breathe out slowly through your mouth until your lungs are empty.',
                 'Keep going for about five minutes.'
             ],
-            'sigh.note': 'Every pace keeps the breath out about twice as long as the two breaths in.',
+            'sigh.note': 'Every pace keeps the breath out about twice as long as the two breaths in. Light-headed? Go back to breathing normally.',
             'sigh.describe': 'Breathe in {a} s, short pause, sip {b} s, breathe out {c} s',
             'box.name': 'Find your focus',
             'box.pro': 'Box breathing',
@@ -178,7 +178,7 @@ const I18n = (() => {
                 'Breathe out slowly, the same length as the breath in.',
                 'Keep the rhythm steady, breath after breath.'
             ],
-            'coherent.note': 'Most people find 5 or 5.5 seconds a side comfortable to start with.',
+            'coherent.note': 'Most people find 5 or 5.5 seconds a side comfortable to start with. Light-headed? Go back to breathing normally.',
             'windDown.name': 'Wind down for sleep',
             'windDown.pro': '4-7-8 breathing',
             'windDown.line': 'A long hold and a longer breath out',
@@ -189,11 +189,11 @@ const I18n = (() => {
                 'Breathe out slowly through your mouth, longer than the hold.',
                 'Begin again. Four rounds are enough.'
             ],
-            'windDown.note': 'The three sides always stay in this ratio; the pace only makes all three longer or shorter together.',
+            'windDown.note': 'The three sides always stay in this ratio; the pace only makes all three longer or shorter together. New to it? Start with the gentle pace.',
             'windDown.caution': 'If you are pregnant or have a breathing or heart condition or high blood pressure, choose a technique without holds. Uncomfortable or light-headed? Go back to breathing normally.',
             'windDown.describe': 'Breathe in {a} s, hold {b} s, breathe out {c} s ({t} in all)',
             // breaths for bedtime: the mark in the list, and the line on the page of 4-7-8
-            'bedtime.also': 'Also good before sleep',
+            'bedtime.also': 'Also suits bedtime',
             'bedtime.others': 'Also before sleep:',
             'caution.holds': 'If you are pregnant or have a breathing or heart condition or high blood pressure, choose a technique without holds. Uncomfortable or light-headed? Go back to breathing normally.',   // Custom, when the pattern has holds
             'caution.fast': 'This is fast breathing, and it can make you dizzy. Sit down, never do it in water or while driving, and stop if you feel light-headed.',   // Custom, more than 15 breaths a minute
@@ -590,7 +590,7 @@ const I18n = (() => {
                 'נשפו לאט דרך הפה עד שהריאות מתרוקנות.',
                 'המשיכו כך כחמש דקות.'
             ],
-            'sigh.note': 'בכל קצב, הנשיפה ארוכה בערך פי שניים משתי השאיפות יחד.',
+            'sigh.note': 'בכל קצב, הנשיפה ארוכה בערך פי שניים משתי השאיפות יחד. סחרחורת? חזרו לנשום כרגיל.',
             'sigh.describe': 'שאיפה {a} ש׳, הפסקה קצרה, עוד שאיפה {b} ש׳, נשיפה {c} ש׳',
             'box.name': 'לחזור לפוקוס',
             'box.pro': 'נשימה מרובעת',
@@ -656,7 +656,7 @@ const I18n = (() => {
                 'נשפו לאט, באותו האורך של השאיפה.',
                 'שמרו על קצב קבוע, נשימה אחר נשימה.'
             ],
-            'coherent.note': 'לרוב האנשים נוח להתחיל עם 5 או 5.5 שניות לכל צד.',
+            'coherent.note': 'לרוב האנשים נוח להתחיל עם 5 או 5.5 שניות לכל צד. סחרחורת? חזרו לנשום כרגיל.',
             'windDown.name': 'להירגע לפני השינה',
             'windDown.pro': 'נשימת \u20664‑7‑8\u2069',
             'windDown.line': 'עצירה ארוכה ונשיפה ארוכה עוד יותר',
@@ -667,7 +667,7 @@ const I18n = (() => {
                 'נשפו לאט דרך הפה, זמן ארוך יותר מהעצירה.',
                 'התחילו שוב. ארבעה סבבים מספיקים.'
             ],
-            'windDown.note': 'שלושת הצדדים תמיד נשארים ביחס הזה; הקצב רק מאריך או מקצר את כולם יחד.',
+            'windDown.note': 'שלושת הצדדים תמיד נשארים ביחס הזה; הקצב רק מאריך או מקצר את כולם יחד. פעם ראשונה? התחילו בקצב העדין.',
             'windDown.caution': 'בהיריון, או עם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות. לא נוח, או שיש סחרחורת? חזרו לנשום כרגיל.',
             'windDown.describe': 'שאיפה {a} ש׳, עצירה {b} ש׳, נשיפה {c} ש׳ (סך הכול {t})',
             // breaths for bedtime: the mark in the list, and the line on the page of 4-7-8
@@ -1063,7 +1063,7 @@ const I18n = (() => {
                 'Медленно выдохните через рот, пока лёгкие не опустеют.',
                 'Продолжайте около пяти минут.'
             ],
-            'sigh.note': 'В любом темпе выдох примерно вдвое длиннее двух вдохов вместе.',
+            'sigh.note': 'В любом темпе выдох примерно вдвое длиннее двух вдохов вместе. Кружится голова? Вернитесь к обычному дыханию.',
             'sigh.describe': 'Вдох {a} с, короткая пауза, довдох {b} с, выдох {c} с',
             'box.name': 'Вернуть фокус',
             'box.pro': 'Квадратное дыхание',
@@ -1129,7 +1129,7 @@ const I18n = (() => {
                 'Медленно выдохните, так же долго, как вдох.',
                 'Держите ровный ритм, вдох за вдохом.'
             ],
-            'coherent.note': 'Большинству удобно начать с 5 или 5.5 секунды на сторону.',
+            'coherent.note': 'Большинству удобно начать с 5 или 5.5 секунды на сторону. Кружится голова? Вернитесь к обычному дыханию.',
             'windDown.name': 'Успокоиться перед сном',
             'windDown.pro': 'Дыхание 4‑7‑8',
             'windDown.line': 'Долгая задержка и ещё более долгий выдох',
@@ -1140,7 +1140,7 @@ const I18n = (() => {
                 'Медленно выдохните через рот, дольше, чем задержка.',
                 'Начните заново. Четырёх раундов достаточно.'
             ],
-            'windDown.note': 'Соотношение трёх фаз всегда одинаковое; темп лишь удлиняет или укорачивает их все вместе.',
+            'windDown.note': 'Соотношение трёх фаз всегда одинаковое; темп лишь удлиняет или укорачивает их все вместе. Впервые? Начните с мягкого темпа.',
             'windDown.caution': 'При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек. Неприятно или кружится голова? Вернитесь к обычному дыханию.',
             'windDown.describe': 'Вдох {a} с, задержка {b} с, выдох {c} с (всего {t})',
             // breaths for bedtime: the mark in the list, and the line on the page of 4-7-8

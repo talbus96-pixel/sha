@@ -300,8 +300,8 @@ function stopSession(completed) {
         extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
         refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
         Notice.fillQuote($('done-quote'));
-        // 4-7-8 is short on purpose, so its card offers a breath without holds to go on with
-        $('btn-done-more').hidden = settings.technique !== 'windDown';
+        // 4-7-8 is short on purpose, so its card offers a breath without holds to go on with (not to someone who stopped it early)
+        $('btn-done-more').hidden = !(completed && settings.technique === 'windDown');
         $('done-more-name').textContent = t('done.more', { name: Programs.text(BEDTIME_NEXT, 'name') });
         $('done-more-hint').textContent = t('done.moreHint', { time: settings.minutes > 0 ? t('length.min', { n: settings.minutes }) : t('length.none') });
         $('complete').hidden = false;

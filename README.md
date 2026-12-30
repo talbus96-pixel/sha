@@ -83,7 +83,7 @@ The table below uses the professional names. **Cyclic sighing** is marked **Reco
 | **Long breath in, short breath out** | A breath in twice as long as the breath out, at a steady rhythm. Yoga considers it energising. No holds, at most 10 breaths a minute, never completely full lungs. | Pace: Steady (4 · 2 s) or Slow (6 · 3 s) |
 | **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
 
-**Before sleep** there is more than one breath to choose from. In the list, coherent breathing and cyclic sighing carry a small moon and "Also good before sleep", the page of 4-7-8 links to both, and Learn has an article about it ("Which breath helps before sleep?").
+**Before sleep** there is more than one breath to choose from. In the list, coherent breathing and cyclic sighing carry a small moon and "Also suits bedtime", the page of 4-7-8 links to both, and Learn has an article about it ("Which breath suits bedtime?").
 
 ## Who can see Wim Hof
 
