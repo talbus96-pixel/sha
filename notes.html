@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#d0ecef">
     <title>פתקים · שָׁה</title>
     <script>
         // Follow the app's language: Hebrew reads right-to-left, English and Russian left-to-right.
@@ -37,7 +38,7 @@
         input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
         .btn { padding: 11px 16px; border-radius: 14px; background: var(--surface); border: 1px solid var(--faint); white-space: nowrap; }
         .btn.primary { background: var(--accent); color: var(--on-accent); border-color: transparent; font-weight: 500; }
-        .btn.danger { color: #c0392b; }
+        .btn.danger { color: color-mix(in srgb, #f0402f 52%, var(--text)); }   /* red that reads on light and dark */
         .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
         .chip { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--faint); font-size: 0.85rem; color: var(--muted); }
         .chip.on { border-color: var(--accent); color: var(--text); background: var(--accent-soft); }
@@ -196,6 +197,9 @@
         const s = JSON.parse(localStorage.getItem('breathe.settings.v2'));
         if (s && s.theme) document.body.dataset.theme = s.theme;
     } catch (e) {}
+    const look = getComputedStyle(document.body);
+    document.documentElement.style.colorScheme = look.colorScheme;
+    document.querySelector('meta[name="theme-color"]').content = look.getPropertyValue('--bg-bottom').trim();
 
     function load() {
         try {
