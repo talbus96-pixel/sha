@@ -93,16 +93,16 @@ const Research = (() => {
                 found: 'В обоих к концу люди чувствовали себя лучше. В первом они занимались в среднем около 20 дней из 28, так что пропустить день не страшно.' } },
         sleep: { kind: 'q', sources: ['bedtime', 'evening', 'cleveland'], related: ['coherent', 'sigh', 'windDown'],
             en: { title: 'Which breath suits bedtime?',
-                short: 'There are several, so pick the one you enjoy. [[coherent]] is slow and even, and in [[sigh]] the breath out is long. You can stay with either for as long as you like. [[windDown]] is a short one, with a long hold: about four rounds, and that’s it.',
+                short: 'There are several, so pick the one you enjoy. [[coherent]] is slow and even, and in [[sigh]] the breath out is long. You can stay with either for as long as you like. [[windDown]] is a short exercise with a long hold: about four rounds, and that’s it.',
                 tested: 'A 2026 review gathered 9 studies of slow breathing before bed: up to 10 breaths a minute, 457 people in all. In a 2019 study, young adults breathed about 6 times a minute for 15 minutes before sleep, every evening for 30 days. Others spent that time on social media.',
                 found: 'In the review, people reported sleeping longer and better. Sleep measured with devices didn’t give a clear answer yet. In the 2019 study too, those who breathed slowly rated their sleep better after the 30 days than before, and those on social media didn’t. That slow, steady rhythm is the closest to [[coherent]].' },
             he: { title: 'איזו נשימה מתאימה לפני השינה?',
-                short: 'יש כמה, אז בחרו את זו שנעימה לכם. [[coherent]] היא נשימה איטית ושווה, וב־[[sigh]] הנשיפה ארוכה. עם שתיהן אפשר להישאר כמה זמן שרוצים. [[windDown]] היא נשימה קצרה עם עצירה ארוכה: בערך ארבעה סבבים, וזהו.',
+                short: 'יש כמה, אז בחרו את זו שנעימה לכם. [[coherent]] היא נשימה איטית ושווה, [[sigh]] היא נשימה עם נשיפה ארוכה, ובשתיהן אפשר להמשיך כמה שרוצים. [[windDown]] הוא תרגיל קצר עם עצירה ארוכה: בערך ארבעה סבבים, וזהו.',
                 tested: 'סקירה מ־2026 אספה 9 מחקרים על נשימה איטית לפני השינה: עד 10 נשימות בדקה, 457 אנשים בסך הכול. במחקר מ־2019 צעירים נשמו בערך 6 פעמים בדקה, 15 דקות לפני השינה, בכל ערב במשך 30 יום. אחרים היו בזמן הזה ברשתות חברתיות.',
                 found: 'בסקירה, אנשים דיווחו שהם ישנים יותר זמן וטוב יותר. במדידות של השינה במכשירים עוד אין תשובה ברורה. גם במחקר מ־2019, מי שנשמו לאט דירגו את השינה שלהם אחרי 30 הימים טוב יותר מלפני כן, ומי שהיו ברשתות לא. הקצב האיטי והקבוע הזה הכי קרוב ל־[[coherent]].' },
             ru: { title: 'Какое дыхание подходит перед сном?',
-                short: 'Их несколько, выбирайте то, что вам приятно. [[coherent]] — медленное и ровное дыхание, а в [[sigh]] выдох долгий. С обоими можно оставаться сколько захочется. [[windDown]] — короткое упражнение с долгой задержкой: около четырёх раундов, и всё.',
-                tested: 'Обзор 2026 года собрал 9 исследований медленного дыхания перед сном: до 10 вдохов в минуту, всего 457 человек. В исследовании 2019 года молодые люди дышали около 6 раз в минуту по 15 минут перед сном, каждый вечер 30 дней. Другие проводили это время в соцсетях.',
+                short: 'Их несколько, выбирайте то, что вам приятно. [[coherent]] — медленное и ровное дыхание, а в [[sigh]] выдох долгий. Оба можно продолжать сколько захочется. [[windDown]] — короткое упражнение с долгой задержкой: около четырёх раундов, и всё.',
+                tested: 'Обзор 2026 года собрал 9 исследований медленного дыхания перед сном: до 10 вдохов в минуту, всего 457 человек. В исследовании 2019 года молодые люди дышали около 6 раз в минуту по 15 минут перед сном, каждый вечер в течение 30 дней. Другие проводили это время в соцсетях.',
                 found: 'В обзоре люди сообщали, что спят дольше и лучше. Измерения сна приборами пока не дают ясного ответа. И в исследовании 2019 года те, кто дышал медленно, оценили свой сон после 30 дней лучше, чем до них, а те, кто был в соцсетях, — нет. Этот медленный ровный ритм ближе всего к [[coherent]].' } },
         nose: { kind: 'q', sources: ['zelano'], related: ['nostril', 'brain'],
             en: { title: 'Nose or mouth?',
@@ -238,10 +238,10 @@ const Research = (() => {
                 found: 'In both groups the pulse and the upper blood pressure number were lower right afterwards. It is a short exercise: Cleveland Clinic’s guide does four rounds in a row, and so does Sha. To go on for longer, see [[sleep|Which breath suits bedtime?]]' },
             he: { short: 'במחקר קטן, מיד אחרי התרגול הדופק ולחץ הדם היו קצת נמוכים יותר.',
                 tested: '43 צעירים בריאים, בערך חצי מהם ישנים דרך קבע פחות מ־7 שעות בלילה, עשו נשימת \u20664‑7‑8\u2069: שלוש פעמים שישה סבבים, עם דקה של נשימה רגילה ביניהן.',
-                found: 'בשתי הקבוצות הדופק ולחץ הדם העליון היו נמוכים יותר מיד אחרי התרגול. זה תרגיל קצר: במדריך של קליבלנד קליניק עושים ארבעה סבבים ברצף, וכך גם בשָׁה. רוצים להמשיך יותר? [[sleep|איזו נשימה מתאימה לפני השינה?]]' },
+                found: 'בשתי הקבוצות הדופק ולחץ הדם העליון היו נמוכים יותר מיד אחרי התרגול. זה תרגיל קצר: במדריך של קליבלנד קליניק עושים ארבעה סבבים ברצף, וכך גם בשָׁה. רוצים להמשיך? כתבנו על זה כאן: [[sleep|איזו נשימה מתאימה לפני השינה?]]' },
             ru: { short: 'В небольшом исследовании сразу после практики пульс и давление были немного ниже.',
                 tested: '43 здоровых молодых человека, около половины из них постоянно недосыпали (меньше 7 часов за ночь), выполнили дыхание 4‑7‑8: три подхода по шесть раундов, с минутой обычного дыхания между ними.',
-                found: 'В обеих группах пульс и верхнее давление сразу после этого были ниже. Это короткое упражнение: в руководстве Cleveland Clinic делают четыре раунда подряд, и в «Ша» тоже. Хотите продолжить? [[sleep|Какое дыхание подходит перед сном?]]' } },
+                found: 'В обеих группах пульс и верхнее давление сразу после этого были ниже. Это короткое упражнение: в руководстве Cleveland Clinic делают четыре раунда подряд, и в «Ша» тоже. Если хочется продолжить, об этом здесь: [[sleep|Какое дыхание подходит перед сном?]]' } },
         nostril: { kind: 'tech', level: 3, sources: ['nam'], related: ['nose', 'print', 'coherent'],
             en: { short: 'A classic yoga breath with quite a few studies behind it. The clearest finding is lower blood pressure.',
                 tested: 'A 2024 review gathered 14 studies. Six of them, with 525 people, compared this breath with doing nothing or with a pretend exercise.',
@@ -315,7 +315,7 @@ const Research = (() => {
         return b;
     }
 
-    const QUOTES = { en: '“”', he: '""', ru: '«»' };
+    const QUOTES = { en: '“”', he: '„”', ru: '«»' };
     const quoted = id => { const [open, close] = QUOTES[I18n.lang] || QUOTES.en; return open + titleOf(id) + close; };
 
     // Fills `node` with text, turning [[id]] and [[id|words]] into links. Articles this person may not see stay plain words.

@@ -14,7 +14,7 @@ const Survey = (() => {
     // alone: an answer that can't go together with the others ("Nothing")
     const QUESTIONS = [
         { id: 'feel', kind: 'rate' },
-        { id: 'liked', kind: 'many', options: ['dot', 'breaths', 'sounds', 'simple', 'learn', 'journal'] },
+        { id: 'liked', kind: 'many', options: ['dot', 'look', 'breaths', 'sounds', 'simple', 'learn', 'journal'] },
         { id: 'hard', kind: 'many', options: ['start', 'find', 'small', 'pace', 'sounds', 'many', 'nothing'], alone: 'nothing' },
         { id: 'more', kind: 'many', options: ['voice', 'breaths', 'sounds', 'reminders', 'minute', 'enough'], alone: 'enough' },
         { id: 'words', kind: 'words' }
@@ -37,7 +37,7 @@ const Survey = (() => {
         const lines = QUESTIONS.filter(answered).map(q => {
             if (q.kind === 'rate') return t('survey.msg.feel', { n: answers.feel, of: RATES.length });
             if (q.kind === 'words') return t('survey.msg.words', { text: answers.words.trim() });
-            return t('survey.msg.' + q.id, { list: q.options.filter(o => answers[q.id].includes(o)).map(o => t(`survey.${q.id}.${o}`)).join(', ') });
+            return t('survey.msg.' + q.id, { list: q.options.filter(o => answers[q.id].includes(o)).map(o => t(`survey.${q.id}.${o}`)).join(' · ') });
         });
         return [t('survey.msg.title'), ...lines].join('\n');
     }
