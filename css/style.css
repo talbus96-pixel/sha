@@ -573,20 +573,24 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     padding: max(12px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom));
     box-sizing: border-box;
     text-align: center;
+    overflow-y: auto;
     animation: fade-in 0.5s ease;
 }
 .notice[hidden] { display: none; }
 .notice-head { position: relative; display: flex; align-items: center; justify-content: center; min-height: 48px; }
 .notice-title { font-size: 1.15rem; font-weight: 300; color: var(--muted); padding-inline: 52px; }
 .notice-close { position: absolute; top: 2px; inset-inline-start: 0; }
-.notice-stage { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 400px; margin: 0 auto; }
+.notice-stage { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: 400px; margin: 0 auto; }
 .notice-stage[hidden] { display: none; }
 .notice-intro { margin: 0 0 30px; font-size: 1.1rem; font-weight: 300; line-height: 1.6; }
 .notice-choice { text-align: start; }
 .notice-label { font-size: 0.9rem; color: var(--muted); margin-bottom: 8px; }
-.notice-ambience { text-align: start; margin: 14px 0 30px; border-top: 1px solid var(--faint); }
-.notice-ambience small { display: block; color: var(--muted); font-size: 0.8rem; margin-top: 2px; }
-.notice-ambience.disabled { opacity: 0.55; cursor: default; }
+.notice-ambience { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin-top: 18px; padding: 10px 14px; border-radius: 14px; background: var(--surface); font-size: 0.95rem; text-align: start; }
+.notice-ambience-mix { flex: 1; color: var(--muted); font-size: 0.88rem; text-align: end; }
+.notice-ambience[aria-expanded="true"] .fold-chev.fold-chev { transform: rotate(90deg); }
+.notice-grid { margin-top: 8px; }
+.notice-grid[hidden] { display: none; }
+#btn-notice-start { flex: none; margin-top: 30px; }
 .notice-text { min-height: 8em; margin: 0 0 24px; font-size: 1.35rem; font-weight: 300; line-height: 1.6; display: flex; align-items: center; justify-content: center; }
 .notice-dots { display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
 .notice-dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--faint); transition: background 0.4s; }

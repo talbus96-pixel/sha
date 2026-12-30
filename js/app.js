@@ -25,24 +25,35 @@ $('welcome').addEventListener('click', e => { if (e.target === $('welcome')) $('
 function updateNoticeLink() {
     $('btn-notice').classList.toggle('in-session', session.state !== 'idle');
 }
+// Its background sounds: the ones picked there, or, until someone picks, what the old on/off switch would have played.
+function noticeSounds() {
+    const n = settings.notice;
+    if (Array.isArray(n.mix)) return n.mix.filter(id => AMBIENTS.some(a => a.id === id));
+    return n.ambience || settings.ambientPlaying ? AMBIENTS.filter(a => settings.ambient[a.id].on).map(a => a.id) : [];
+}
+function setNoticeMix(ids) {
+    noticeMix = ids;
+    syncAmbientGate();
+}
 function openNotice() {
     if (sessionActive()) pause();
     closeSheet();
     Notice.open({
         prefs: settings.notice,
         savePrefs: saveSettings,
-        ambienceMix: () => AMBIENTS.filter(a => settings.ambient[a.id].on).map(a => t('amb.' + a.id)),
+        ambients: AMBIENTS.map(a => ({ id: a.id, icon: a.icon, name: t('amb.' + a.id) })),
+        mix: noticeSounds,
+        playMix: () => { Sound.ensure(); setNoticeMix(noticeSounds()); },
+        stopMix: () => setNoticeMix(null),
         bell: style => Sound.bell(style),
         buzz: () => { if (settings.vibrate && canVibrate) navigator.vibrate(60); },
-        begin: withAmbience => {
+        begin: () => {
             Sound.ensure();
-            noticeAmbience = withAmbience;
-            syncAmbientGate();
+            setNoticeMix(noticeSounds());
             requestWakeLock();
         },
         end: () => {
-            noticeAmbience = false;
-            syncAmbientGate();
+            setNoticeMix(null);
             if (!sessionActive()) releaseWakeLock();
         },
         sessionPaused: () => session.state === 'paused',

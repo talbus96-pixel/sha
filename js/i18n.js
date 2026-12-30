@@ -491,7 +491,7 @@ const I18n = (() => {
             'notice.sound.chime': 'Soft bell',
             'notice.sound.off': 'No sound',
             'notice.ambience': 'Background sounds',
-            'notice.noAmbience': 'None chosen yet (Menu → Sounds)',
+            'notice.noAmbience': 'None',
             'notice.start': 'Start',
             'notice.toBreath': 'Continue to breathing',
             'notice.backToBreath': 'Back to breathing'
@@ -967,7 +967,7 @@ const I18n = (() => {
             'notice.sound.chime': 'פעמון רך',
             'notice.sound.off': 'בלי צליל',
             'notice.ambience': 'צלילי רקע',
-            'notice.noAmbience': 'עוד לא נבחרו (תפריט ← צלילים)',
+            'notice.noAmbience': 'בלי',
             'notice.start': 'התחלה',
             'notice.toBreath': 'להמשיך לנשימה',
             'notice.backToBreath': 'חזרה לנשימה'
@@ -1442,7 +1442,7 @@ const I18n = (() => {
             'notice.sound.chime': 'Колокольчик',
             'notice.sound.off': 'Без звука',
             'notice.ambience': 'Фоновые звуки',
-            'notice.noAmbience': 'Пока не выбраны (Меню → Звуки)',
+            'notice.noAmbience': 'Нет',
             'notice.start': 'Начать',
             'notice.toBreath': 'Перейти к дыханию',
             'notice.backToBreath': 'Вернуться к дыханию'
