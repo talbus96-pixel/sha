@@ -121,5 +121,5 @@ const Reminders = (() => {
         return `${Number(h)}:${m}`;
     }
 
-    return { googleLink, icsFile, downloadIcs, label };
+    return { googleLink, icsFile, downloadIcs, label, PUBLIC_URL };
 })();

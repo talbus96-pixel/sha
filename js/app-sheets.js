@@ -4,6 +4,8 @@
 // ---------- sheets ----------
 
 let currentSheet = null;
+// a card in the middle of the screen: "Well done", the welcome, the safety question or the invitation to the questionnaire
+const cardOpen = () => !!document.querySelector('.complete:not([hidden])');
 
 // fold: for the menu, which section to open (none = all closed)
 function openSheet(id, fold) {
@@ -92,7 +94,7 @@ $('btn-research-back').addEventListener('click', () => {
     else openSheet('sheet-settings');
 });
 $('btn-length').addEventListener('click', () => {
-    if (settings.technique === 'wimhof') openBreathing('wimhof');
+    if (hasFixedEnd()) openBreathing(settings.technique);   // its page is where the rounds are chosen
     else openSheet('sheet-settings', 'length');
 });
 
@@ -101,6 +103,7 @@ $('btn-length').addEventListener('click', () => {
 const sessionActive = () => session.state === 'running' || session.state === 'prepare';
 
 function renderMenu() {
+    $('share-status').textContent = '';
     renderSettingsSheet();
     renderSoundsSheet();
     renderReminders();
@@ -195,9 +198,10 @@ document.addEventListener('keydown', e => {
         if (Notice.isOpen()) Notice.close();
         else if (!$('welcome').hidden) $('welcome').hidden = true;
         else if (!$('safety').hidden) closeSafety();
+        else if (!$('survey-ask').hidden) $('survey-ask').hidden = true;
         else closeSheet();
     }
-    if (e.code === 'Space' && !currentSheet && $('complete').hidden && $('welcome').hidden && !Notice.isOpen()) {
+    if (e.code === 'Space' && !currentSheet && !cardOpen() && !Notice.isOpen()) {
         e.preventDefault();
         if (session.step && session.step.open) endOpenHold();
         else playBtn.click();

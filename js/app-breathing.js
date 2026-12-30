@@ -20,10 +20,11 @@ function updateChip() {
     }
     $('btn-pattern').style.setProperty('--tech', techColor(tech));
     const wim = tech === 'wimhof';
+    const rounds = tech === 'custom' ? null : Programs.roundsOf(tech, settings[tech]);
     $('btn-exhale-tone').hidden = !wim;
     $('stage').classList.toggle('has-tone', wim);
-    $('length-value').textContent = wim ? settings.wimhof.rounds : (settings.minutes > 0 ? settings.minutes : '∞');
-    $('length-label').textContent = wim ? t('rounds', { n: settings.wimhof.rounds }) : t(settings.minutes > 0 ? 'unit.min' : 'unit.open');
+    $('length-value').textContent = rounds || (settings.minutes > 0 ? settings.minutes : '∞');
+    $('length-label').textContent = rounds ? t('rounds', { n: rounds }) : t(settings.minutes > 0 ? 'unit.min' : 'unit.open');
 }
 
 function openBreathing(detailId) {
@@ -69,6 +70,7 @@ function renderTechList() {
         row.querySelector('.preset-name').textContent = Programs.text(id, 'name');
         if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
         row.querySelector('.preset-desc').textContent = Programs.text(id, 'line');
+        if (ALSO_BEDTIME.includes(id)) row.querySelector('.preset-text').appendChild(bedtimeMark());
         const locked = id === 'wimhof' && settings.wimhofCheck.blocked;
         if (locked) {
             row.classList.add('locked');
@@ -83,6 +85,17 @@ function renderTechList() {
         list.appendChild(row);
         drawRhythmGlyph(row.querySelector('.tech-rhythm'), id);
     });
+}
+
+// Slow breaths without a long hold that also suit the time before sleep. "Wind down for sleep" is not the only one:
+// they are marked in the list, and offered on its page. (What research there is: the 'sleep' article in js/research.js.)
+const ALSO_BEDTIME = ['coherent', 'sigh'];
+function bedtimeMark() {
+    const mark = document.createElement('div');
+    mark.className = 'bedtime-mark';
+    mark.innerHTML = '<svg aria-hidden="true"><use href="#i-moon"/></svg><span></span>';
+    mark.querySelector('span').textContent = t('bedtime.also');
+    return mark;
 }
 
 // The little line at the start of each technique: how the breath rises and falls, at the chosen pace.
@@ -158,8 +171,10 @@ function snapshotPractice(tech, minutes) {
     return JSON.parse(JSON.stringify({ tech, params, minutes, cue: settings.cue, ring: settings.ring, ambient }));
 }
 
+// Minutes say nothing about a practice that goes by rounds
+const practiceMinutes = p => (Programs.roundsOf(p.tech, p.params) ? null : p.minutes);
 const samePractice = (a, b) => !!a && !!b &&
-    JSON.stringify([a.tech, a.params, a.minutes, a.cue, a.ambient]) === JSON.stringify([b.tech, b.params, b.minutes, b.cue, b.ambient]);
+    JSON.stringify([a.tech, a.params, practiceMinutes(a), a.cue, a.ambient]) === JSON.stringify([b.tech, b.params, practiceMinutes(b), b.cue, b.ambient]);
 
 // { name: "Box breathing", detail: "4 s · 5 min · Bowl, Rain" }
 function describePractice(p) {
@@ -173,7 +188,8 @@ function describePractice(p) {
         summary = T[p.tech].summary(p.params);
     }
     const bits = [summary];
-    if (p.tech !== 'wimhof') bits.push(p.minutes > 0 ? t('practice.minutes', { n: p.minutes }) : t('length.none'));
+    if (p.tech === 'windDown') bits.push(t('roundsCount', { n: Programs.roundsOf(p.tech, p.params) }));   // Wim Hof's summary already says it
+    else if (p.tech !== 'wimhof') bits.push(p.minutes > 0 ? t('practice.minutes', { n: p.minutes }) : t('length.none'));
     const sounds = [p.cue !== 'off' ? t('cue.' + p.cue) : null]
         .concat(AMBIENTS.filter(a => a.id in p.ambient).map(a => t('amb.' + a.id)))
         .filter(Boolean);
@@ -186,7 +202,7 @@ function applyPractice(p) {
     Sound.ensure();
     if (p.tech === 'custom') settings.custom.pattern = p.params.slice();
     else settings[p.tech] = { ...settings[p.tech], ...p.params };
-    settings.minutes = p.minutes;
+    if (practiceMinutes(p) !== null) settings.minutes = p.minutes;
     settings.cue = p.cue;
     if (RING_STYLES.includes(p.ring)) settings.ring = p.ring;   // practices saved before "Ring length" existed keep the current choice
     Sound.setCueStyle(p.cue);
@@ -332,6 +348,8 @@ function showTechnique(id) {
     $('tech-detail').style.setProperty('--tech', techColor(id));
     $('tech-pro').textContent = Programs.officialName(id);
     $('tech-intro').textContent = tx('intro');
+    $('tech-bedtime').hidden = id !== 'windDown';
+    if (id === 'windDown') renderBedtimeOthers();
     $('tech-caution').hidden = !tx('caution');
     $('tech-caution').textContent = tx('caution') || '';
     const steps = $('tech-steps');
@@ -349,6 +367,17 @@ function showTechnique(id) {
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
 }
 
+// On the page of "Wind down for sleep": the other breaths for bedtime, one tap away.
+function renderBedtimeOthers() {
+    $('bedtime-others').replaceChildren(...ALSO_BEDTIME.map(id => {
+        const b = document.createElement('button');
+        b.className = 'learn-link';
+        b.textContent = Programs.text(id, 'name');
+        b.addEventListener('click', () => { showTechnique(id); focusTitle($('pattern-title')); });
+        return b;
+    }));
+}
+
 $('btn-tech-learn').addEventListener('click', () => openLearn(detailId, detailId));
 $('tech-figure-box').addEventListener('toggle', () => {
     if ($('tech-figure-box').open && detailId) Figure.show($('tech-figure'), $('figure-step'), settings, detailId);
@@ -360,6 +389,12 @@ function renderTechControls() {
     const box = $('tech-controls');
     box.innerHTML = '';
     tech.controls.forEach(c => {
+        const setParam = value => {
+            params[c.key] = value;
+            saveSettings();
+            if (settings.technique === detailId && session.state === 'idle') rebuildProgram();   // the main screen follows
+            renderTechControls();
+        };
         const row = document.createElement('div');
         row.className = 'control-row';
         const label = document.createElement('span');
@@ -372,18 +407,14 @@ function renderTechControls() {
                 const b = document.createElement('button');
                 b.textContent = t(key);
                 b.classList.toggle('selected', params[c.key] === value);
-                b.addEventListener('click', () => { params[c.key] = value; saveSettings(); renderTechControls(); });
+                b.addEventListener('click', () => setParam(value));
                 seg.appendChild(b);
             });
             row.appendChild(seg);
         } else {
             row.appendChild(stepperInline(
                 `${fmtNum(params[c.key])}${c.unit ? '<small> ' + t(c.unit) + '</small>' : ''}`,
-                delta => {
-                    params[c.key] = Math.min(c.max, Math.max(c.min, Math.round((params[c.key] + delta * c.step) * 10) / 10));
-                    saveSettings();
-                    renderTechControls();
-                }
+                delta => setParam(Math.min(c.max, Math.max(c.min, Math.round((params[c.key] + delta * c.step) * 10) / 10)))
             ));
         }
         box.appendChild(row);

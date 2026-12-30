@@ -10,7 +10,7 @@ Ideas and decisions saved for later, in the owner's order.
    - Plan: push notifications sent by a small free server (Supabase). People using the app won't log in anywhere; they only allow notifications. On iPhone this works only for an app added to the home screen (iOS 16.4+).
    - Supabase's free plan may pause a project after about a week without activity. Check this when building.
 2. ~~**Research page: content**~~ Done: 18 articles (menu → Learn, and a link on each technique's page). Still open: a native speaker should check the Russian. (The "how much research" labels were tried and turned off: `SHOW_LEVELS` in `js/research.js`.)
-3. **Tour:** add a step for the Learn card. (My practices, the Breath journal, light/dark, shape/wave and the dot color were added; the tour now has 25 steps.)
+3. ~~**Tour**~~ Done differently: it was cut from 25 steps to six, all on the main screen.
 4. ~~**Wisdom quotes**~~ Done: 46 checked quotes in three languages, at the end of every practice (see "Done since the first plan"). Original note: shown at the end of sessions and in other fitting places (the complete card, maybe the empty Breath journal, maybe the tour). Drawn from old traditions and wisdom literature: Judaism, Buddhism, Hinduism, Confucianism and other Eastern traditions and schools (White Lotus and others), Sufism, Stoicism, and any others worth including.
    - **Before any code is written**, this needs real research: hand-pick and verify every quote (correct attribution, a real primary or reliably-translated source, not a misattributed "internet quote"), check it reads naturally in Hebrew, English and Russian, and only then decide how and where it's shown.
    - This is a research task on its own, not a coding task — do it as a dedicated pass before building the feature.
@@ -32,7 +32,6 @@ These are open questions the owner wants to keep thinking about. No code for the
 3. **A personal "best pace" finder**, so someone doesn't have to discover by trial and error (as the owner did with box breathing) which pace suits them. Open questions: does the app recommend, or just record what was tried and let the person compare later? A pace that feels wrong on day one can turn out to be the best fit after a few days, so a single rating after one try isn't enough — any design needs to account for that.
 
 ## Also noted
-- Rewrite the guided tour's texts (25 steps) if wanted.
 - Have a native speaker check the Russian, and review the Hebrew wording.
 - Voice guidance, more nature sounds.
 - A real Android app / Google Play listing via PWABuilder ($25 one-time Google Play fee).
@@ -43,6 +42,9 @@ These are open questions the owner wants to keep thinking about. No code for the
 - On the owner's Galaxy S23+, Chrome kept a broken "already installed" record from earlier attempts, so the app was installed through **Samsung Internet** instead (≡ → Add page to → Home screen).
 
 ## Done since the first plan
+- **4-7-8 goes by rounds** (4, up to 6) and stops by itself, as its sources describe it, instead of repeating for minutes. Afterwards the app offers to go on with "Find your balance". Other breaths that suit bedtime are marked in the list, and Learn has an article about them.
+- **Share with friends**, and a proper preview when the link is sent in a chat.
+- **A short questionnaire**, offered once after the 5th practice and always in the menu. The answers become a message the person sends. Open question: should they reach the owner directly? That needs a small server and a change to the privacy promise.
 - **Clearer techniques:** names that all say what you get, a short line saying what you do, a colour for each, shorter explanations, cautions wherever there are breath holds, and a real pause between cyclic sighing's two breaths in.
 - **Wim Hof by invitation only:** hidden from everyone except the owner and people approved by email (menu → Personal invitation).
 - **Only documented breaths:** the invented "Deepen your breath" was removed; alternate nostril breathing and a long-in, short-out breath from yoga were added.
@@ -53,7 +55,7 @@ These are open questions the owner wants to keep thinking about. No code for the
 - **Notice your surroundings, easier to use:** a quiet link always under the play button on the main screen (no longer inside the Breathing sheet); a full calm screen instead of a small pop-up that a stray tap could close; a short set-up (bowl, soft bell or no sound between prompts; background sounds on or off; both remembered); a sound and a short vibration at each new prompt so you can look up from the phone; a pause button; and an end screen with a quote, Done, and a way on to breathing.
 - Restored the offline file (`service-worker.js`), which had been emptied by accident in an earlier change, so the app opens without internet again.
 - **My practices:** the method, pace, length and sounds of a session can be saved (up to 5) from a technique's page, the Custom tab or the "Well done" card, and **Repeat last practice** replays the previous session, both in one tap from the top of the Techniques tab. Wim Hof still asks its safety question first.
-- **Simple start for new users:** the first visit now opens a small welcome (one instruction, one button) that runs a one-minute practice, instead of the long tour. The full tour is one tap below it, and still in the menu.
+- **Simple start for new users:** the first visit now opens a small welcome (one instruction, one button) that runs a one-minute practice, instead of the long tour. The tour is one tap below it, and still in the menu.
 - **Notice your surroundings:** a short exercise (see, hear, feel) with no breathing to follow, offered as a quiet link during sessions and as a row in the technique list.
 - Shape / wave choice moved to two small buttons on the main screen.
 - Menu: Reminders below Options; About is a small underlined link.

@@ -252,5 +252,5 @@ const Stats = (() => {
         root.appendChild(clear);
     }
 
-    return { add, clear, load, render, summarise };
+    return { add, clear, load, render, summarise, count: () => load().length };
 })();

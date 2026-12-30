@@ -531,6 +531,11 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 .preset.locked .chev { visibility: hidden; }
 .recheck-btn { align-self: flex-start; padding: 4px 2px 8px; font-size: 0.84rem; color: var(--accent); text-decoration: underline; }
 
+/* After 4-7-8: go on with a breath without holds */
+.done-more { margin-top: 10px; line-height: 1.35; }
+.done-more small { display: block; margin-top: 2px; color: var(--muted); font-size: 0.8rem; font-weight: 400; }
+.done-more[hidden] { display: none; }
+
 /* First-visit welcome */
 .welcome-card { padding: 34px 24px 14px; }
 .welcome-text { margin: 8px 0 26px; line-height: 1.6; font-size: 1rem; }
@@ -718,6 +723,14 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .tech-figure-step { font-size: 0.92rem; color: var(--text); min-height: 1.3em; margin-top: 2px; }
 .tech-figure-hint { margin: 4px auto 0; max-width: 320px; font-size: 0.78rem; line-height: 1.45; color: var(--muted); }
 .tech-intro { margin: 4px 0 0; line-height: 1.55; color: var(--text); opacity: 0.9; }
+
+/* other breaths for bedtime: a line on the page of 4-7-8, and a mark in the list */
+.tech-bedtime { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin: 4px 0 -8px; font-size: 0.9rem; line-height: 1.5; color: var(--muted); }
+.tech-bedtime[hidden] { display: none; }
+#bedtime-others { display: contents; }
+.tech-bedtime .learn-link { padding: 9px 0; }
+.bedtime-mark { display: flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 0.82rem; color: var(--muted); }
+.bedtime-mark svg { flex: none; width: 14px; height: 14px; }
 
 .caution {
     margin-top: 14px;
@@ -1182,21 +1195,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 }
 
 .tour-progress { font-size: 0.78rem; color: var(--muted); }
-.tour-tap-hint { margin: 10px 0 0; font-size: 0.9rem; font-weight: 600; color: var(--accent); }
 
-/* a gentle pulse around buttons the person should tap */
-.tour-spot.tap::after {
-    content: "";
-    position: absolute;
-    inset: -4px;
-    border-radius: 22px;
-    border: 2px solid #ffffff;
-    animation: tour-pulse 1.4s ease-out infinite;
-}
-@keyframes tour-pulse {
-    from { opacity: 0.9; transform: scale(0.97); }
-    to { opacity: 0; transform: scale(1.12); }
-}
 .tour-title { margin: 4px 0 6px; font-size: 1.15rem; font-weight: 500; }
 .tour-text { margin: 0; font-size: 0.92rem; line-height: 1.55; color: var(--muted); }
 
@@ -1208,7 +1207,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 }
 .tour-spacer { flex: 1; }
 .tour-skip, .tour-back {
-    padding: 10px 12px;
+    padding: 10px 8px;
     border-radius: 12px;
     font-size: 0.9rem;
     color: var(--muted);
@@ -1277,6 +1276,26 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 .menu-link-text strong { font-weight: 500; font-size: 0.95rem; }
 .menu-link-text small { color: var(--muted); font-size: 0.76rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+/* Share, and the questionnaire */
+.people-links { flex-wrap: wrap; margin: 0; }
+.people-links .menu-link { flex: 1 1 140px; }   /* one under the other on a very narrow phone */
+.people-links .menu-link-text strong { white-space: normal; }
+.share-status { margin: 0 4px; white-space: pre-line; user-select: text; -webkit-user-select: text; }
+.share-status:empty { display: none; }
+.copy-field { position: fixed; inset-block-start: 0; opacity: 0; font-size: 1rem; }
+.survey-intro { margin-top: 0; }
+.survey-question { margin: 22px 0 10px; font-size: 1rem; font-weight: 500; }
+.survey-ends { display: flex; justify-content: space-between; margin: 6px 4px 0; font-size: 0.82rem; color: var(--muted); }
+.survey-options { margin-top: 0; }
+.survey-options .chip { min-height: 44px; font-size: 0.9rem; color: var(--text); }
+.survey-options .chip.selected { background: var(--accent-soft); }
+.survey-words { resize: none; margin-bottom: 0; }
+.survey-how { margin-bottom: 14px; line-height: 1.5; }
+#survey-body .primary-btn:disabled { opacity: 0.45; }
+.survey-status { white-space: pre-line; user-select: text; -webkit-user-select: text; }
+.survey-thanks { margin: 34px 6px 40px; font-size: 1.05rem; line-height: 1.6; text-align: center; }
+.survey-thanks:focus { outline: none; }
+
 /* Your practice */
 .stats-empty { color: var(--muted); line-height: 1.6; margin: 18px 4px; }
 .stats-head { text-align: center; padding: 10px 0 6px; }
@@ -1339,11 +1358,10 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 .fold.quiet a { color: var(--accent); }
 
 /* The phone's "reduce motion" setting: panels fade in instead of sliding, the tour's highlight
-   jumps instead of gliding and stops pulsing. The breathing dot itself still moves: it is the guide. */
+   jumps instead of gliding. The breathing dot itself still moves: it is the guide. */
 @media (prefers-reduced-motion: reduce) {
     .sheet { animation: fade-in 0.2s ease; }
     .tour-spot, .tour-card { transition: none; }
-    .tour-spot.tap::after { animation: none; opacity: 0.9; }
     .play-btn, .fold-chev { transition: none; }
     .airway .air path { animation: none !important; opacity: 0.8; }
     .done-sun-body, .done-glints, .complete-card .quote, .play-btn svg.swap { animation: none !important; }

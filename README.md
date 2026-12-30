@@ -48,7 +48,7 @@ The main screen is kept minimal:
   - a **stop** button that appears once a session has started
   - the time left and how many breaths you've taken
 - **Calm mode:** while you breathe, the buttons fade away after 4 seconds. Touch the screen to bring them back.
-- **First visit:** a small welcome offers a one-minute practice with a single instruction. The full guided tour is one tap below it, and can be reopened from the menu.
+- **First visit:** a small welcome offers a one-minute practice with a single instruction. A short tour is one tap below it, and can be reopened from the menu.
 - **My practices:** the first tab of the Breathing sheet (far left in English, far right in Hebrew), with Techniques in the middle and Custom on the other side. Under Breathing → Techniques, **Repeat last practice** and up to five saved practices (method, pace, length and sounds) start in one tap.
 - **Notice your surroundings:** a short exercise with no breathing to follow, for moments when focusing on the breath doesn't feel right. It's a small, quiet link always under the play button on the main screen: it reads "Notice your surroundings", and during a session "Prefer not to focus on your breath?" (tapping it then pauses the session first). It fills the whole screen. First come two quick choices, remembered for next time: the sound between prompts (**Bowl**, **Soft bell** or **No sound**) and whether your **background sounds** play. Then four gentle prompts, one at a time; each new one rings the chosen sound and gives a short vibration, so you can look up from the phone. A pause button stops the clock, and tapping outside never closes it by accident (only the ✕ does). At the end: a wisdom quote, **Done**, and **Continue to breathing** (or **Back to breathing** if a session was paused).
 - **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time, number of breaths, and a **wisdom quote** with its source. As the card opens, a small sun sets into the sea, the numbers count up, and the quote fades in.
@@ -77,9 +77,13 @@ The table below uses the professional names. **Cyclic sighing** is marked **Reco
 |---|---|---|
 | **Cyclic sighing** | Breathe in through the nose, stop for a moment, take a short extra sip of air to fill the lungs, then a long, slow breath out. In a 2023 Stanford study, 5 minutes a day lifted mood more than meditation. | Pace: Quick (1.5 + 0.7 · 4.4 s), Steady (2 + 1 · 6 s), Slow (3 + 1 · 8 s) or Deep (4 + 1 · 10 s). The breath out is always twice the breaths in, so it can't be set up wrong. The two breaths in are separated by a silent pause of about a second. |
 | **Box breathing** | Breathe in, hold, breathe out, hold, all the same length. Used to stay calm and focused under pressure. | The length of each side |
+| **Coherent breathing** | Slow, equal breaths in and out, about 5 to 6 a minute. No holds. | The length of each side |
+| **4-7-8 breathing** | Breathe in, hold, then breathe out for even longer. A short exercise: it stops by itself after a few rounds, about a minute. The "Well done" card then offers to go on with coherent breathing, which has no holds. | Pace: Gentle, Steady (4-7-8 s) or Deep. Rounds: 2 to 6 (4 to start with) |
 | **Alternate nostril breathing** | In through one nostril, out through the other, then switch. The screen says which nostril each time. No breath holds. | The length of each side |
 | **Long breath in, short breath out** | A breath in twice as long as the breath out, at a steady rhythm. Yoga considers it energising. No holds, at most 10 breaths a minute, never completely full lungs. | Pace: Steady (4 · 2 s) or Slow (6 · 3 s) |
 | **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
+
+**Before sleep** there is more than one breath to choose from. In the list, coherent breathing and cyclic sighing carry a small moon and "Also good before sleep", the page of 4-7-8 links to both, and Learn has an article about it ("Which breath helps before sleep?").
 
 ## Who can see Wim Hof
 
@@ -123,16 +127,18 @@ In Wim Hof's quick breathing, the cue on each breath in is only a soft tick, bec
 
 ## The menu
 
-In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **guided tour**: 25 short steps that light up each part of the app and explain it. On some steps the person taps the highlighted button themselves (the technique name, Cyclic sighing, and the Menu button), so the tour opens the real screens and explains what's inside. Next / Back / Skip at any time.
+In the menu's top corner is the 🌐 **language** button. Below the title, a large button opens the **tour**: six short stops on the main screen (the dot, choosing an exercise, the length, start, the menu, and how the buttons come back while you breathe). Next / Back / Skip at any time.
 
 Below it, a short list of sections. Tap a heading to open it; opening one closes the others. Each heading shows your current choice (for example "Look · Lagoon"), so you can see your settings without opening anything. The view (**shape or wave**) is chosen with two small buttons under the main screen, not in the menu.
 - **Sounds**: breathing cue, cue volume, and the ambience mix (see above). Ambient sounds play as soon as you switch them on — no need to start a breathing session, and they keep playing after a session ends until you switch them off.
-- **Session length**: 1, 3, 5, 10, 15, 20 or 30 minutes, or no limit. (Wim Hof uses rounds instead.) Tapping the length button on the main screen opens this section directly.
+- **Session length**: 1, 3, 5, 10, 15, 20 or 30 minutes, or no limit. (4-7-8 and Wim Hof go by rounds instead.) Tapping the length button on the main screen opens this section directly, or, for those two, the technique's page, where the rounds are chosen.
 - **Reminders**: see below.
 - **Look**:
   - **Theme**: five light ones: **Day**, **Sunrise** (warm peach), **Meadow** (fresh green), **Lavender** and **Lagoon** (sea-glass aqua, the default for new installs). Three dark ones for evenings: **Night**, **Dusk** and **Forest**. A 🌙/☀️ button in the top bar switches between the last light and last dark theme you picked.
   - **Dot color**: match the theme, or pick from a curated set of colors, independent of the theme.
 - **Options**: the 3-second get-ready countdown, vibration (Android only; iPhones don't let websites vibrate), with an extra switch **Pulse through the whole breath**: one pulse a second, longer and stronger as you breathe in, double and softer as you breathe out, still while you hold, keeping the screen on during a session, whether the time left stays visible during calm mode, the **nose or mouth** hint, and the **soft light** that breathes with you.
+- **Share with friends**: opens the phone's own share window with a short, ready message and the app's address (on a computer, both are copied).
+- **Tell us what you think**: a short questionnaire: a rating, what people liked, what got in their way and what they would add, all by tapping answers, and an optional line in their own words. The app itself sends nothing: the button turns the answers into a ready message, and the person chooses whom to send it to. It also offers itself **once**, after the 5th practice (not right after a bedtime one), and never again.
 - **About**: what the app is, and the sound credits.
 
 ## Reminders
@@ -169,7 +175,8 @@ It can come back later if you miss it.
 | `js/figure.js` | The person breathing on each technique's page (the belly, and air at the nose or mouth). |
 | `js/access.js` | Personal invitations: who can see the Wim Hof method. |
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
-| `js/tour.js` | The guided tour (its texts are in `i18n.js` under `tour.*`). |
+| `js/survey.js` | The short questionnaire (its texts are in `i18n.js` under `survey.*`). |
+| `js/tour.js` | The short tour of the main screen (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |
 | `js/quotes.js` | The 46 wisdom quotes in three languages, shown at the end of every practice. |
 | `js/dialogs.js` | Moves keyboard and screen-reader focus into a pop-up window when it opens, keeps Tab inside it, and returns focus to the opening button when it closes. |

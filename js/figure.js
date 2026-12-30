@@ -170,7 +170,7 @@ const Figure = (() => {
     // The technique's own steps, made short enough to watch: Wim Hof gets 5 quick breaths and a
     // 5-second hold instead of 30 breaths and an open-ended one.
     function demoProgram(settings, id) {
-        if (id !== 'wimhof') return Programs.build({ ...settings, technique: id });
+        if (id !== 'wimhof') return { cycle: Programs.build({ ...settings, technique: id }).cycle };   // without its rounds: the picture never ends
         const p = Programs.build({ ...settings, technique: 'wimhof', wimhof: { ...settings.wimhof, breaths: 5, rounds: 1 } });
         return { list: p.list.map(s => (s.open ? { ...s, secs: 5, open: false } : s)) };
     }

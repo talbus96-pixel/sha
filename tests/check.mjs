@@ -125,6 +125,21 @@ check("'nostril' goes in left, out right, in right, out left, with no holds", ()
     return order === 'step.in.left,step.out.right,step.in.right,step.out.left' ? [] : [`the order is ${order}`];
 });
 
+check('4-7-8 is a short exercise: it stops by itself after a few rounds (never more than 6)', () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/programs.js') + ';globalThis.P = Programs;', sandbox);
+    const P = sandbox.P, p = [];
+    const paces = P.TECHNIQUES.windDown.controls.find(c => c.key === 'pace').options.map(o => o[0]);
+    for (const pace of paces) for (const rounds of [undefined, null, 0, 2, 4, 6, 7, 500, 'x']) {
+        const prog = P.build({ technique: 'windDown', windDown: { pace, rounds } });
+        const line = P.timeline(prog), end = prog.rounds * P.cycleSeconds(prog);
+        if (!(prog.rounds >= 2 && prog.rounds <= 6)) p.push(`${pace}, rounds ${rounds}: gives ${prog.rounds} rounds`);
+        else if (!line.stepAt(end - 0.1) || line.stepAt(end + 0.1)) p.push(`${pace}, rounds ${rounds}: doesn't stop after ${prog.rounds} rounds`);
+    }
+    return p;
+});
+
 check('every technique that holds the breath has a word of caution, in every language', () => {
     const src = read('js/programs.js') + ';globalThis.P = Programs;';
     const sandbox = { I18n: { t: k => k, has: () => false } };
@@ -192,6 +207,18 @@ check('every text the code asks for with t(\'…\') exists', () => {
         }
     }
     return [...new Set(p)];
+});
+
+check('the tour and the questionnaire have all their texts', () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/survey.js') + ';globalThis.S = Survey;', sandbox);
+    const stops = [...read('js/tour.js').matchAll(/\{ key: '(\w+)'/g)].map(m => m[1]);
+    const keys = stops.flatMap(k => [`tour.${k}.title`, `tour.${k}.text`]);
+    for (const q of sandbox.S.QUESTIONS) keys.push(`survey.q.${q.id}`, `survey.msg.${q.id}`, ...(q.options || []).map(o => `survey.${q.id}.${o}`));
+    const p = keys.filter(k => !(k in STRINGS.en)).map(k => `'${k}'`);
+    if (!stops.length || stops.length > 6) p.push(`the tour has ${stops.length} stops; it should stay at 6 or fewer`);
+    return p;
 });
 
 // ---------- the Learn page ----------
