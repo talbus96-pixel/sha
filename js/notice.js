@@ -4,8 +4,8 @@
 // not as a treatment.
 //
 // It fills the whole screen and has three stages:
-//   1. set-up: which sound marks each new prompt (bowl, soft bell or none), and whether the
-//      background sounds play. Both are remembered, so next time it is just "Start".
+//   1. set-up: which sound marks each new prompt (bowl, soft bell or none), and which
+//      background sounds play (closed until tapped). Both are remembered, so next time it is just "Start".
 //   2. the prompts: each moves on by itself after a while (or sooner with "Next"), with the
 //      chosen sound and a short vibration, so you can look up from the phone. It can be paused.
 //      Tapping outside does nothing, so it can't be closed by accident; only the ✕ closes it.
@@ -53,13 +53,47 @@ const Notice = (() => {
             b.classList.toggle('selected', on);
             b.setAttribute('aria-pressed', on);
         });
-        const mix = opts.ambienceMix();
-        const toggle = $('opt-notice-ambience');
-        toggle.disabled = !mix.length;
-        toggle.checked = !!mix.length && opts.prefs.ambience;
-        toggle.closest('label').classList.toggle('disabled', !mix.length);
-        $('notice-ambience-mix').textContent = mix.length ? mix.join(', ') : t('notice.noAmbience');
+        renderAmbience();
     }
+
+    // Background sounds: a closed line that says what will play. Tapping it opens the sounds to pick from, heard as
+    // they are picked. The choice belongs to this exercise only; the breathing keeps its own (see noticeMix in app.js).
+    function renderAmbience() {
+        const mix = opts.mix();
+        $('notice-ambience-mix').textContent = opts.ambients.filter(a => mix.includes(a.id)).map(a => a.name).join(', ') || t('notice.noAmbience');
+        [...$('notice-ambience-grid').children].forEach(tile => {
+            const on = mix.includes(tile.dataset.id);
+            tile.classList.toggle('on', on);
+            tile.setAttribute('aria-pressed', on);
+        });
+    }
+    function buildAmbience() {
+        $('notice-ambience-grid').replaceChildren(...opts.ambients.map(a => {
+            const tile = document.createElement('button');
+            tile.className = 'ambient-tile';
+            tile.dataset.id = a.id;
+            tile.innerHTML = `<svg aria-hidden="true"><use href="#${a.icon}"/></svg><span></span>`;
+            tile.querySelector('span').textContent = a.name;
+            tile.addEventListener('click', () => {
+                const mix = opts.mix();
+                opts.prefs.mix = mix.includes(a.id) ? mix.filter(id => id !== a.id) : [...mix, a.id];
+                opts.savePrefs();
+                opts.playMix();
+                renderAmbience();
+            });
+            return tile;
+        }));
+        showAmbience(false);
+    }
+    function showAmbience(on) {
+        $('notice-ambience-grid').hidden = !on;
+        $('btn-notice-ambience').setAttribute('aria-expanded', on);
+    }
+    $('btn-notice-ambience').addEventListener('click', () => {
+        const on = $('notice-ambience-grid').hidden;
+        showAmbience(on);
+        if (on) opts.playMix(); else opts.stopMix();
+    });
 
     document.querySelectorAll('#notice-sound button').forEach(b => {
         b.addEventListener('click', () => {
@@ -68,10 +102,6 @@ const Notice = (() => {
             renderSetup();
             if (b.dataset.value !== 'off') opts.bell(b.dataset.value);   // a short sample
         });
-    });
-    $('opt-notice-ambience').addEventListener('change', e => {
-        opts.prefs.ambience = e.target.checked;
-        opts.savePrefs();
     });
 
     // ---------- 2. the prompts ----------
@@ -83,7 +113,7 @@ const Notice = (() => {
     }
 
     function startRun() {
-        opts.begin(opts.prefs.ambience && opts.ambienceMix().length > 0);
+        opts.begin();
         openedAt = Date.now();
         visibleMs = 0;
         visibleSince = performance.now();
@@ -165,13 +195,14 @@ const Notice = (() => {
     // ---------- open / close ----------
 
     // opts: {
-    //   prefs: { sound: 'bowl'|'chime'|'off', ambience: bool }, savePrefs(),
-    //   ambienceMix() -> names of the chosen background sounds,
-    //   bell(style), buzz(), begin(withAmbience), end(), sessionPaused(),
+    //   prefs: { sound: 'bowl'|'chime'|'off', mix: [ids] }, savePrefs(),
+    //   ambients: [{ id, icon, name }], mix() -> ids of the background sounds to play here,
+    //   playMix(), stopMix(), bell(style), buzz(), begin(), end(), sessionPaused(),
     //   onClose(goBreathe) }
     function open(o) {
         opts = o;
         clearTimeout(timer);
+        buildAmbience();
         renderSetup();
         showStage('setup');
         root().hidden = false;
@@ -189,6 +220,7 @@ const Notice = (() => {
             opts.end();
             if (secs >= COUNTS_AFTER) Stats.add({ tech: 'notice', secs, breaths: 0, start: openedAt });
         }
+        else opts.stopMix();
         const o = opts;
         opts = null;
         o.onClose(goBreathe === true);

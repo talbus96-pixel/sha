@@ -66,7 +66,7 @@ const DEFAULTS = {
     wimhofCheck: { ok: 0, blocked: false },  // safety question: times answered "none apply", or locked
     practices: [],                // saved practices (see "My practices" below)
     lastPractice: null,           // the set-up of the most recent session, for "Repeat last practice"
-    notice: { sound: 'bowl', ambience: false },  // "Notice your surroundings": sound between prompts (bowl | chime | off), background sounds on/off
+    notice: { sound: 'bowl', ambience: false, mix: null },  // "Notice your surroundings": sound between prompts (bowl | chime | off); ids of its own background sounds (null = never picked: `ambience`, the old switch, decides)
     version: 5
 };
 

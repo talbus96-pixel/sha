@@ -217,7 +217,7 @@
             <div class="notice-title" id="notice-title" data-i18n="notice.title">Notice your surroundings</div>
         </header>
 
-        <!-- 1. Set-up: two quick choices, remembered for next time -->
+        <!-- 1. Set-up: remembered for next time, so it is usually just "Start" -->
         <div class="notice-stage" id="notice-setup">
             <p class="notice-intro" data-i18n="notice.intro">A few gentle prompts about what you can see, hear and feel. Nothing to get right.</p>
             <div class="notice-choice">
@@ -228,10 +228,13 @@
                     <button data-value="off" data-i18n="notice.sound.off">No sound</button>
                 </div>
             </div>
-            <label class="toggle-row notice-ambience">
-                <span><span data-i18n="notice.ambience">Background sounds</span><small id="notice-ambience-mix"></small></span>
-                <input type="checkbox" id="opt-notice-ambience"><span class="switch"></span>
-            </label>
+            <!-- one closed line saying what will play; opening it is optional -->
+            <button class="notice-ambience" id="btn-notice-ambience" aria-expanded="false" aria-controls="notice-ambience-grid">
+                <span data-i18n="notice.ambience">Background sounds</span>
+                <span class="notice-ambience-mix" id="notice-ambience-mix"></span>
+                <svg class="fold-chev" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </button>
+            <div class="ambient-grid notice-grid" id="notice-ambience-grid" role="group" data-i18n-aria="notice.ambience" aria-label="Background sounds" hidden></div>
             <button class="primary-btn" id="btn-notice-start" data-i18n="notice.start">Start</button>
         </div>
 

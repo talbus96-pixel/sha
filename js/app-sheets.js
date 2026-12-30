@@ -114,7 +114,7 @@ function renderMenu() {
 
 function previewAmbience() {
     Sound.ensure();
-    Sound.setAmbientGate(true);
+    openAmbience(true);
 }
 
 // Opens one section and closes the rest; null closes all.
@@ -161,10 +161,23 @@ function updateSummaries() {
 // always. The rest of the time, it plays only if "Keep playing in the background" is on
 // — picking a sound just adds it to the mix; it doesn't start playing by itself. Call
 // this after anything that could change either of those two things.
-// "Notice your surroundings" can also play it, if the person chose that before starting.
-let noticeAmbience = false;
+// "Notice your surroundings" has its own choice of sounds: noticeMix holds their ids while it plays, null the rest of the time.
+let noticeMix = null;
 function syncAmbientGate(fadeSeconds) {
-    Sound.setAmbientGate(sessionActive() || settings.ambientPlaying || noticeAmbience, fadeSeconds);
+    openAmbience(sessionActive() || settings.ambientPlaying || !!noticeMix, fadeSeconds);
+}
+// On closing, the sounds playing fade out first, and only then the breathing's own take their place, unheard.
+let mixTimer = null;
+function openAmbience(open, fadeSeconds) {
+    clearTimeout(mixTimer);
+    if (open) placeMix(); else mixTimer = setTimeout(placeMix, 3000);
+    Sound.setAmbientGate(open, fadeSeconds);
+}
+function placeMix() {
+    AMBIENTS.forEach(a => {
+        const s = settings.ambient[a.id];
+        Sound.setAmbient(a.id, noticeMix ? noticeMix.includes(a.id) : s.on, s.level);
+    });
 }
 
 // ---------- mute ----------
