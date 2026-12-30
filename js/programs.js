@@ -3,12 +3,27 @@
 // A program is a list of steps. Each step has a kind:
 //   in, pause (a short stop between two breaths in), top (an extra sip of air), holdIn (hold with full lungs), out, holdOut (hold with empty lungs)
 // plus its length in seconds and the lung level it goes from and to (0 = empty, 1 = full).
-// Repeating programs give a `cycle`; programs with a fixed end (Wim Hof) give a `list`.
+// Repeating programs give a `cycle`, which goes on until the session's time is up. A program with `rounds` ends by
+// itself: 4-7-8 is a `cycle` repeated that many times, and Wim Hof is one long `list` of steps.
 const Programs = (() => {
     const t = (key, vars) => I18n.t(key, vars);
     // numbers with signs between them (4-7-8, 2 + 1 · 6) keep their left-to-right order inside Hebrew text
     const ltr = s => `\u2066${s}\u2069`;
     const secs = n => `${fmt(n)} ${t('unit.s')}`;
+
+    // 4-7-8 is a short exercise, counted in rounds and not in minutes: Cleveland Clinic's guide does 4 in a row, and
+    // the study in the Learn article did 6 and then rested. So it stops by itself, and never does more than 6.
+    // tests/check.mjs checks this.
+    const WINDDOWN_ROUNDS = { usual: 4, min: 2, max: 6 };
+    function windDownRounds(p) {
+        const n = Math.round(p.rounds);
+        return n >= WINDDOWN_ROUNDS.min && n <= WINDDOWN_ROUNDS.max ? n : WINDDOWN_ROUNDS.usual;
+    }
+    // How many rounds a practice has, or null when it goes by minutes instead.
+    function roundsOf(id, params) {
+        if (id === 'wimhof') return params.rounds;
+        return id === 'windDown' ? windDownRounds(params) : null;
+    }
 
     // Texts come from i18n.js under '<id>.name' (what it does for you), '<id>.line' (what you do, in a few words),
     // '<id>.pro' (professional name), '<id>.yoga' (its yoga name, only where a documented one exists), '<id>.intro', '<id>.steps', '<id>.more', '<id>.note' and '<id>.caution';
@@ -48,11 +63,14 @@ const Programs = (() => {
         windDown: {
             color: '#7a6bd6',   // dusk violet: sleep
             controls: [
-                { key: 'pace', label: 'control.pace', options: [['gentle', 'pace.gentle'], ['steady', 'pace.steady'], ['deep', 'pace.deep']] }
+                { key: 'pace', label: 'control.pace', options: [['gentle', 'pace.gentle'], ['steady', 'pace.steady'], ['deep', 'pace.deep']] },
+                { key: 'rounds', label: 'control.rounds', min: WINDDOWN_ROUNDS.min, max: WINDDOWN_ROUNDS.max, step: 1 }
             ],
             describe: p => {
                 const w = windDownTimes(p);
-                return t('windDown.describe', { a: fmt(w.inhale), b: fmt(w.hold), c: fmt(w.exhale) });
+                const total = Math.round((w.inhale + w.hold + w.exhale) * windDownRounds(p));
+                const time = ltr(`${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`);
+                return t('windDown.describe', { a: fmt(w.inhale), b: fmt(w.hold), c: fmt(w.exhale), t: time });
             },
             summary: p => {
                 const w = windDownTimes(p);
@@ -172,7 +190,7 @@ const Programs = (() => {
         return finishCycle(kinds.map((kind, i) => ({ kind, secs: p[i] })).filter(s => s.secs > 0));
     }
 
-    // Returns { cycle } or { list } for the chosen technique.
+    // Returns { cycle }, { cycle, rounds } or { list, rounds } for the chosen technique (see the top of this file).
     function build(settings) {
         const t = settings.technique;
         if (t === 'sigh') {
@@ -199,7 +217,7 @@ const Programs = (() => {
         }
         if (t === 'windDown') {
             const w = windDownTimes(settings.windDown);
-            return { cycle: withAir('windDown', cycleFromPattern([w.inhale, w.hold, w.exhale, 0])) };
+            return { cycle: withAir('windDown', cycleFromPattern([w.inhale, w.hold, w.exhale, 0])), rounds: windDownRounds(settings.windDown) };
         }
         return { cycle: cycleFromPattern(settings.custom.pattern) };
     }
@@ -265,7 +283,11 @@ const Programs = (() => {
         const steps = [];
 
         function generate(i) {
-            if (program.cycle) return { ...program.cycle[i % program.cycle.length] };
+            if (program.cycle) {
+                const round = Math.floor(i / program.cycle.length) + 1;
+                if (program.rounds && round > program.rounds) return null;
+                return { ...program.cycle[i % program.cycle.length], round };
+            }
             return program.list[i] ? { ...program.list[i] } : null;
         }
 
@@ -361,5 +383,5 @@ const Programs = (() => {
         return { type: 'poly', edges, kinds: steps.map(s => s.kind), minX: Math.min(...xs), maxX: Math.max(...xs) };
     }
 
-    return { TECHNIQUES, QUICK_PATTERNS, text, officialName, build, timeline, cycleSeconds, fmt, ltr };
+    return { TECHNIQUES, QUICK_PATTERNS, text, officialName, roundsOf, build, timeline, cycleSeconds, fmt, ltr };
 })();

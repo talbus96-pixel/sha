@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Sha</title>
-    <meta name="description" content="A calm, minimalist paced-breathing guide with gentle sounds and nature ambience.">
+    <meta name="description" content="שָׁה, אפליקציית נשימה קטנה: הנקודה עולה, שואפים. הנקודה יורדת, נושפים. Sha, a small breathing app: the dot goes up, you breathe in. The dot comes down, you breathe out.">
+
+    <!-- what people see when someone sends them the link -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://talbus96-pixel.github.io/sha/">
+    <meta property="og:title" content="שָׁה · Sha">
+    <meta property="og:description" content="אפליקציית נשימה קטנה. חינם, בלי הרשמה. · A small breathing app. Free, no sign-up.">
+    <meta property="og:image" content="https://talbus96-pixel.github.io/sha/icons/sha-512.png">
 
     <!-- Phone / "Add to Home Screen" support -->
     <meta name="theme-color" content="#d0ecef">
@@ -67,6 +74,8 @@
         <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 1 1 9.5 4.5a6 6 0 0 0 10 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
         <symbol id="i-sun" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.5v2M3.5 12h2M18.5 12h2M6 6l1.4 1.4M16.6 16.6L18 18M6 18l1.4-1.4M16.6 7.4L18 6"/></g></symbol>
         <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5V13M10 19.5V7.5M15 19.5v-9M20 19.5V4.5"/></g></symbol>
+        <symbol id="i-share" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M8 7.5L12 3.8l4 3.7"/><path d="M7.5 11H5.5v9.5h13V11h-2"/></g></symbol>
+        <symbol id="i-speech" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
         <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4.5 4.5v13c3 0 5.5.5 7.5 2 2-1.5 4.5-2 7.5-2v-13c-3 0-5.5.5-7.5 2zM12 6.5v13"/></g></symbol>
         <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l1-4.5L16.5 5a2 2 0 0 1 3 3L9 18.5z"/><path d="M14.5 7l3 3"/></g></symbol>
         <symbol id="i-exhale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M5.5 19.5h13"/><path class="slash" d="M4.5 4.5l15 15"/></g></symbol>
@@ -81,7 +90,7 @@
                 <!-- TEMPORARY: one-tap shortcut to the owner's notebook. Delete with notes.html before the public release. -->
                 <button class="icon-btn" id="btn-notes" data-i18n-aria="notes.cardTitle" aria-label="Notes"><svg><use href="#i-note"/></svg></button>
                 <button class="icon-btn" id="btn-theme" data-i18n-aria="aria.themeDark" aria-label="Dark mode"><svg><use href="#i-moon" id="theme-icon"/></svg></button>
-                <button class="icon-btn" id="btn-mute" data-i18n-aria="aria.sounds" aria-label="Sounds"><svg><use href="#i-sound" id="mute-icon"/></svg></button>
+                <button class="icon-btn" id="btn-mute" aria-haspopup="dialog" data-i18n-aria="aria.sounds" aria-label="Sounds"><svg><use href="#i-sound" id="mute-icon"/></svg></button>
             </div>
         </header>
 
@@ -165,7 +174,19 @@
             <div class="complete-extra" id="done-extra" hidden></div>
             <figure class="quote" id="done-quote"><blockquote></blockquote><figcaption></figcaption></figure>
             <button class="primary-btn" id="btn-done" data-i18n="done.button">Done</button>
+            <!-- after 4-7-8, which is short on purpose: go on with a breath without holds -->
+            <button class="secondary-btn done-more" id="btn-done-more" hidden><span id="done-more-name"></span><small id="done-more-hint"></small></button>
             <button class="done-save" id="btn-done-save" hidden></button>
+        </div>
+    </div>
+
+    <!-- Offered once, after the 5th practice (js/survey.js); later the questionnaire is in the menu -->
+    <div class="complete" id="survey-ask" role="dialog" aria-modal="true" aria-labelledby="survey-ask-title" hidden>
+        <div class="complete-card">
+            <div class="complete-title" id="survey-ask-title" data-i18n="survey.q.feel">How is Sha working for you?</div>
+            <p class="welcome-text" data-i18n="survey.ask.text">Five short questions, about half a minute. We only ask this once; after that you’ll find them in the menu.</p>
+            <button class="primary-btn" id="btn-survey-yes" data-i18n="survey.ask.yes">Sure</button>
+            <div class="welcome-more"><button class="quiet-btn" id="btn-survey-no" data-i18n="survey.ask.no">No, thanks</button></div>
         </div>
     </div>
 
@@ -181,7 +202,7 @@
             <p class="welcome-text" data-i18n="welcome.text">Follow the dot: breathe in as it rises, and out slowly as it falls.</p>
             <button class="primary-btn" id="btn-welcome-start" data-i18n="welcome.start">Start a 1-minute practice</button>
             <div class="welcome-more">
-                <button class="quiet-btn" id="btn-welcome-tour" data-i18n="welcome.tour">Take the full tour</button>
+                <button class="quiet-btn" id="btn-welcome-tour" data-i18n="welcome.tour">Take a short tour</button>
                 <button class="quiet-btn" id="btn-welcome-skip" data-i18n="welcome.skip">Not now</button>
             </div>
         </div>
@@ -293,6 +314,8 @@
                     <p class="tech-figure-hint" data-i18n="figure.hint">Your belly gently rises out as you breathe in, and sinks back as you breathe out.</p>
                 </details>
                 <p class="tech-intro" id="tech-intro"></p>
+                <!-- "Wind down for sleep" only: it isn't the only breath for bedtime -->
+                <p class="tech-bedtime" id="tech-bedtime" hidden><span data-i18n="bedtime.others">Also before sleep:</span><span id="bedtime-others"></span></p>
                 <div class="caution" id="tech-caution" hidden></div>
                 <details class="how">
                     <summary data-i18n="howTo">How to do it</summary>
@@ -328,6 +351,21 @@
         <div class="sheet-body" id="research-body"></div>
     </section>
 
+    <section class="sheet" id="sheet-survey" role="dialog" aria-modal="true" aria-labelledby="survey-title" hidden>
+        <div class="sheet-handle"></div>
+        <header class="sheet-head">
+            <h2 id="survey-title" data-i18n="survey.title">What do you think of Sha?</h2>
+            <button class="icon-btn" data-close data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="sheet-body" id="survey-body"></div>
+    </section>
+
+    <!-- Sounds, growing out of the speaker button. The tab lies exactly over that button and closes the panel. -->
+    <section class="sounds-pop" id="sheet-sounds" role="dialog" aria-modal="true" data-i18n-aria="sounds.title" aria-label="Sounds" hidden>
+        <button class="icon-btn sounds-tab" data-close data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-sound" id="mute-icon-tab"/></svg></button>
+        <div class="sheet-body" id="sounds-pop-body"></div>
+    </section>
+
     <section class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
         <div class="sheet-handle"></div>
         <header class="sheet-head">
@@ -345,7 +383,7 @@
                 <svg class="tour-cta-icon"><use href="#i-help"/></svg>
                 <span class="tour-cta-text">
                     <strong data-i18n="tour.ctaTitle">New here? Take the tour</strong>
-                    <small data-i18n="tour.ctaText">A one-minute walk through the app</small>
+                    <small data-i18n="tour.ctaText">Six stops, under a minute</small>
                 </span>
                 <svg class="chev"><use href="#i-chevron"/></svg>
             </button>
@@ -378,6 +416,8 @@
                         <svg class="fold-chev"><use href="#i-chevron"/></svg>
                     </button>
                     <div class="fold-body" hidden>
+                        <!-- the same controls serve the menu and the small panel under the speaker button (openSheet moves them) -->
+                        <div id="sounds-controls">
                         <label class="toggle-row mute-row">
                             <span data-i18n="sounds.muteAll">Mute all sounds</span>
                             <input type="checkbox" id="opt-mute-all"><span class="switch"></span>
@@ -411,6 +451,7 @@
                             <input type="checkbox" id="opt-ambient-play"><span class="switch"></span>
                         </label>
                         <div class="ambient-mix" id="ambient-mix"></div>
+                        </div>
                     </div>
                 </section>
                 <section class="fold" data-fold="length">
@@ -422,6 +463,7 @@
                     </button>
                     <div class="fold-body" hidden>
                         <div class="segmented wrap" id="length-options"></div>
+                        <p class="hint" id="length-rounds" hidden></p>
                     </div>
                 </section>
                 <section class="fold" data-fold="look">
@@ -504,6 +546,17 @@
                         <p class="hint" data-i18n="reminders.hint">Google Calendar opens once per time. If the reminder alert comes early, change it to “At time of event”.</p>
                     </div>
                 </section>
+                <div class="menu-links people-links">
+                    <button class="menu-link" id="btn-share">
+                        <svg aria-hidden="true"><use href="#i-share"/></svg>
+                        <span class="menu-link-text"><strong data-i18n="share.menu">Share with friends</strong></span>
+                    </button>
+                    <button class="menu-link" id="btn-open-survey">
+                        <svg aria-hidden="true"><use href="#i-speech"/></svg>
+                        <span class="menu-link-text"><strong data-i18n="survey.menu">Tell us what you think</strong></span>
+                    </button>
+                </div>
+                <p class="hint share-status" id="share-status" role="status"></p>
                 <!-- a personal invitation opens Wim Hof for approved emails; the owner also creates invitations here (js/access.js) -->
                 <section class="fold quiet" data-fold="access">
                     <button class="fold-head" aria-expanded="false">
@@ -569,6 +622,7 @@
     <script src="js/reminders.js"></script>
     <script src="js/stats.js"></script>
     <script src="js/research.js"></script>
+    <script src="js/survey.js"></script>
     <script src="js/tour.js"></script>
     <script src="js/quotes.js"></script>
     <script src="js/notice.js"></script>

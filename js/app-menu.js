@@ -172,6 +172,9 @@ function renderSettingsSheet() {
         });
         lengths.appendChild(b);
     });
+    // minutes don't change a technique that goes by rounds: say so, instead of looking broken
+    $('length-rounds').hidden = !hasFixedEnd();
+    if (hasFixedEnd()) $('length-rounds').textContent = t('length.byRounds', { name: Programs.text(settings.technique, 'name') });
 
     renderLanguagePicker();
 
@@ -342,7 +345,11 @@ function setLanguage(code) {
 // ---------- reminders sheet ----------
 
 const MAX_REMINDERS = 4;
-const reminderMinutes = () => (settings.technique === 'wimhof' ? 10 : settings.minutes || 5);
+const reminderMinutes = () => {
+    if (program.list) return 10;   // Wim Hof
+    if (program.rounds) return Math.ceil(program.rounds * Programs.cycleSeconds(program) / 60);
+    return settings.minutes || 5;
+};
 
 function renderReminders() {
     const r = settings.reminders;
@@ -410,6 +417,63 @@ $('btn-ics').addEventListener('click', () => {
     const r = settings.reminders;
     Reminders.downloadIcs(r.times, r.days, reminderMinutes());
 });
+
+// ---------- telling friends, and telling us ----------
+
+// Hands a text (and a link) to the phone's own share window, where the person picks an app and a friend. Where
+// there is no such window (most computers) the text is copied instead. Nothing is sent by the app itself.
+// Returns 'shared', 'copied', 'cancelled' (they closed the window), 'busy' (a second tap while it is open) or 'failed'.
+let sharing = false;
+async function shareText(text, url) {
+    if (sharing) return 'busy';
+    if (navigator.share) {
+        sharing = true;
+        try {
+            await navigator.share(url ? { text, url } : { text });
+            return 'shared';
+        } catch (e) {
+            if (e.name === 'AbortError') return 'cancelled';
+            if (e.name === 'InvalidStateError') return 'busy';
+        } finally {
+            sharing = false;
+        }
+    }
+    return await copyText(url ? `${text}\n${url}` : text) ? 'copied' : 'failed';
+}
+async function copyText(text) {
+    try { await navigator.clipboard.writeText(text); return true; } catch (e) {}
+    // older browsers: copy from a text field that is there only for a moment
+    const back = document.activeElement;
+    const field = document.createElement('textarea');
+    field.value = text;
+    field.className = 'copy-field';
+    document.body.appendChild(field);
+    field.select();
+    let done = false;
+    try { done = document.execCommand('copy'); } catch (e) {}
+    field.remove();
+    if (back) back.focus({ preventScroll: true });
+    return done;
+}
+
+// Always the public address, never the one in the address bar: that one could hold someone's personal invitation.
+$('btn-share').addEventListener('click', async () => {
+    const result = await shareText(t('share.text'), Reminders.PUBLIC_URL);
+    showStatus($('share-status'), result === 'copied' ? t('share.copied')
+        : result === 'failed' ? `${t('share.failed')} ${Reminders.PUBLIC_URL}` : '');
+});
+// A line that appears under a button, scrolled to where it can be read.
+function showStatus(el, text) {
+    el.textContent = text;
+    if (text) el.scrollIntoView({ block: 'center' });
+}
+
+function openSurvey() {
+    Survey.markAsked();   // someone who found it alone won't be offered it again
+    openSheet('sheet-survey');
+    Survey.render($('survey-body'), { share: shareText });
+}
+$('btn-open-survey').addEventListener('click', openSurvey);
 
 // ---------- personal invitations (js/access.js) ----------
 

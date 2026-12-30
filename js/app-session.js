@@ -16,6 +16,9 @@ const session = {
     breaths: 0,
     holds: [],          // Wim Hof hold times
     limit: null,        // minutes for this session only (the first-visit practice); null = the saved length
+    tech: null,         // what this session is, noted when it starts: the choice on the screen may change before it is logged
+    detail: null,
+    bedtime: false,     // a practice before sleep: no questions afterwards (offerSurvey in app.js)
     trail: [],
     lastFrame: 0,
     rafId: 0
@@ -130,7 +133,7 @@ function waveLevel(tt) {
 }
 
 function waveWindow() {
-    if (hasFixedEnd()) return 11;
+    if (program.list) return 11;   // Wim Hof
     return Math.min(30, Math.max(9, Programs.cycleSeconds(program) * 1.6));
 }
 
@@ -138,7 +141,7 @@ function drawIdle() {
     session.trail = [];
     updateAirway(null);
     phaseLabel.textContent = t('ready');
-    phaseCount.textContent = hasFixedEnd()
+    phaseCount.textContent = program.list
         ? t('wimhofIdle', { rounds: settings.wimhof.rounds, breaths: settings.wimhof.breaths })
         : patternSummary();
     sessionMeta.innerHTML = '&nbsp;';
@@ -213,7 +216,7 @@ function setPlayIcon(playing) {
     playBtn.setAttribute('aria-label', t(playing ? 'aria.pause' : 'aria.start'));
 }
 
-// opts.minutes: a length for this session only, without changing the saved one
+// opts.minutes: a length for this session only, without changing the saved one. opts.bedtime: continues 4-7-8 before sleep
 function start(opts) {
     Sound.ensure();
     line = Programs.timeline(program);
@@ -222,6 +225,8 @@ function start(opts) {
         state: settings.prepare ? 'prepare' : 'running',
         time: 0, clock: 0, prep: PREPARE_SECONDS, step: null, breaths: 0, holds: [], trail: [],
         limit: opts && opts.minutes != null ? opts.minutes : null,
+        tech: settings.technique, detail: techDetail(),
+        bedtime: settings.technique === 'windDown' || !!(opts && opts.bedtime),
         startedAt: Date.now()
     });
     settings.lastPractice = snapshotPractice(settings.technique, sessionMinutes());
@@ -286,11 +291,9 @@ function stopSession(completed) {
     stopBtn.disabled = true;
     document.body.classList.remove('running');
     showUI();
-    line = Programs.timeline(program);
-    holdSpan = dotBlend = null;
-    drawIdle();
+    rebuildProgram();   // also picks up a pace or rounds that were changed during the session
     if (wasActive && (completed || time >= 30)) {
-        Stats.add({ tech: settings.technique, secs: time, breaths, holds, detail: techDetail(), start: startedAt });
+        Stats.add({ tech: session.tech, secs: time, breaths, holds, detail: session.detail, start: startedAt });
         countUp($('done-time'), time, fmtTime);
         countUp($('done-breaths'), breaths, n => String(Math.round(n)));
         const extra = $('done-extra');
@@ -298,6 +301,11 @@ function stopSession(completed) {
         extra.textContent = holds.length ? t('done.holds', { list: holds.map(fmtTime).join('  ·  ') }) : '';
         refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
         Notice.fillQuote($('done-quote'));
+        // 4-7-8 is short on purpose, so its card offers a breath without holds to go on with (not to someone who stopped it early)
+        $('btn-done-more').hidden = !(completed && session.tech === 'windDown');
+        $('complete').classList.toggle('with-more', !$('btn-done-more').hidden);
+        $('done-more-name').textContent = t('done.more', { name: Programs.text(BEDTIME_NEXT, 'name') });
+        $('done-more-hint').textContent = t('done.moreHint', { time: settings.minutes > 0 ? t('length.min', { n: settings.minutes }) : t('length.none') });
         $('complete').hidden = false;
     }
 }
@@ -340,7 +348,7 @@ function tick(now) {
         updateAirway(null);
         phaseLabel.textContent = t('getReady');
         phaseCount.textContent = Math.max(1, Math.ceil(session.prep));
-        sessionMeta.textContent = hasFixedEnd() ? t('sitOrLie') : '\u00a0';
+        sessionMeta.textContent = program.list ? t('sitOrLie') : '\u00a0';
         render();
         if (session.prep <= 0) session.state = 'running';
     }
@@ -397,7 +405,19 @@ $('stage').addEventListener('click', e => {
     if (e.target.closest('button')) return;
     endOpenHold();
 });
-$('btn-done').addEventListener('click', () => { $('complete').hidden = true; });
+$('btn-done').addEventListener('click', () => {
+    $('complete').hidden = true;
+    offerSurvey();
+});
+const BEDTIME_NEXT = 'coherent';   // the breath to go on with after 4-7-8, for the usual session length
+$('btn-done-more').addEventListener('click', () => {
+    $('complete').hidden = true;
+    closeSheet();
+    settings.technique = BEDTIME_NEXT;
+    saveSettings();
+    rebuildProgram();
+    start({ bedtime: true });
+});
 
 // Switching apps or locking the phone pauses the session (the timing can't run in the background).
 document.addEventListener('visibilitychange', () => {
@@ -410,7 +430,7 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => {
     if (session.state === 'idle') return;
     if (session.time >= 30) {
-        Stats.add({ tech: settings.technique, secs: session.time, breaths: session.breaths, holds: session.holds, detail: techDetail(), start: session.startedAt });
+        Stats.add({ tech: session.tech, secs: session.time, breaths: session.breaths, holds: session.holds, detail: session.detail, start: session.startedAt });
     }
     session.state = 'idle';
 });

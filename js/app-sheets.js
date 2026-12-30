@@ -4,11 +4,15 @@
 // ---------- sheets ----------
 
 let currentSheet = null;
+// a card in the middle of the screen: "Well done", the welcome, the safety question or the invitation to the questionnaire
+const cardOpen = () => !!document.querySelector('.complete:not([hidden])');
 
 // fold: for the menu, which section to open (none = all closed)
 function openSheet(id, fold) {
     closeSheet();
     currentSheet = $(id);
+    if (id === 'sheet-sounds' || id === 'sheet-settings') placeSounds(id);
+    backdrop.classList.toggle('light', id === 'sheet-sounds');
     backdrop.hidden = false;
     currentSheet.hidden = false;
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
@@ -27,7 +31,7 @@ function closeSheet() {
     currentSheet.hidden = true;
     backdrop.hidden = true;
     currentSheet = null;
-    if (id === 'sheet-settings') syncAmbientGate(); // stop previewing once the sounds fold isn't showing
+    if (id === 'sheet-settings' || id === 'sheet-sounds') syncAmbientGate(); // stop previewing once the sounds aren't showing
     scheduleZen();
 }
 
@@ -92,7 +96,7 @@ $('btn-research-back').addEventListener('click', () => {
     else openSheet('sheet-settings');
 });
 $('btn-length').addEventListener('click', () => {
-    if (settings.technique === 'wimhof') openBreathing('wimhof');
+    if (hasFixedEnd()) openBreathing(settings.technique);   // its page is where the rounds are chosen
     else openSheet('sheet-settings', 'length');
 });
 
@@ -101,10 +105,16 @@ $('btn-length').addEventListener('click', () => {
 const sessionActive = () => session.state === 'running' || session.state === 'prepare';
 
 function renderMenu() {
+    $('share-status').textContent = '';
     renderSettingsSheet();
     renderSoundsSheet();
     renderReminders();
     renderAccess();
+}
+
+function previewAmbience() {
+    Sound.ensure();
+    Sound.setAmbientGate(true);
 }
 
 // Opens one section and closes the rest; null closes all.
@@ -119,8 +129,7 @@ function openFold(key) {
     // let the person hear their ambience mix while choosing sounds; otherwise just
     // reflect whether a session or "keep playing" is actually meant to be audible
     if (key === 'sounds') {
-        Sound.ensure();
-        Sound.setAmbientGate(true);
+        previewAmbience();
     } else {
         syncAmbientGate();
     }
@@ -163,11 +172,30 @@ function syncAmbientGate(fadeSeconds) {
 function applyMute() {
     Sound.setMuted(settings.muted);
     // the icon shows the real mute state; the button itself now opens the sounds menu
-    $('mute-icon').setAttribute('href', settings.muted ? '#i-sound-off' : '#i-sound');
+    ['mute-icon', 'mute-icon-tab'].forEach(id => $(id).setAttribute('href', settings.muted ? '#i-sound-off' : '#i-sound'));
 }
 
-// One tap opens the sounds menu directly; mute itself lives inside it (see below).
-$('btn-mute').addEventListener('click', () => openSheet('sheet-settings', 'sounds'));
+// The speaker button opens only the sounds, in a small panel that grows out of the button itself.
+// Mute lives inside it (see below). The same controls are in the menu, so there is one set and it moves.
+function placeSounds(sheetId) {
+    const home = sheetId === 'sheet-sounds' ? $('sounds-pop-body') : document.querySelector('[data-fold="sounds"] .fold-body');
+    home.appendChild($('sounds-controls'));
+}
+// Puts the panel's tab exactly over the button, wherever the button is now.
+function anchorSounds() {
+    const r = $('btn-mute').getBoundingClientRect();
+    const rtl = document.documentElement.dir === 'rtl';
+    const pop = $('sheet-sounds').style;
+    pop.setProperty('--pop-top', `${r.top}px`);
+    pop.setProperty('--pop-end', `${rtl ? r.left : document.documentElement.clientWidth - r.right}px`);
+}
+$('btn-mute').addEventListener('click', () => {
+    anchorSounds();
+    openSheet('sheet-sounds');
+    renderSoundsSheet();
+    previewAmbience();
+});
+window.addEventListener('resize', () => { if (currentSheet && currentSheet.id === 'sheet-sounds') anchorSounds(); });
 
 [['opt-mute-all', 'muted'], ['opt-ambient-play', 'ambientPlaying']].forEach(([id, key]) => {
     $(id).addEventListener('change', e => {
@@ -195,9 +223,10 @@ document.addEventListener('keydown', e => {
         if (Notice.isOpen()) Notice.close();
         else if (!$('welcome').hidden) $('welcome').hidden = true;
         else if (!$('safety').hidden) closeSafety();
+        else if (!$('survey-ask').hidden) $('survey-ask').hidden = true;
         else closeSheet();
     }
-    if (e.code === 'Space' && !currentSheet && $('complete').hidden && $('welcome').hidden && !Notice.isOpen()) {
+    if (e.code === 'Space' && !currentSheet && !cardOpen() && !Notice.isOpen()) {
         e.preventDefault();
         if (session.step && session.step.open) endOpenHold();
         else playBtn.click();

@@ -39,8 +39,8 @@ const DEFAULTS = {
     wimhof: { breaths: 30, rounds: 3, pace: 'medium' },
     wimhofExhale: true,          // Wim Hof: a low sound on each quick breath out (button on the main screen)
     coherent: { seconds: 5.5 },
-    windDown: { pace: 'steady' },
-    custom: { pattern: [4, 7, 8, 0] },
+    windDown: { pace: 'steady', rounds: 4 },
+    custom: { pattern: [4, 0, 6, 0] },   // the "Relax" quick pattern; 4-7-8 has its own technique, which stops after a few rounds
     minutes: 5,
     visual: 'shape',             // shape | wave (VISUALS)
     cue: 'bowl',
@@ -67,7 +67,7 @@ const DEFAULTS = {
     practices: [],                // saved practices (see "My practices" below)
     lastPractice: null,           // the set-up of the most recent session, for "Repeat last practice"
     notice: { sound: 'bowl', ambience: false },  // "Notice your surroundings": sound between prompts (bowl | chime | off), background sounds on/off
-    version: 4
+    version: 5
 };
 
 // ---------- settings ----------
@@ -85,6 +85,11 @@ function validPractice(p) {
     if (!p.ambient || typeof p.ambient !== 'object') return false;
     if (p.tech === 'custom') return Array.isArray(p.params) && p.params.length === 4 && p.params.every(Number.isFinite);
     return !!T[p.tech] && !!p.params && typeof p.params === 'object';
+}
+// 4-7-8 went by minutes until it got its rounds: practices saved before that get the usual number
+function withRounds(p) {
+    if (p.tech === 'windDown') p.params.rounds = Programs.roundsOf(p.tech, p.params);
+    return p;
 }
 
 function loadSettings() {
@@ -104,8 +109,12 @@ function loadSettings() {
             if (!CUE_STYLES.includes(merged.cue)) merged.cue = base.cue;
             if (!RING_STYLES.includes(merged.ring)) merged.ring = base.ring;
             if (!VISUALS.includes(merged.visual)) merged.visual = base.visual;
-            merged.practices = (Array.isArray(saved.practices) ? saved.practices : []).filter(validPractice).slice(0, MAX_PRACTICES);
-            merged.lastPractice = validPractice(saved.lastPractice) ? saved.lastPractice : null;
+            merged.practices = (Array.isArray(saved.practices) ? saved.practices : []).filter(validPractice).slice(0, MAX_PRACTICES).map(withRounds);
+            merged.lastPractice = validPractice(saved.lastPractice) ? withRounds(saved.lastPractice) : null;
+            merged.windDown.rounds = Programs.roundsOf('windDown', merged.windDown);
+            // Custom used to start as 4-7-8, which would go on for minutes: give the new start to whoever never used it
+            const isCustom = p => p && p.tech === 'custom';
+            if ((saved.version || 0) < 5 && String(merged.custom.pattern) === '4,7,8,0' && !merged.practices.some(isCustom) && !isCustom(merged.lastPractice)) merged.custom.pattern = base.custom.pattern;
             merged.version = base.version;
             return merged;
         }
@@ -135,7 +144,7 @@ function setSliderFill(input) {
     input.style.setProperty('--fill', pct + '%');
 }
 
-const hasFixedEnd = () => !!program.list; // Wim Hof has a fixed end; the others repeat
+const hasFixedEnd = () => !!program.rounds; // 4-7-8 and Wim Hof end after their rounds; the others repeat until time is up
 
 // ---------- elements ----------
 

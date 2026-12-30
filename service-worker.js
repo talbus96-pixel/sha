@@ -1,6 +1,6 @@
 // Lets the app open without internet once it has been visited, and makes it installable.
 // When you change any app file, bump CACHE_VERSION so phones pick up the new version.
-const CACHE_VERSION = 'breathe-v59';
+const CACHE_VERSION = 'breathe-v60';
 const APP_FILES = [
     './',
     './index.html',
@@ -14,6 +14,7 @@ const APP_FILES = [
     './js/reminders.js',
     './js/stats.js',
     './js/research.js',
+    './js/survey.js',
     './js/tour.js',
     './js/quotes.js',
     './js/notice.js',

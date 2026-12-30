@@ -1,9 +1,9 @@
-// The app, part 6 of 6, loaded last: the first-visit welcome, "Notice your surroundings", the guided tour's
-// hooks, and starting everything up (including offline support). Parts 1-5 are the app-*.js files.
+// The app, part 6 of 6, loaded last: the first-visit welcome, "Notice your surroundings", the guided tour,
+// the invitation to the questionnaire, and starting everything up (including offline support). Parts 1-5 are the app-*.js files.
 
 // ---------- first visit, and a way out of breath focus ----------
 
-// A new visitor gets one instruction and a one-minute practice; the full tour stays optional.
+// A new visitor gets one instruction and a one-minute practice; the tour stays optional.
 function showWelcome() {
     $('welcome').hidden = false;
     $('btn-welcome-start').focus();
@@ -14,7 +14,7 @@ $('btn-welcome-start').addEventListener('click', () => {
 });
 $('btn-welcome-tour').addEventListener('click', () => {
     $('welcome').hidden = true;
-    Tour.start(tourHooks);
+    Tour.start();
 });
 $('btn-welcome-skip').addEventListener('click', () => { $('welcome').hidden = true; });
 $('welcome').addEventListener('click', e => { if (e.target === $('welcome')) $('welcome').hidden = true; });
@@ -56,46 +56,34 @@ function openNotice() {
 }
 $('btn-notice').addEventListener('click', openNotice);
 
-// Lets the tour put the app on the panel a step needs: null (main screen), 'breathing'
-// (technique list), 'technique' (cyclic sighing's page) or 'menu'. Returns true if it changed.
-const tourHooks = {
-    show(screen) {
-        const open = currentSheet && currentSheet.id;
-        if (screen === null) {
-            if (!open) return false;
-            closeSheet();
-            return true;
-        }
-        if (screen === 'menu') {
-            if (open === 'sheet-settings') return false;
-            openSheet('sheet-settings');
-            return true;
-        }
-        breathingTab = 'techniques';
-        const onList = open === 'sheet-pattern' && $('tech-detail').hidden && !$('tab-techniques').hidden;
-        const onSigh = open === 'sheet-pattern' && !$('tech-detail').hidden && detailId === 'sigh';
-        if (screen === 'breathing') {
-            if (onList) return false;
-            if (open === 'sheet-pattern') showBreathingHome(); else openBreathing();
-            return true;
-        }
-        if (screen === 'technique') {
-            if (onSigh) return false;
-            if (open === 'sheet-pattern') showTechnique('sigh'); else openBreathing('sigh');
-            return true;
-        }
-        return false;
-    }
-};
-
 $('btn-tour').addEventListener('click', () => {
     closeSheet();
     pause();
     $('complete').hidden = true;
     showUI();
     clearTimeout(zenTimer);
-    Tour.start(tourHooks);
+    Tour.start();
 });
+
+// ---------- the questionnaire (js/survey.js) ----------
+
+// Offered once, when "Done" is tapped after the 5th practice or later. Not before sleep: a questionnaire is the
+// last thing to show someone who has just wound down, so it waits for a practice in the daytime.
+let surveyShownAt = 0;
+function offerSurvey() {
+    const hour = new Date().getHours();
+    if (session.bedtime || hour >= 21 || hour < 5) return;
+    if (!Survey.due(Stats.count()) || !Survey.markAsked()) return;
+    surveyShownAt = Date.now();
+    $('survey-ask').hidden = false;
+    $('btn-survey-yes').focus();
+}
+$('btn-survey-yes').addEventListener('click', () => {
+    $('survey-ask').hidden = true;
+    openSurvey();
+});
+// the second half of a double tap on "Done" can land here: it isn't an answer
+$('btn-survey-no').addEventListener('click', () => { if (Date.now() - surveyShownAt > 500) $('survey-ask').hidden = true; });
 
 // ---------- start up ----------
 
@@ -114,7 +102,7 @@ applyZenShowTime();
 updateChip();
 drawIdle();
 
-// First time here: a short welcome with one instruction and a one-minute practice. The full tour is one tap away.
+// First time here: a short welcome with one instruction and a one-minute practice. The tour is one tap away.
 // Someone arriving with a personal invitation goes straight to it instead.
 const cameWithLink = !!Access.parse(location.hash);
 if (firstVisit) {
@@ -132,7 +120,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     // going on: not mid-session, with no panel, tour or "Well done" card open.
     const hadVersion = !!navigator.serviceWorker.controller;
     let updateReady = false, reloaded = false;
-    const idle = () => !sessionActive() && !currentSheet && $('complete').hidden && $('welcome').hidden && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
+    const idle = () => session.state === 'idle' && !currentSheet && !cardOpen() && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
     const reloadIfIdle = () => {
         if (updateReady && !reloaded && idle()) {
             reloaded = true;

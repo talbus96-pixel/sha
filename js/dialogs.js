@@ -33,7 +33,7 @@ const Dialogs = (() => {
         const [{ returnTo }] = stack.splice(i, 1);
         const lost = !document.activeElement || document.activeElement === document.body || el.contains(document.activeElement);
         if (!lost || tourOpen()) return; // something else already took focus (e.g. the next window)
-        const target = returnTo && returnTo.isConnected && isShown(returnTo) ? returnTo : (stack.length ? stack[stack.length - 1].el : null);
+        const target = returnTo && returnTo.isConnected && isShown(returnTo) ? returnTo : (stack.length ? stack[stack.length - 1].el : document.getElementById('btn-play'));
         if (target) target.focus({ preventScroll: true });
     }
 
