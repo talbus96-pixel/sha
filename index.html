@@ -90,7 +90,7 @@
                 <!-- TEMPORARY: one-tap shortcut to the owner's notebook. Delete with notes.html before the public release. -->
                 <button class="icon-btn" id="btn-notes" data-i18n-aria="notes.cardTitle" aria-label="Notes"><svg><use href="#i-note"/></svg></button>
                 <button class="icon-btn" id="btn-theme" data-i18n-aria="aria.themeDark" aria-label="Dark mode"><svg><use href="#i-moon" id="theme-icon"/></svg></button>
-                <button class="icon-btn" id="btn-mute" data-i18n-aria="aria.sounds" aria-label="Sounds"><svg><use href="#i-sound" id="mute-icon"/></svg></button>
+                <button class="icon-btn" id="btn-mute" aria-haspopup="dialog" data-i18n-aria="aria.sounds" aria-label="Sounds"><svg><use href="#i-sound" id="mute-icon"/></svg></button>
             </div>
         </header>
 
@@ -360,6 +360,12 @@
         <div class="sheet-body" id="survey-body"></div>
     </section>
 
+    <!-- Sounds, growing out of the speaker button. The tab lies exactly over that button and closes the panel. -->
+    <section class="sounds-pop" id="sheet-sounds" role="dialog" aria-modal="true" data-i18n-aria="sounds.title" aria-label="Sounds" hidden>
+        <button class="icon-btn sounds-tab" data-close data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-sound" id="mute-icon-tab"/></svg></button>
+        <div class="sheet-body" id="sounds-pop-body"></div>
+    </section>
+
     <section class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
         <div class="sheet-handle"></div>
         <header class="sheet-head">
@@ -410,6 +416,8 @@
                         <svg class="fold-chev"><use href="#i-chevron"/></svg>
                     </button>
                     <div class="fold-body" hidden>
+                        <!-- the same controls serve the menu and the small panel under the speaker button (openSheet moves them) -->
+                        <div id="sounds-controls">
                         <label class="toggle-row mute-row">
                             <span data-i18n="sounds.muteAll">Mute all sounds</span>
                             <input type="checkbox" id="opt-mute-all"><span class="switch"></span>
@@ -443,6 +451,7 @@
                             <input type="checkbox" id="opt-ambient-play"><span class="switch"></span>
                         </label>
                         <div class="ambient-mix" id="ambient-mix"></div>
+                        </div>
                     </div>
                 </section>
                 <section class="fold" data-fold="length">

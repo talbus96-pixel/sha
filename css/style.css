@@ -664,6 +664,58 @@ html[lang="he"] .quote blockquote { font-style: normal; }
     padding-bottom: env(safe-area-inset-bottom);
 }
 
+/* Sounds: a panel that grows out of the speaker button. Its tab covers the button, so the two are one shape. */
+.backdrop.light { background: rgba(0, 0, 0, 0.18); }
+.sounds-pop {
+    --tab: 44px;
+    position: fixed;
+    top: var(--pop-top);
+    inset-inline-end: var(--pop-end);
+    width: min(340px, calc(100vw - 2 * var(--pop-end)));
+    max-height: calc(100dvh - var(--pop-top) - 16px - env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    z-index: 31;
+    pointer-events: none;   /* the empty strip beside the tab closes the panel, like the rest of the screen */
+    animation: sounds-grow 0.34s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sounds-pop[hidden] { display: none; }
+.sounds-pop > * { pointer-events: auto; background: var(--sheet); }
+.sounds-pop .sounds-tab {
+    position: relative;
+    z-index: 1;
+    flex: none;
+    align-self: flex-end;
+    width: var(--tab);
+    height: calc(var(--tab) + 6px);
+    padding-bottom: 6px;
+    border-radius: 16px 16px 0 0;
+    color: var(--accent);
+}
+.sounds-pop .sounds-tab:hover { background: var(--sheet); color: var(--accent); }
+/* the soft inner corner where the tab flows into the panel */
+.sounds-tab::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    inset-inline-end: 100%;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle at 0 0, transparent 15.5px, var(--sheet) 16px);
+    pointer-events: none;
+}
+[dir="rtl"] .sounds-tab::before { background: radial-gradient(circle at 100% 0, transparent 15.5px, var(--sheet) 16px); }
+.sounds-pop .sheet-body {
+    min-height: 0;
+    padding: 10px 18px 20px;
+    border-radius: 20px;
+    border-start-end-radius: 0;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+}
+
+/* long names (Russian) get three in a row instead of being cut off */
+[lang="ru"] #cue-style { grid-template-columns: repeat(3, 1fr); }
+
 .sheet-handle {
     width: 40px;
     height: 4px;
@@ -968,7 +1020,7 @@ input[type="range"]::-moz-range-thumb {
 }
 
 /* The prominent mute switch at the top of the Sounds menu */
-.mute-row {
+.toggle-row.mute-row {
     background: var(--accent-soft);
     border-radius: 14px;
     padding: 12px 14px;
@@ -1227,6 +1279,15 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 
 /* ---------- Animations ---------- */
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* opens from the button's own square to the whole panel (the negative edges leave room for the shadow) */
+@keyframes sounds-grow {
+    from { clip-path: inset(0 0 calc(100% - 44px) calc(100% - 44px) round 16px); }
+    to { clip-path: inset(0 -60px -70px -60px round 20px); }
+}
+@keyframes sounds-grow-rtl {
+    from { clip-path: inset(0 calc(100% - 44px) calc(100% - 44px) 0 round 16px); }
+    to { clip-path: inset(0 -60px -70px -60px round 20px); }
+}
 @keyframes sheet-up { from { transform: translate(-50%, 100%); } to { transform: translate(-50%, 0); } }
 
 /* ---------- Larger screens ---------- */
@@ -1252,6 +1313,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 }
 
 /* ---------- Right-to-left (Hebrew) ---------- */
+[dir="rtl"] .sounds-pop { animation-name: sounds-grow-rtl; }
 [dir="rtl"] .brand { letter-spacing: 0.06em; }
 [dir="rtl"] .back-btn svg,
 [dir="rtl"] .chev,
@@ -1370,7 +1432,7 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
 /* The phone's "reduce motion" setting: panels fade in instead of sliding, the tour's highlight
    jumps instead of gliding. The breathing dot itself still moves: it is the guide. */
 @media (prefers-reduced-motion: reduce) {
-    .sheet { animation: fade-in 0.2s ease; }
+    .sheet, .sounds-pop, [dir="rtl"] .sounds-pop { animation: fade-in 0.2s ease; }
     .tour-spot, .tour-card { transition: none; }
     .play-btn, .fold-chev { transition: none; }
     .airway .air path { animation: none !important; opacity: 0.8; }

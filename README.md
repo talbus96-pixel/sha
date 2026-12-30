@@ -38,7 +38,7 @@ The icon is a sun setting into a calm violet sea, with its ring and a small lave
 ## What you see
 
 The main screen is kept minimal:
-- **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew), the app name in the middle, and a 🔊 **Sounds** button on the other side that opens the sounds menu directly. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
+- **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew), the app name in the middle, and a 🔊 **Sounds** button on the other side that opens just the sounds, in a small panel that grows out of the button. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
 - **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac. Two small buttons under it switch between the two views: **shape** and **wave**. Behind them, a **soft light** swells as you breathe in and dims as you breathe out (it can be switched off in Options).
 - **Nose or mouth:** under the countdown, a small face in profile with air flowing in or out, and the words "through your nose" or "through your mouth". It only appears where the technique's own instructions say so (for example, Let the stress go: in through the nose, out through the mouth). It can be switched off in Options.
 - **At the bottom:**
@@ -121,7 +121,7 @@ All cues are created live by the app, with a soft "room" echo added.
 
 **Ambience**: real nature recordings. You can mix as many as you like, each with its own volume: Rain, Ocean, Stream, Forest (birds), Fire (crackling fireplace), Night (crickets), Wind, and Noise (soft brown noise). The recordings loop without a gap, and each one starts from a random point, so it doesn't sound the same every time. Ambience plays during your session, and while the Sounds section of the menu is open, so you can hear your mix.
 
-Choose sounds in ☰ Menu → **Sounds** — or tap the 🔊 button at the top, which opens straight to this menu. A prominent **Mute all sounds** switch sits right at the top of it. Ambient sounds you switch on are added to your mix and play automatically during a breathing session, the same as always; they don't start playing on their own just because you picked them. If you want one playing right now, with or without a session, switch on **Keep playing in the background**, underneath the ambience tiles.
+Choose sounds in ☰ Menu → **Sounds** — or tap the 🔊 button at the top, which opens only the sounds, in a small panel connected to the button. A prominent **Mute all sounds** switch sits right at the top of it. Ambient sounds you switch on are added to your mix and play automatically during a breathing session, the same as always; they don't start playing on their own just because you picked them. If you want one playing right now, with or without a session, switch on **Keep playing in the background**, underneath the ambience tiles.
 
 In Wim Hof's quick breathing, the cue on each breath in is only a soft tick, because a full bell every 2 seconds would be too much. Each breath out has a soft, warm note two octaves lower (A3 under the A5 tick) that swells in and fades over the breath out, without reverb, so it never sounds like a thud, which the **Out tone** button (bottom corner of the breathing area, Wim Hof only) switches on or off. A deep bowl marks the start of the breath hold.
 
