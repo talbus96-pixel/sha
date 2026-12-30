@@ -619,21 +619,24 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .notice-link {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    min-height: 44px;
-    padding: 8px 18px;
-    margin-top: -6px;
+    gap: 7px;
+    position: relative;
+    min-height: 34px;
+    padding: 5px 15px;
+    margin-block: -2px 4px;
     border-radius: 999px;
-    border: 1px solid var(--accent);
-    background: var(--accent-soft);
-    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background: color-mix(in srgb, var(--accent-soft) 60%, transparent);
+    font-size: 0.85rem;
     line-height: 1.3;
     color: var(--text);
 }
-.notice-link svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.notice-link::after { content: ''; position: absolute; inset: -6px; }   /* slim to look at, still easy to tap */
+:is([data-theme="night"], [data-theme="dusk"], [data-theme="forest"]) .notice-link { border-color: rgba(255, 255, 255, 0.38); }
+.notice-link svg { flex: none; width: 18px; height: 18px; color: var(--accent); }
 .notice-link:active { background: var(--surface-strong); }
 /* quieter while breathing: only the outline */
-.notice-link.in-session { border-color: var(--faint); background: none; padding-inline: 14px; font-size: 0.8rem; color: var(--muted); }
+.notice-link.notice-link.in-session { border-color: var(--faint); background: none; padding-inline: 14px; font-size: 0.8rem; color: var(--muted); }
 .notice-link.in-session svg { display: none; }
 .notice-link .when-session, .notice-link.in-session .when-idle { display: none; }
 .notice-link.in-session .when-session { display: inline; }
