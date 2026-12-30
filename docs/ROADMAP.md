@@ -22,7 +22,7 @@ Ideas and decisions saved for later, in the owner's order.
 - More than one surroundings exercise (for example a short body-and-sounds one), if the first is used.
 
 ## Before a public release
-- **Copyright of the wisdom quotes.** Before the app is offered to the general public (an app store, a commercial launch), check copyright for the quotes in `js/quotes.js`, especially those from modern works (Thich Nhat Hanh, Viktor Frankl, Carl Rogers, the poster caption quoted by Jon Kabat-Zinn) and every modern published translation (English and Russian editions listed in `docs/wisdom-quotes-he-en-ru.docx`). Short quotes are usually fine, but this has to be checked, and some may need to be replaced or credited.
+- ~~**Copyright of the wisdom quotes.**~~ Checked (docs/REVIEW.md, part 7). The five quotes by modern authors were replaced by older ones that are free to use. The owner decided to keep the 14 with modern translations and the one about the waves.
 
 ## To think about, not to build yet
 These are open questions the owner wants to keep thinking about. No code for them until there's a clearer answer.
@@ -46,7 +46,9 @@ These are open questions the owner wants to keep thinking about. No code for the
 - **Share with friends**, and a proper preview when the link is sent in a chat.
 - **A short questionnaire**, offered once after the 5th practice and always in the menu. The answers become a message the person sends. Open question: should they reach the owner directly? That needs a small server and a change to the privacy promise.
 - **Clearer techniques:** names that all say what you get, a short line saying what you do, a colour for each, shorter explanations, cautions wherever there are breath holds, and a real pause between cyclic sighing's two breaths in.
-- **Wim Hof by invitation only:** hidden from everyone except the owner and people approved by email (menu → Personal invitation).
+- **Two versions from the same files:** the public one has no Wim Hof at all; the personal one (`my.html`) has it, for the owner and people approved by email.
+- **Notebook:** the owner's temporary notes page became a part of the app: a question to think about, pages kept only on the phone, and pages to burn.
+- **Safety for everyone:** a line on the welcome card, "Is it safe?" near the top of Learn, a limit of 15 breaths a minute in Custom, and a "not a medical device" sentence in About.
 - **Only documented breaths:** the invented "Deepen your breath" was removed; alternate nostril breathing and a long-in, short-out breath from yoga were added.
 - **Calmer breathing figure:** the diaphragm and lungs are gone; the belly and the air at the nose and mouth stand out. Closed until someone asks to see it.
 - The sunset and bloom views were removed; shape and wave stay.

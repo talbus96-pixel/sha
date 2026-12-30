@@ -1,0 +1,35 @@
+{
+  "id": "sha/my",
+  "name": "Sha (my version)",
+  "short_name": "Sha +",
+  "description": "A calm, minimalist paced-breathing guide with gentle sounds and nature ambience.",
+  "start_url": "./my.html",
+  "scope": "./my.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ec",
+  "theme_color": "#e4ebf0",
+  "icons": [
+    {
+      "src": "icons/sha-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/sha-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/sha-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/sha.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

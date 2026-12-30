@@ -1,5 +1,5 @@
 // The app, part 4 of 6: the Breathing panel: the technique list, a technique's page, Custom patterns,
-// the Wim Hof safety question, and My practices.
+// and My practices.
 
 // ---------- breathing sheet: techniques & custom ----------
 
@@ -19,12 +19,10 @@ function updateChip() {
         $('pattern-nums').textContent = T[tech].summary(settings[tech]);
     }
     $('btn-pattern').style.setProperty('--tech', techColor(tech));
-    const wim = tech === 'wimhof';
     const rounds = tech === 'custom' ? null : Programs.roundsOf(tech, settings[tech]);
-    $('btn-exhale-tone').hidden = !wim;
-    $('stage').classList.toggle('has-tone', wim);
     $('length-value').textContent = rounds || (settings.minutes > 0 ? settings.minutes : '∞');
     $('length-label').textContent = rounds ? t('rounds', { n: rounds }) : t(settings.minutes > 0 ? 'unit.min' : 'unit.open');
+    document.dispatchEvent(new Event('sha:chip'));   // the personal version (my/) listens
 }
 
 function openBreathing(detailId) {
@@ -55,8 +53,24 @@ document.querySelectorAll('#breathing-tabs button').forEach(b => {
     b.addEventListener('click', () => { breathingTab = b.dataset.value; showBreathingHome(); });
 });
 
-// Wim Hof is only there for people the owner approved (js/access.js).
-const techAllowed = id => id !== 'wimhof' || Access.unlocked;
+// A technique can come with a gate (only the personal version, my/, has one):
+//   allowed()  whether this person sees it at all        locked()    shown, but closed to them, with lockedText()
+//   passed()   whether it opens straight away            ask()       the question to answer first
+//   recheck(row)  what a tap on a locked row does
+const gateOf = id => (T[id] && T[id].gate) || null;
+const techAllowed = id => id === 'custom' || (!!T[id] && (!gateOf(id) || gateOf(id).allowed()));
+// Opens a technique's page, or the question that comes before it.
+function enterTechnique(id) {
+    const gate = gateOf(id);
+    if (gate && !gate.passed()) { if (!gate.locked()) gate.ask(); }
+    else { showTechnique(id); focusTitle($('pattern-title')); }
+}
+// A row for a technique that is closed to this person: greyed out, with the reason under its name.
+function lockRow(row, gate) {
+    row.classList.add('locked');
+    row.querySelector('.preset-desc').textContent = gate.lockedText();
+    row.addEventListener('click', () => gate.recheck(row));
+}
 
 function renderTechList() {
     const list = $('tech-list');
@@ -71,17 +85,9 @@ function renderTechList() {
         if (T[id].recommended) row.querySelector('.preset-name').appendChild(badge());
         row.querySelector('.preset-desc').textContent = Programs.text(id, 'line');
         if (ALSO_BEDTIME.includes(id)) row.querySelector('.preset-text').appendChild(bedtimeMark());
-        const locked = id === 'wimhof' && settings.wimhofCheck.blocked;
-        if (locked) {
-            row.classList.add('locked');
-            row.querySelector('.preset-desc').textContent = t('safety.locked');
-            row.addEventListener('click', () => attachRecheck(row));
-        } else {
-            row.addEventListener('click', () => {
-                if (id === 'wimhof') openWimhof();
-                else { showTechnique(id); focusTitle($('pattern-title')); }
-            });
-        }
+        const gate = gateOf(id);
+        if (gate && gate.locked()) lockRow(row, gate);
+        else row.addEventListener('click', () => enterTechnique(id));
         list.appendChild(row);
         drawRhythmGlyph(row.querySelector('.tech-rhythm'), id);
     });
@@ -106,56 +112,6 @@ function drawRhythmGlyph(cv, id) {
     const line = Programs.timeline(prog);
     const secs = Math.max(20, prog.cycle ? Programs.cycleSeconds(prog) : 0);
     Visual.drawRhythm(ctx, { x: 2, y: 4, w: w - 4, h: h - 8 }, line.levelAt, secs, techColor(id));
-}
-
-// ---------- Wim Hof safety check ----------
-// Asked the first 3 times someone opens Wim Hof. "One applies" greys it out until they ask again.
-const SAFETY_ASKS = 3;
-
-function openWimhof() {
-    if (!Access.unlocked) return;
-    if (settings.wimhofCheck.ok < SAFETY_ASKS) askSafety();
-    else showTechnique('wimhof');
-}
-
-function askSafety() {
-    const ul = $('safety-list');
-    ul.innerHTML = '';
-    t('safety.list').forEach(text => {
-        const li = document.createElement('li');
-        li.textContent = text;
-        ul.appendChild(li);
-    });
-    $('safety').hidden = false;
-    $('btn-safety-no').focus();
-}
-
-function closeSafety() { $('safety').hidden = true; }
-
-$('btn-safety-no').addEventListener('click', () => {
-    settings.wimhofCheck.ok += 1;
-    settings.wimhofCheck.blocked = false;
-    saveSettings();
-    closeSafety();
-    showTechnique('wimhof');
-});
-$('btn-safety-yes').addEventListener('click', () => {
-    settings.wimhofCheck.blocked = true;
-    saveSettings();
-    closeSafety();
-    renderTechList();
-});
-$('safety').addEventListener('click', e => { if (e.target === $('safety')) closeSafety(); });
-
-// A locked Wim Hof row offers an "ask me again" link under it when tapped.
-function attachRecheck(row) {
-    const anchor = row.closest('.practice-row') || row;
-    if (anchor.nextElementSibling && anchor.nextElementSibling.classList.contains('recheck-btn')) return;
-    const again = document.createElement('button');
-    again.className = 'recheck-btn';
-    again.textContent = t('safety.recheck');
-    again.addEventListener('click', () => askSafety());
-    anchor.after(again);
 }
 
 // ---------- my practices: saved set-ups, and "repeat last practice" ----------
@@ -188,8 +144,9 @@ function describePractice(p) {
         summary = T[p.tech].summary(p.params);
     }
     const bits = [summary];
-    if (p.tech === 'windDown') bits.push(t('roundsCount', { n: Programs.roundsOf(p.tech, p.params) }));   // Wim Hof's summary already says it
-    else if (p.tech !== 'wimhof') bits.push(p.minutes > 0 ? t('practice.minutes', { n: p.minutes }) : t('length.none'));
+    const rounds = p.tech === 'custom' ? null : Programs.roundsOf(p.tech, p.params);
+    if (rounds) { if (!T[p.tech].summaryHasRounds) bits.push(t('roundsCount', { n: rounds })); }
+    else bits.push(p.minutes > 0 ? t('practice.minutes', { n: p.minutes }) : t('length.none'));
     const sounds = [p.cue !== 'off' ? t('cue.' + p.cue) : null]
         .concat(AMBIENTS.filter(a => a.id in p.ambient).map(a => t('amb.' + a.id)))
         .filter(Boolean);
@@ -217,16 +174,11 @@ function applyPractice(p) {
     saveSettings();
 }
 
-const wimhofLocked = () => settings.wimhofCheck.blocked;
-
-// One tap: set everything as it was, and start. Wim Hof never skips its safety question.
+// One tap: set everything as it was, and start. A technique with a gate never skips its question.
 function startPractice(p) {
     if (!techAllowed(p.tech)) return;
     applyPractice(p);
-    if (p.tech === 'wimhof' && (wimhofLocked() || settings.wimhofCheck.ok < SAFETY_ASKS)) {
-        if (!wimhofLocked()) openWimhof();
-        return;
-    }
+    if (gateOf(p.tech) && !gateOf(p.tech).passed()) { enterTechnique(p.tech); return; }
     settings.technique = p.tech;
     breathingTab = 'techniques';
     saveSettings();
@@ -245,13 +197,9 @@ function practiceButton(p, repeat) {
     row.innerHTML = `<span class="tech-dot" aria-hidden="true"></span><div class="preset-text"><div class="preset-name"></div><div class="preset-desc"></div></div><svg class="play-mark" aria-hidden="true"><use href="#i-play"/></svg>`;
     row.querySelector('.preset-name').textContent = repeat ? t('practice.repeatLast') : d.name;
     row.querySelector('.preset-desc').textContent = repeat ? `${d.name} · ${d.detail}` : d.detail;
-    if (p.tech === 'wimhof' && wimhofLocked()) {
-        row.classList.add('locked');
-        row.querySelector('.preset-desc').textContent = t('safety.locked');
-        row.addEventListener('click', () => attachRecheck(row));
-    } else {
-        row.addEventListener('click', () => startPractice(p));
-    }
+    const gate = gateOf(p.tech);
+    if (gate && gate.locked()) lockRow(row, gate);
+    else row.addEventListener('click', () => startPractice(p));
     return row;
 }
 
@@ -306,7 +254,7 @@ function refreshSaveButton(btn, p, saveKey = 'practice.save') {
     if (!p) { btn.hidden = true; return; }
     btn.hidden = false;
     const have = settings.practices.some(q => samePractice(q, p));
-    const full = !have && settings.practices.length >= MAX_PRACTICES;
+    const full = !have && practicesFull();
     btn.disabled = have || full;
     btn.textContent = have ? t('practice.saved') : full ? t('practice.full', { n: MAX_PRACTICES }) : t(saveKey);
 }
@@ -317,8 +265,9 @@ function refreshSaveButtons() {
     refreshSaveButton($('btn-done-save'), settings.lastPractice, 'practice.saveThis');
 }
 
+const practicesFull = () => settings.practices.filter(p => techAllowed(p.tech)).length >= MAX_PRACTICES;
 function savePractice(p) {
-    if (!p || settings.practices.length >= MAX_PRACTICES || settings.practices.some(q => samePractice(q, p))) return;
+    if (!p || practicesFull() || settings.practices.some(q => samePractice(q, p))) return;
     settings.practices.push(JSON.parse(JSON.stringify(p)));
     saveSettings();
     renderPractices();
@@ -457,7 +406,6 @@ $('btn-tech-start').addEventListener('click', () => {
     start();
 });
 
-const FAST_CYCLE = 4;   // seconds: shorter than this is more than 15 breaths a minute
 function renderCustom() {
     const p = settings.custom.pattern;
     const grid = $('stepper-grid');
@@ -470,7 +418,7 @@ function renderCustom() {
         const row = stepperInline(p[i] > 0 ? `${fmtNum(p[i])}<small>${t('unit.s')}</small>` : t('off'), delta => {
             const next = p.slice();
             next[i] = Math.min(20, Math.max(min, next[i] + delta * 0.5));
-            setCustom(next);
+            if (delta > 0 || Programs.slowEnough(next) === next) setCustom(next);
         });
         row.className = 'stepper-row';
         box.appendChild(row);
@@ -478,12 +426,12 @@ function renderCustom() {
     });
 
     const cycle = p.reduce((a, b) => a + b, 0);
-    $('bpm-hint').textContent = t('bpmHint', { c: fmtNum(cycle), n: fmtNum(60 / cycle) });
+    $('bpm-hint').textContent = t(cycle > Programs.FASTEST_CYCLE ? 'bpmHint' : 'bpmHint.fastest', { c: fmtNum(cycle), n: fmtNum(60 / cycle) });
 
-    // a word of care for long holds and for very fast breathing, only when the pattern has them
-    const warn = [p[1] > 0 || p[3] > 0 ? t('caution.holds') : '', cycle < FAST_CYCLE ? t('caution.fast') : ''].filter(Boolean);
-    $('custom-caution').hidden = !warn.length;
-    $('custom-caution').textContent = warn.join(' ');
+    // a word of care, only when the pattern holds the breath
+    const holds = p[1] > 0 || p[3] > 0;
+    $('custom-caution').hidden = !holds;
+    $('custom-caution').textContent = holds ? t('caution.holds') : '';
 
     const chips = $('quick-patterns');
     chips.innerHTML = '';

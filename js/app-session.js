@@ -14,7 +14,7 @@ const session = {
     prep: 0,
     step: null,
     breaths: 0,
-    holds: [],          // Wim Hof hold times
+    holds: [],          // how long each open hold lasted
     limit: null,        // minutes for this session only (the first-visit practice); null = the saved length
     tech: null,         // what this session is, noted when it starts: the choice on the screen may change before it is logged
     detail: null,
@@ -24,7 +24,7 @@ const session = {
     rafId: 0
 };
 
-// Wim Hof's wait on empty lungs: when it began and (once the person taps) ended, so the wave
+// A hold on empty lungs that lasts until a tap (a step with `open`; only the personal version, my/, has one): when it began and (once the person taps) ended, so the wave
 // view can show gentle swells instead of a flat line, and the dot can glide back to the next step.
 let holdSpan = null;   // { start, end (Infinity while waiting), tapLevel }
 let dotBlend = null;   // { from: [x, y], at: clock } after a tap, the dot eases to where the breath in begins
@@ -106,7 +106,7 @@ const SWELL_SECONDS = 3.6;     // length of one gentle swell in the wave view wh
 const SWELL_SIZE = 0.07;       // how high the swells rise (1 = a full breath)
 const PREVIEW_AHEAD = 3.5;     // seconds ahead of the dot where the wave shows the breath in to come
 
-// true while a Wim Hof wait is running (the hold on empty lungs, before the tap)
+// true while such a wait is running (the hold on empty lungs, before the tap)
 const openHoldActive = step => !!(step && step.open && !isFinite(step.secs) && session.step === step);
 
 // An open-ended hold has no known end, so the dot glides along the edge at an even pace and
@@ -133,7 +133,7 @@ function waveLevel(tt) {
 }
 
 function waveWindow() {
-    if (program.list) return 11;   // Wim Hof
+    if (program.list) return 11;
     return Math.min(30, Math.max(9, Programs.cycleSeconds(program) * 1.6));
 }
 
@@ -141,9 +141,7 @@ function drawIdle() {
     session.trail = [];
     updateAirway(null);
     phaseLabel.textContent = t('ready');
-    phaseCount.textContent = program.list
-        ? t('wimhofIdle', { rounds: settings.wimhof.rounds, breaths: settings.wimhof.breaths })
-        : patternSummary();
+    phaseCount.textContent = program.idleText ? program.idleText() : patternSummary();
     sessionMeta.innerHTML = '&nbsp;';
     nextBtn.hidden = true;
     render();
@@ -348,7 +346,7 @@ function tick(now) {
         updateAirway(null);
         phaseLabel.textContent = t('getReady');
         phaseCount.textContent = Math.max(1, Math.ceil(session.prep));
-        sessionMeta.textContent = program.list ? t('sitOrLie') : '\u00a0';
+        sessionMeta.textContent = program.readyText ? program.readyText() : '\u00a0';
         render();
         if (session.prep <= 0) session.state = 'running';
     }
@@ -377,7 +375,7 @@ function tick(now) {
     session.rafId = requestAnimationFrame(tick);
 }
 
-// Ends a Wim Hof breath hold.
+// Ends a hold that lasts until a tap.
 function endOpenHold() {
     const s = session.step;
     if (!s || !s.open || session.state !== 'running') return;

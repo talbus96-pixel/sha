@@ -1,6 +1,6 @@
 // Lets the app open without internet once it has been visited, and makes it installable.
 // When you change any app file, bump CACHE_VERSION so phones pick up the new version.
-const CACHE_VERSION = 'breathe-v64';
+const CACHE_VERSION = 'breathe-v65';
 const APP_FILES = [
     './',
     './index.html',
@@ -10,7 +10,6 @@ const APP_FILES = [
     './js/programs.js',
     './js/visual.js',
     './js/figure.js',
-    './js/access.js',
     './js/reminders.js',
     './js/stats.js',
     './js/research.js',
@@ -18,6 +17,7 @@ const APP_FILES = [
     './js/tour.js',
     './js/quotes.js',
     './js/notice.js',
+    './js/notes.js',
     './js/dialogs.js',
     './js/app-settings.js',
     './js/app-session.js',
@@ -39,9 +39,25 @@ const APP_FILES = [
     './sounds/night.mp3',
     './sounds/wind.mp3'
 ];
+// The personal version (my.html). Only a phone that has opened it keeps it: my/my.js asks for that,
+// and from then on every new version of the app brings it along.
+const MY_FILES = [
+    './my.html',
+    './my/texts.js',
+    './my/access.js',
+    './my/technique.js',
+    './my/page.js',
+    './my/my.js',
+    './my/my.css',
+    './manifest-my.webmanifest'
+];
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(APP_FILES)));
+    event.waitUntil((async () => {
+        const keepsMine = !!await caches.match('./my.html');
+        const cache = await caches.open(CACHE_VERSION);
+        await cache.addAll(keepsMine ? [...APP_FILES, ...MY_FILES] : APP_FILES);
+    })());
     self.skipWaiting();
 });
 
@@ -52,6 +68,10 @@ self.addEventListener('activate', (event) => {
         ))
     );
     self.clients.claim();
+});
+
+self.addEventListener('message', (event) => {
+    if (event.data === 'keep-my') event.waitUntil(caches.open(CACHE_VERSION).then(cache => cache.addAll(MY_FILES)));
 });
 
 // Network first, so updates show up right away when online; fall back to the cache when offline.

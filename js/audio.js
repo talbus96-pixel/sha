@@ -347,7 +347,7 @@ const Sound = (() => {
 
     // Notes for each kind of step. Every instrument follows the same rule:
     //   out (lowest of the three)  <  hold (in between)  <  in  <  top (the extra sip, higher still)
-    // and 'retain' (Wim Hof's hold on empty lungs) is the deepest note of all. The hold is a soft,
+    // and 'retain' (a hold on empty lungs that lasts until a tap) is the deepest note of all. The hold is a soft,
     // short note that sits between the breath out and the breath in. All of an instrument's notes
     // come from one family of notes that sound good together, so they never clash while one is
     // still ringing under the next.
@@ -355,7 +355,7 @@ const Sound = (() => {
     const BOWL_NOTES = { in: 293.66, top: 392, hold: 246.94, out: 220, retain: 146.83 }; // D4 G4 B3 A3 D3
     const CHIME_NOTES = { in: 659.25, top: 880, hold: 554.37, out: 440, retain: 329.63 }; // E5 A5 C#5 A4 E4
 
-    // Wim Hof's quick breaths: a soft, warm note on every breath out, which the person can switch
+    // Quick breaths ('powerIn', 'powerOut'): a soft, warm note on every breath out, which the person can switch
     // off (the button on the main screen). It is A3, two octaves below the breath in's light tick
     // (A5), so the two always sound good together and the breath out is clearly the lower one.
     // A short note that starts with a hit and rings into the hall reverb sounds like a "boom", so
@@ -405,7 +405,7 @@ const Sound = (() => {
             if (lowExhale) lowTick(seconds);
             return;
         }
-        // Steps with no known length (Wim Hof's open breath hold) and the quick power breaths always sound naturally.
+        // Steps with no known length (a hold that lasts until a tap) and the quick power breaths always sound naturally.
         const timed = kind !== 'powerIn' && kind !== 'powerOut' && kind !== 'retain' && Number.isFinite(seconds) && seconds >= 1;
         const fit = ring === 'breath' && timed ? seconds : 0;
         if (ring === 'breath') gateForStep(fit);
@@ -435,7 +435,7 @@ const Sound = (() => {
             case 'holdOut': strike(notes.hold, isBowl ? 0.3 : 0.45, 0.45); break;
             case 'out': strike(notes.out, 1, 1); break;
             case 'retain': strike(notes.retain, 0.9, 1.3); break;
-            // quick Wim Hof breaths: only a soft tick, a full bell every 2 seconds would be too much
+            // quick breaths: only a soft tick, a full bell every 2 seconds would be too much
             case 'powerIn': chime(CHIME_NOTES.top, 0.16); break;
         }
     }

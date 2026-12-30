@@ -4,7 +4,7 @@
 // ---------- sheets ----------
 
 let currentSheet = null;
-// a card in the middle of the screen: "Well done", the welcome, the safety question or the invitation to the questionnaire
+// a card in the middle of the screen: "Well done", the welcome, or the invitation to the questionnaire
 const cardOpen = () => !!document.querySelector('.complete:not([hidden])');
 
 // fold: for the menu, which section to open (none = all closed)
@@ -18,7 +18,6 @@ function openSheet(id, fold) {
     currentSheet.querySelector('.sheet-body').scrollTop = 0;
     showUI();
     if (id === 'sheet-settings') {
-        accessNote = '';
         renderMenu();
         openFold(fold || null);
     }
@@ -58,7 +57,7 @@ function openLearn(id = null, fromTech = null) {
 }
 function renderLearn() {
     Research.render($('research-body'), learnTrail[learnTrail.length - 1], {
-        allowed: techAllowed,   // the Wim Hof article shows only to those who see the technique
+        allowed: id => !T[id] || techAllowed(id),   // a technique's article shows only to those who see the technique
         go: id => {
             learnTrail = id ? [...learnTrail, id] : [null];
             renderLearn();
@@ -68,8 +67,7 @@ function renderLearn() {
         tryIt: id => {
             breathingTab = 'techniques';
             openBreathing();
-            if (id === 'wimhof') { if (!settings.wimhofCheck.blocked) openWimhof(); }
-            else showTechnique(id);
+            enterTechnique(id);
             learnReturn = id;
         }
     });
@@ -87,8 +85,7 @@ function focusTitle(title) {
 }
 const focusLearn = () => focusTitle($('research-body').querySelector('.learn-title') || $('research-title'));
 $('btn-open-research').addEventListener('click', () => openLearn());
-// temporary, see notes.html: the menu card and the top-bar button both open the notebook
-['btn-open-notes', 'btn-notes'].forEach(id => $(id).addEventListener('click', () => { location.href = 'notes.html'; }));
+['btn-open-notes', 'btn-notes'].forEach(id => $(id).addEventListener('click', () => openNotes()));
 $('btn-research-back').addEventListener('click', () => {
     learnTrail.pop();
     if (learnTrail.length) { renderLearn(); focusLearn(); }
@@ -109,7 +106,7 @@ function renderMenu() {
     renderSettingsSheet();
     renderSoundsSheet();
     renderReminders();
-    renderAccess();
+    document.dispatchEvent(new Event('sha:menu'));   // the personal version (my/) listens
 }
 
 function previewAmbience() {
@@ -243,12 +240,12 @@ document.querySelectorAll('.sheet').forEach(sheet => {
 document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {
         if (Notice.isOpen()) Notice.close();
+        else if (Notes.isOpen()) Notes.back();
         else if (!$('welcome').hidden) $('welcome').hidden = true;
-        else if (!$('safety').hidden) closeSafety();
         else if (!$('survey-ask').hidden) $('survey-ask').hidden = true;
         else closeSheet();
     }
-    if (e.code === 'Space' && !currentSheet && !cardOpen() && !Notice.isOpen()) {
+    if (e.code === 'Space' && !currentSheet && !cardOpen() && !Notice.isOpen() && !Notes.isOpen()) {
         e.preventDefault();
         if (session.step && session.step.open) endOpenHold();
         else playBtn.click();

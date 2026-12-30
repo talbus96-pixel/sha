@@ -1,4 +1,4 @@
-// The app, part 6 of 6, loaded last: the first-visit welcome, "Notice your surroundings", the guided tour,
+// The app, part 6 of 6, loaded last: the first-visit welcome, "Notice your surroundings", the notebook, the guided tour,
 // the invitation to the questionnaire, and starting everything up (including offline support). Parts 1-5 are the app-*.js files.
 
 // ---------- first visit, and a way out of breath focus ----------
@@ -67,6 +67,15 @@ function openNotice() {
 }
 $('btn-notice').addEventListener('click', openNotice);
 
+// The notebook (js/notes.js), from the top bar or the menu. A session waits, as it does for the exercise above.
+function openNotes() {
+    if (sessionActive()) pause();
+    closeSheet();
+    clearTimeout(zenTimer);
+    showUI();
+    Notes.open();
+}
+
 $('btn-tour').addEventListener('click', () => {
     closeSheet();
     pause();
@@ -101,7 +110,6 @@ $('btn-survey-no').addEventListener('click', () => { if (Date.now() - surveyShow
 Sound.setCueStyle(settings.cue);
 Sound.setRing(settings.ring);
 Sound.setCueLevel(settings.cueVolume);
-Sound.setLowExhale(settings.wimhofExhale);
 AMBIENTS.forEach(a => {
     const s = settings.ambient[a.id];
     if (s.on) Sound.setAmbient(a.id, true, s.level);
@@ -114,16 +122,11 @@ updateChip();
 drawIdle();
 
 // First time here: a short welcome with one instruction and a one-minute practice. The tour is one tap away.
-// Someone arriving with a personal invitation goes straight to it instead.
-const cameWithLink = !!Access.parse(location.hash);
+let welcomeTimer = null;
 if (firstVisit) {
     saveSettings();
-    if (!cameWithLink) setTimeout(showWelcome, 700);
+    welcomeTimer = setTimeout(showWelcome, 700);
 }
-Access.init().then(() => {
-    if (!openAccessLink()) renderAccess();
-});
-window.addEventListener('hashchange', openAccessLink);
 
 // Offline / installable app support (only works when served from a web address, not a file)
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -131,7 +134,7 @@ if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     // going on: not mid-session, with no panel, tour or "Well done" card open.
     const hadVersion = !!navigator.serviceWorker.controller;
     let updateReady = false, reloaded = false;
-    const idle = () => session.state === 'idle' && !currentSheet && !cardOpen() && !Notice.isOpen() && !document.querySelector('.tour:not([hidden])');
+    const idle = () => session.state === 'idle' && !currentSheet && !cardOpen() && !Notice.isOpen() && !Notes.isOpen() && !document.querySelector('.tour:not([hidden])');
     const reloadIfIdle = () => {
         if (updateReady && !reloaded && idle()) {
             reloaded = true;

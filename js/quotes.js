@@ -7,10 +7,10 @@
 // Each entry is { he|en|ru: [quote, short source shown under it] }. The full references are in
 // those documents; the app shows only a short source line.
 //
-// BEFORE A PUBLIC / COMMERCIAL RELEASE: check copyright. Some quotes come from modern works and
-// modern translations (Thich Nhat Hanh, Viktor Frankl, Carl Rogers, Jon Kabat-Zinn, and several
-// published English and Russian translations). Short quotes are usually fine, but this must be
-// checked before the app is offered to the general public. (Also noted in docs/ROADMAP.md.)
+// Copyright (checked before the app was offered to the public, see docs/REVIEW.md, part 7): the five quotes by
+// modern authors were replaced (27, 28, 30, 43 and 45) by older ones that are free to use. For those five the English of
+// 28, 43 and 45 is from old published translations (George Long; T. W. Higginson, 1890), 30 is Whitman's own, and the
+// rest is our own wording from the original. Don't add quotes by authors who died less than 70 years ago.
 const Quotes = (() => {
     const LIST = [
         { // 01
@@ -118,21 +118,21 @@ const Quotes = (() => {
             en: ["Breathing in long, he discerns, 'I am breathing in long'; or breathing out long, he discerns, 'I am breathing out long.'", "Anapanasati Sutta, Majjhima Nikaya 118"],
             ru: ["Делая долгий вдох, он осознаёт: «Я делаю долгий вдох»; делая долгий выдох, он осознаёт: «Я делаю долгий выдох».", "Анапанасати-сутта, Маджхима-никая 118"] },
         { // 27
-            he: ["שואף, אני מרגיע את גופי. נושף, אני מחייך.", "תיק נהאט האן, Peace Is Every Step"],
-            en: ["Breathing in, I calm my body. Breathing out, I smile.", "Thich Nhat Hanh, Peace Is Every Step"],
-            ru: ["Вдыхая, я успокаиваю свое тело. Выдыхая, я улыбаюсь.", "Тит Нат Хан, Peace Is Every Step"] },
+            he: ["בנשימה שני חסדים: לשאוף את האוויר, ולהיפרד ממנו.", "גתה, הדיואן המערבי־מזרחי"],
+            en: ["There are two graces in breathing: drawing in the air, and letting it go.", "Goethe, West-Eastern Divan"],
+            ru: ["В дыхании две благодати: вдохнуть воздух и отпустить его.", "Гёте, «Западно-восточный диван»"] },
         { // 28
-            he: ["רגשות באים והולכים כמו עננים בשמיים נושבי רוח. הנשימה המודעת היא העוגן שלי.", "תיק נהאט האן, Gatha for Observing Feelings"],
-            en: ["Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.", "Thich Nhat Hanh, Gatha for Observing Feelings"],
-            ru: ["Чувства приходят и уходят, как облака в ветреном небе. Осознанное дыхание — мой якорь.", "Тит Нат Хан, Gatha for Observing Feelings"] },
+            he: ["היה כמו צוק שהגלים מתנפצים עליו שוב ושוב: הוא עומד יציב, והמים הסוערים סביבו נרגעים.", "מרקוס אורליוס, הגיגים 4.49"],
+            en: ["Be like the promontory against which the waves continually break, but it stands firm and tames the fury of the water around it.", "Marcus Aurelius, Meditations 4.49"],
+            ru: ["Будь как утёс, о который непрестанно бьются волны: он стоит, и вокруг него стихает бурлящая вода.", "Марк Аврелий, «Наедине с собой» 4.49"] },
         { // 29
             he: ["גם אם אדם ינצח אלף פעמים אלף אנשים בקרב, מי שמנצח את עצמו הוא הגדול שבמנצחים.", "דהמפדה 103"],
             en: ["If one man conquer in battle a thousand times thousand men, and if another conquer himself, he is the greatest of conquerors.", "Dhammapada 103"],
             ru: ["Даже если один человек тысячу раз победит в битве тысячу людей, величайший победитель — тот, кто победил самого себя.", "Дхаммапада 103"] },
         { // 30
-            he: ["הנשימה היא הגשר המחבר את החיים אל התודעה, המאחד את הגוף עם המחשבות.", "תיק נהאט האן, The Miracle of Mindfulness"],
-            en: ["Breath is the bridge which connects life to consciousness, which unites your body to your thoughts.", "Thich Nhat Hanh, The Miracle of Mindfulness"],
-            ru: ["Дыхание — это мост, соединяющий жизнь и сознание, объединяющий тело и мысль.", "Тит Нат Хан, «Чудо осознанности»"] },
+            he: ["הנשיפה והשאיפה שלי, פעימות ליבי, הדם והאוויר העוברים בריאותיי.", "וולט ויטמן, שירת עצמי 2"],
+            en: ["My respiration and inspiration, the beating of my heart, the passing of blood and air through my lungs.", "Walt Whitman, Song of Myself 2"],
+            ru: ["Мой выдох и вдох, биение моего сердца, кровь и воздух, проходящие через мои лёгкие.", "Уолт Уитмен, «Песня о себе» 2"] },
         { // 31
             he: ["כשהנשימה נעה, התודעה נעה; כשהנשימה שוקטת, התודעה שוקטת.", "האטה יוגה פרדיפיקה 2.2"],
             en: ["When the breath moves, the mind moves; when the breath becomes still, the mind becomes still.", "Hatha Yoga Pradipika 2.2"],
@@ -182,17 +182,17 @@ const Quotes = (() => {
             en: ["Life is long, if you know how to use it.", "Seneca, On the Shortness of Life 2.1"],
             ru: ["Жизнь длинна, если знаешь, на что ее употребить.", "Сенека, «О скоротечности жизни» 2.1"] },
         { // 43
-            he: ["אפשר לקחת מהאדם הכול, חוץ מדבר אחד: החירות האנושית האחרונה – לבחור את עמדתו בכל מערכת נסיבות נתונה, לבחור את דרכו שלו.", "ויקטור פראנקל, האדם מחפש משמעות"],
-            en: ["A person may be deprived of everything except one thing: the final human freedom to choose their attitude in whatever circumstances they face, and to choose their own path.", "Viktor Frankl, Man’s Search for Meaning"],
-            ru: ["У человека можно отнять все, кроме одного: последней свободы человека — выбирать собственное отношение к любым обстоятельствам, выбирать собственный путь.", "Виктор Франкл, «Человек в поисках смысла»"] },
+            he: ["לא הדברים עצמם מטרידים את האנשים, אלא הדעות שלהם על הדברים.", "אפיקטטוס, אנכירידיון 5"],
+            en: ["Men are disturbed not by things, but by the views which they take of things.", "Epictetus, Enchiridion 5"],
+            ru: ["Людей тревожат не сами вещи, а их мнения о вещах.", "Эпиктет, «Энхиридион» 5"] },
         { // 44
             he: ["מי שיש לו \"למה\" לחיות, יכול לשאת כמעט כל \"איך\".", "פרידריך ניטשה, דמדומי האלילים"],
             en: ["He who has a why to live for can bear almost any how.", "Friedrich Nietzsche, Twilight of the Idols"],
             ru: ["У кого есть «зачем» жить, тот может вынести почти любое «как».", "Фридрих Ницше, «Сумерки идолов»"] },
         { // 45
-            he: ["הפרדוקס המוזר הוא שכאשר אני מקבל את עצמי כפי שאני, אז אני משתנה.", "קרל רוג׳רס, On Becoming a Person"],
-            en: ["The curious paradox is that when I accept myself as I am, then I change.", "Carl Rogers, On Becoming a Person"],
-            ru: ["Любопытный парадокс — когда я принимаю себя таким, каков я есть, я изменяюсь.", "Карл Роджерс, «О становлении личностью»"] },
+            he: ["אל תבקש שהדברים יקרו כרצונך. רצה שיקרו כפי שהם קורים, וחייך יזרמו בנחת.", "אפיקטטוס, אנכירידיון 8"],
+            en: ["Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.", "Epictetus, Enchiridion 8"],
+            ru: ["Не требуй, чтобы всё происходило так, как ты хочешь. Желай, чтобы всё происходило так, как происходит, и жизнь твоя потечёт спокойно.", "Эпиктет, «Энхиридион» 8"] },
         { // 46
             he: ["אי אפשר לעצור את הגלים, אבל אפשר ללמוד לגלוש עליהם.", "מצוטט אצל ג׳ון קבט־זין"],
             en: ["You can't stop the waves, but you can learn to surf.", "Quoted by Jon Kabat-Zinn"],

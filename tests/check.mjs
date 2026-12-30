@@ -11,6 +11,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
+import { personalPage } from '../tools/make-personal.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = f => readFileSync(path.join(ROOT, f), 'utf8');
@@ -58,7 +59,7 @@ check('every file index.html loads is in the offline list', () => {
 
 // ---------- the code itself ----------
 
-const jsFiles = ['service-worker.js', ...readdirJs('js')];
+const jsFiles = ['service-worker.js', ...readdirJs('js'), ...readdirJs('my')];
 function readdirJs(dir) {
     return execFileSync('ls', [path.join(ROOT, dir)], { encoding: 'utf8' })
         .split('\n').filter(f => f.endsWith('.js')).map(f => `${dir}/${f}`);
@@ -82,7 +83,7 @@ const BROWSER_NAMES = ['stop', 'close', 'open', 'print', 'focus', 'blur', 'find'
     'location', 'navigator', 'document', 'window', 'scroll', 'scrollTo', 'scrollBy', 'postMessage', 'fetch', 'external'];
 check('no name is declared twice across the scripts, or clashes with the browser', () => {
     const p = [], seen = {};
-    for (const f of readdirJs('js')) {
+    for (const f of [...readdirJs('js'), ...readdirJs('my')]) {
         for (const m of read(f).matchAll(/^(?:const|let|var|(?:async\s+)?function\*?)\s+([\w$]+)/gm)) {
             const n = m[1];
             if (seen[n]) p.push(`'${n}' is declared in both ${seen[n]} and ${f}`);
@@ -97,6 +98,25 @@ check('index.html loads every script in js/', () => {
     const html = read('index.html');
     return readdirJs('js').filter(f => !html.includes(`src="${f}"`)).map(f => `${f} exists but index.html doesn't load it`);
 });
+
+// ---------- two versions: the public one (index.html) and the personal one (my.html, my/) ----------
+
+const myFiles = [...(sw.match(/MY_FILES\s*=\s*\[([\s\S]*?)\]/) || [, ''])[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+
+check('my.html is up to date with index.html', () =>
+    read('my.html') === personalPage() ? [] : ['run: node tools/make-personal.mjs (never edit my.html by hand)']);
+
+check('everything the personal version adds exists and is in its offline list', () => {
+    const p = myFiles.filter(f => !existsSync(path.join(ROOT, f))).map(f => `${f} is listed but missing`);
+    const refs = [...read('my.html').matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => './' + m[1]);
+    refs.filter(f => !appFiles.includes(f) && !myFiles.includes(f)).forEach(f => p.push(`${f} is used by my.html but not in MY_FILES`));
+    readdirJs('my').filter(f => !refs.includes('./' + f)).forEach(f => p.push(`${f} exists but my.html doesn't load it`));
+    return p;
+});
+
+check('the public version has no trace of the Wim Hof method', () =>
+    ['index.html', 'css/style.css', 'manifest-sha.webmanifest', 'service-worker.js', ...readdirJs('js')]
+        .filter(f => /wim[\s-]*hof|וים הוף|Вим[а-я]* Хоф/i.test(read(f))).map(f => `${f} mentions it: it belongs in my/`));
 
 // ---------- the gentle technique stays gentle ----------
 
@@ -140,12 +160,21 @@ check('4-7-8 is a short exercise: it stops by itself after a few rounds (never m
     return p;
 });
 
+check('"My own rhythm" is never faster than 15 breaths a minute, whatever was saved', () => {
+    const sandbox = { I18n: { t: k => k, has: () => false } };
+    vm.createContext(sandbox);
+    vm.runInContext(read('js/programs.js') + ';globalThis.P = Programs;', sandbox);
+    const P = sandbox.P;
+    return [[1, 0, 1, 0], [1, 0, 2.5, 0], [1, 1, 1, 0], [2, 0, 2, 0], [4, 0, 6, 0]]
+        .filter(pattern => P.cycleSeconds(P.build({ technique: 'custom', custom: { pattern } })) < 4).map(p => p.join('-') + ' is too fast');
+});
+
 check('every technique that holds the breath has a word of caution, in every language', () => {
-    const src = read('js/programs.js') + ';globalThis.P = Programs;';
+    const src = read('js/programs.js') + ';globalThis.Research = { add() {} };' + read('my/technique.js') + ';globalThis.P = Programs;';
     const sandbox = { I18n: { t: k => k, has: () => false } };
     vm.createContext(sandbox);
     vm.runInContext(src, sandbox);
-    const P = sandbox.P, strings = loadStrings(), p = [];
+    const P = sandbox.P, strings = loadStrings({ mine: true }), p = [];
     const defaults = { sigh: {}, box: { count: 4 }, nostril: { seconds: 4 }, wake: {}, wimhof: { breaths: 30, rounds: 3 }, coherent: { seconds: 5 }, windDown: {} };
     for (const id of Object.keys(P.TECHNIQUES)) {
         const prog = P.build({ ...defaults, technique: id });
@@ -156,7 +185,7 @@ check('every technique that holds the breath has a word of caution, in every lan
 });
 
 check('the owner\'s private key is not in the app', () =>
-    ['index.html', 'service-worker.js', ...readdirJs('js')].filter(f => /#owner=[\w-]{20,}|\bd:\s*'[\w-]{40,}'/.test(read(f)))
+    ['index.html', 'my.html', 'service-worker.js', ...readdirJs('js'), ...readdirJs('my')].filter(f => /#owner=[\w-]{20,}|\bd:\s*'[\w-]{40,}'/.test(read(f)))
         .map(f => `${f} seems to contain the owner's private key: remove it and make a new pair of keys`));
 
 // ---------- light and dark ----------
@@ -178,21 +207,23 @@ check('every theme has its colours, and the dark ones are marked dark both in st
 
 // ---------- translations ----------
 
-function loadStrings() {
+// The texts of the public version, or with { mine: true } those of the personal one.
+function loadStrings({ mine = false } = {}) {
     // Run i18n.js in a sandbox and pull out its STRINGS table.
     const src = read('js/i18n.js').replace('const STRINGS = {', 'const STRINGS = globalThis.__STRINGS = {');
     const sandbox = { navigator: { languages: ['en'] }, document: {} };
     vm.createContext(sandbox);
-    vm.runInContext(src, sandbox);
+    vm.runInContext(src + (mine ? read('my/texts.js') : ''), sandbox);
     return sandbox.__STRINGS;
 }
-const STRINGS = loadStrings();
+const STRINGS = loadStrings(), MY_STRINGS = loadStrings({ mine: true });
 const langs = Object.keys(STRINGS);
 
 check('Hebrew and Russian have every English text', () => {
     const p = [];
     for (const l of langs.filter(l => l !== 'en')) {
-        for (const k of Object.keys(STRINGS.en)) if (!(k in STRINGS[l])) p.push(`'${k}' missing in ${l}`);
+        for (const k of Object.keys(MY_STRINGS.en)) if (!(k in MY_STRINGS[l])) p.push(`'${k}' missing in ${l}`);
+        if (STRINGS[l]['notes.questions'].length !== STRINGS.en['notes.questions'].length) p.push(`'notes.questions' has a different number of questions in ${l}`);
     }
     return p;
 });
@@ -200,16 +231,17 @@ check('Hebrew and Russian have every English text', () => {
 check('no text exists only in Hebrew or Russian (a likely typo in the key)', () => {
     const p = [];
     for (const l of langs.filter(l => l !== 'en')) {
-        for (const k of Object.keys(STRINGS[l])) if (!(k in STRINGS.en)) p.push(`'${k}' in ${l} but not in English`);
+        for (const k of Object.keys(MY_STRINGS[l])) if (!(k in MY_STRINGS.en)) p.push(`'${k}' in ${l} but not in English`);
     }
     return p;
 });
 
 check('every text the page asks for (data-i18n) exists', () => {
     const p = [];
-    for (const f of ['index.html']) {
+    for (const f of ['index.html', 'my/page.js']) {
+        const texts = f.startsWith('my') ? MY_STRINGS : STRINGS;
         for (const m of read(f).matchAll(/data-i18n(?:-html|-aria)?="([^"]+)"/g)) {
-            if (!(m[1] in STRINGS.en)) p.push(`${f}: '${m[1]}'`);
+            if (!(m[1] in texts.en)) p.push(`${f}: '${m[1]}'`);
         }
     }
     return [...new Set(p)];
@@ -217,10 +249,11 @@ check('every text the page asks for (data-i18n) exists', () => {
 
 check('every text the code asks for with t(\'…\') exists', () => {
     const p = [];
-    for (const f of readdirJs('js').filter(f => f !== 'js/i18n.js')) {
+    for (const f of [...readdirJs('js').filter(f => f !== 'js/i18n.js'), ...readdirJs('my')]) {
+        const texts = f.startsWith('my') ? MY_STRINGS : STRINGS;
         for (const m of read(f).matchAll(/\bt\('([a-zA-Z0-9_.-]+)'/g)) {
             // keys ending in '.' are built from pieces, like t('amb.' + id): skip those
-            if (!m[1].endsWith('.') && !(m[1] in STRINGS.en)) p.push(`${f}: '${m[1]}'`);
+            if (!m[1].endsWith('.') && !(m[1] in texts.en)) p.push(`${f}: '${m[1]}'`);
         }
     }
     return [...new Set(p)];
@@ -245,7 +278,7 @@ check('the tour and the questionnaire have all their texts', () => {
 check('Learn: every article is complete in every language, and its links and sources exist', () => {
     const sandbox = { I18n: { t: k => k, has: () => false } };
     vm.createContext(sandbox);
-    vm.runInContext(read('js/programs.js') + read('js/research.js') + ';globalThis.P = Programs; globalThis.R = Research;', sandbox);
+    vm.runInContext(read('js/programs.js') + read('js/research.js') + read('my/technique.js') + ';globalThis.P = Programs; globalThis.R = Research;', sandbox);
     const { ARTICLES, SOURCES } = sandbox.R, p = [], used = new Set();
     for (const [id, a] of Object.entries(ARTICLES)) {
         const tech = a.kind === 'tech';
@@ -278,7 +311,7 @@ if (baseIdx > -1) {
     check(`CACHE_VERSION was bumped (compared with ${base})`, () => {
         const changed = execFileSync('git', ['diff', '--name-only', `${base}...HEAD`], { cwd: ROOT, encoding: 'utf8' })
             .split('\n').filter(Boolean);
-        const appChanged = changed.filter(f => appFiles.includes('./' + f) && f !== 'service-worker.js');
+        const appChanged = changed.filter(f => [...appFiles, ...myFiles].includes('./' + f) && f !== 'service-worker.js');
         if (!appChanged.length) return [];
         const oldSw = execFileSync('git', ['show', `${base}:service-worker.js`], { cwd: ROOT, encoding: 'utf8' });
         const oldVersion = (oldSw.match(/CACHE_VERSION\s*=\s*'([^']+)'/) || [])[1];

@@ -31,13 +31,11 @@ const STORAGE_KEY = 'breathe.settings.v2';
 const reduceMotion = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 const DEFAULTS = {
-    technique: 'sigh',           // sigh | box | nostril | wake | wimhof (approved people only, js/access.js) | coherent | windDown | custom
+    technique: 'sigh',           // sigh | box | nostril | wake | coherent | windDown | custom
     sigh: { pace: 'steady' },
     box: { count: 4 },
     nostril: { seconds: 4 },
     wake: { pace: 'steady' },
-    wimhof: { breaths: 30, rounds: 3, pace: 'medium' },
-    wimhofExhale: true,          // Wim Hof: a low sound on each quick breath out (button on the main screen)
     coherent: { seconds: 5.5 },
     windDown: { pace: 'steady', rounds: 4 },
     custom: { pattern: [4, 0, 6, 0] },   // the "Relax" quick pattern; 4-7-8 has its own technique, which stops after a few rounds
@@ -63,12 +61,13 @@ const DEFAULTS = {
     reminders: { times: ['09:00'], days: 'daily' },  // days: daily | sunthu | weekdays (Mon–Fri)
     lang: I18n.detect(),
     muted: false,
-    wimhofCheck: { ok: 0, blocked: false },  // safety question: times answered "none apply", or locked
     practices: [],                // saved practices (see "My practices" below)
     lastPractice: null,           // the set-up of the most recent session, for "Repeat last practice"
     notice: { sound: 'bowl', ambience: false, mix: null },  // "Notice your surroundings": sound between prompts (bowl | chime | off); ids of its own background sounds (null = never picked: `ambience`, the old switch, decides)
     version: 5
 };
+// a technique added from outside (the personal version, my/) brings its own first settings
+Object.values(T).forEach(tech => Object.assign(DEFAULTS, tech.settings));
 
 // ---------- settings ----------
 
@@ -84,11 +83,14 @@ function validPractice(p) {
     if (!p || typeof p !== 'object' || !CUE_STYLES.includes(p.cue) || !Number.isFinite(p.minutes)) return false;
     if (!p.ambient || typeof p.ambient !== 'object') return false;
     if (p.tech === 'custom') return Array.isArray(p.params) && p.params.length === 4 && p.params.every(Number.isFinite);
-    return !!T[p.tech] && !!p.params && typeof p.params === 'object';
+    // One with a technique this version doesn't have is kept but not shown: the personal version (my.html)
+    // shares these settings, and still needs it. Same for settings it saved that aren't in DEFAULTS.
+    return typeof p.tech === 'string' && !!p.params && typeof p.params === 'object';
 }
-// 4-7-8 went by minutes until it got its rounds: practices saved before that get the usual number
-function withRounds(p) {
+// Practices saved before 4-7-8 got its rounds, or before "My own rhythm" got its fastest pace
+function upToDate(p) {
     if (p.tech === 'windDown') p.params.rounds = Programs.roundsOf(p.tech, p.params);
+    if (p.tech === 'custom') p.params = Programs.slowEnough(p.params);
     return p;
 }
 
@@ -99,7 +101,9 @@ function loadSettings() {
         if (saved) {
             firstVisit = false;
             const merged = { ...base, ...saved };
-            ['sigh', 'box', 'nostril', 'wake', 'wimhof', 'coherent', 'windDown', 'custom', 'ambient', 'reminders', 'wimhofCheck', 'notice'].forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
+            // groups of settings are filled in one by one, so a new one inside a group gets its default
+            const isGroup = v => !!v && typeof v === 'object' && !Array.isArray(v);
+            Object.keys(base).filter(k => isGroup(base[k])).forEach(k => { merged[k] = { ...base[k], ...saved[k] }; });
             // Day became the default theme in version 3; move people off the old default
             if ((saved.version || 0) < 3 && merged.theme === 'night') merged.theme = 'day';
             // cyclic sighing became the default technique in version 4
@@ -109,12 +113,13 @@ function loadSettings() {
             if (!CUE_STYLES.includes(merged.cue)) merged.cue = base.cue;
             if (!RING_STYLES.includes(merged.ring)) merged.ring = base.ring;
             if (!VISUALS.includes(merged.visual)) merged.visual = base.visual;
-            merged.practices = (Array.isArray(saved.practices) ? saved.practices : []).filter(validPractice).slice(0, MAX_PRACTICES).map(withRounds);
-            merged.lastPractice = validPractice(saved.lastPractice) ? withRounds(saved.lastPractice) : null;
+            merged.practices = (Array.isArray(saved.practices) ? saved.practices : []).filter(validPractice).slice(0, 2 * MAX_PRACTICES).map(upToDate);
+            merged.lastPractice = validPractice(saved.lastPractice) ? upToDate(saved.lastPractice) : null;
             merged.windDown.rounds = Programs.roundsOf('windDown', merged.windDown);
             // Custom used to start as 4-7-8, which would go on for minutes: give the new start to whoever never used it
             const isCustom = p => p && p.tech === 'custom';
             if ((saved.version || 0) < 5 && String(merged.custom.pattern) === '4,7,8,0' && !merged.practices.some(isCustom) && !isCustom(merged.lastPractice)) merged.custom.pattern = base.custom.pattern;
+            merged.custom.pattern = Programs.slowEnough(merged.custom.pattern);
             merged.version = base.version;
             return merged;
         }
@@ -144,7 +149,7 @@ function setSliderFill(input) {
     input.style.setProperty('--fill', pct + '%');
 }
 
-const hasFixedEnd = () => !!program.rounds; // 4-7-8 and Wim Hof end after their rounds; the others repeat until time is up
+const hasFixedEnd = () => !!program.rounds; // 4-7-8 ends after its rounds; the others repeat until time is up
 
 // ---------- elements ----------
 

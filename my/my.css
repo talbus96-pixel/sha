@@ -1,0 +1,50 @@
+/* Styles for the personal version only (my.html), after css/style.css. */
+
+/* Wim Hof's "Out tone" switch sits at the end side: the view buttons make room by moving to the start side */
+.stage.has-tone .view-toggle { left: auto; transform: none; inset-inline-start: 2px; }
+
+/* Wim Hof: switch for the low sound on each breath out, in the bottom corner of the stage (level with the shape/wave switch) */
+.tone-toggle {
+    position: absolute;
+    bottom: 2px;
+    inset-inline-end: 2px;
+    z-index: 2;
+    min-width: 56px;
+    max-width: 76px;
+    text-align: center;
+    padding: 7px 8px 6px;
+    border-radius: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid transparent;
+    font-size: 0.64rem;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+}
+.tone-toggle svg { width: 22px; height: 22px; }
+.tone-toggle[aria-pressed="true"] {
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-color: var(--accent);
+}
+.tone-toggle[aria-pressed="true"] .slash { display: none; }
+
+/* Wim Hof safety check (shown above the open sheet) */
+.safety { z-index: 45; animation-duration: 0.25s; }
+.safety-card { text-align: start; padding: 26px 22px 20px; max-height: 88vh; overflow-y: auto; box-sizing: border-box; }
+.safety-title { font-size: 1.3rem; font-weight: 400; }
+.safety-card p { margin: 12px 0 0; line-height: 1.5; font-size: 0.92rem; }
+.safety-card ul { margin: 10px 0 0; padding-inline-start: 20px; line-height: 1.6; font-size: 0.92rem; }
+.safety-rules { color: var(--muted); }
+.safety-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
+
+/* Personal invitations */
+#access-status:empty { display: none; }
+#access-status { color: var(--text); }
+#access-result { margin-top: 14px; }
+#access-result .primary-btn { display: block; text-align: center; color: var(--on-accent, #fff); text-decoration: none; margin-bottom: 10px; }
+#access-approved-list { list-style: none; padding: 0; word-break: break-all; }

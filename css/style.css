@@ -276,8 +276,6 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     display: flex;
     gap: 6px;
 }
-/* Wim Hof's "Out tone" switch sits at the end side: the view buttons make room by moving to the start side */
-.stage.has-tone .view-toggle { left: auto; transform: none; inset-inline-start: 2px; }
 .view-toggle button {
     height: 34px;
     min-width: 40px;
@@ -372,36 +370,6 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
     box-shadow: 0 8px 26px var(--glow);
     animation: fade-in 0.4s ease;
 }
-
-/* Wim Hof: switch for the low sound on each breath out, in the bottom corner of the stage (level with the shape/wave switch) */
-.tone-toggle {
-    position: absolute;
-    bottom: 2px;
-    inset-inline-end: 2px;
-    z-index: 2;
-    min-width: 56px;
-    max-width: 76px;
-    text-align: center;
-    padding: 7px 8px 6px;
-    border-radius: 18px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 3px;
-    background: var(--surface);
-    color: var(--muted);
-    border: 1px solid transparent;
-    font-size: 0.64rem;
-    line-height: 1.1;
-    letter-spacing: 0.02em;
-}
-.tone-toggle svg { width: 22px; height: 22px; }
-.tone-toggle[aria-pressed="true"] {
-    color: var(--accent);
-    background: var(--accent-soft);
-    border-color: var(--accent);
-}
-.tone-toggle[aria-pressed="true"] .slash { display: none; }
 
 /* ---------- Dock ---------- */
 .dock {
@@ -534,14 +502,6 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 @keyframes sun-set { from { transform: translateY(-12px); } to { transform: translateY(13px); } }
 @keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-/* Wim Hof safety check (shown above the open sheet) */
-.safety { z-index: 45; animation-duration: 0.25s; }
-.safety-card { text-align: start; padding: 26px 22px 20px; max-height: 88vh; overflow-y: auto; box-sizing: border-box; }
-.safety-title { font-size: 1.3rem; font-weight: 400; }
-.safety-card p { margin: 12px 0 0; line-height: 1.5; font-size: 0.92rem; }
-.safety-card ul { margin: 10px 0 0; padding-inline-start: 20px; line-height: 1.6; font-size: 0.92rem; }
-.safety-rules { color: var(--muted); }
-.safety-actions { display: flex; flex-direction: column; gap: 8px; margin-top: 20px; }
 .preset.locked { opacity: 0.5; filter: grayscale(1); }
 .preset.locked .chev { visibility: hidden; }
 .recheck-btn { align-self: flex-start; padding: 4px 2px 8px; font-size: 0.84rem; color: var(--accent); text-decoration: underline; }
@@ -556,6 +516,8 @@ body.zen .fade-ui { opacity: 0; pointer-events: none; }
 /* First-visit welcome */
 .welcome-card { padding: 34px 24px 14px; }
 .welcome-text { margin: 8px 0 26px; line-height: 1.6; font-size: 1rem; }
+.welcome-card .welcome-text { margin-bottom: 14px; }
+.welcome-safe { margin: 0 0 24px; line-height: 1.55; font-size: 0.85rem; color: var(--muted); }
 .welcome-dot { display: block; width: 40px; height: 72px; margin: 10px auto 0; overflow: visible; }
 .welcome-dot line { stroke: var(--accent); stroke-opacity: 0.3; stroke-width: 3; stroke-linecap: round; }
 .welcome-dot circle { fill: var(--ball); filter: drop-shadow(0 0 5px var(--ball)); animation: welcome-breath 8s ease-in-out infinite; }
@@ -1498,8 +1460,69 @@ a.primary-btn { display: block; text-align: center; text-decoration: none; box-s
     font: inherit;
     font-size: 1rem;   /* 16px or more, so an iPhone doesn't zoom in when typing */
 }
-#access-status:empty { display: none; }
-#access-status { color: var(--text); }
-#access-result { margin-top: 14px; }
-#access-result .primary-btn { display: block; text-align: center; color: var(--on-accent, #fff); text-decoration: none; margin-bottom: 10px; }
-#access-approved-list { list-style: none; padding: 0; word-break: break-all; }
+
+/* The notebook: a full, calm screen like "Notice your surroundings" (.notice), but it starts at the top and is read */
+.notes.notes { text-align: start; }
+.notes .notice-close[hidden] { display: none; }
+.notes-stage { flex: 1 0 auto; display: flex; flex-direction: column; width: 100%; max-width: 520px; margin: 0 auto; }
+.notes-stage[hidden] { display: none; }
+.notes-invite { display: flex; flex-direction: column; align-items: center; padding: 34px 6px 30px; text-align: center; }
+.notes-question { min-height: 3.1em; margin: 0 0 18px; font-size: 1.5rem; font-weight: 300; line-height: 1.5; text-wrap: balance; display: flex; align-items: center; }
+.notes-invite .secondary-btn { width: auto; min-width: 200px; padding-inline: 26px; }
+.notes-kinds .menu-link-text small { white-space: normal; }
+.notes-private { display: flex; gap: 9px; margin: 10px 4px 0; font-size: 0.85rem; line-height: 1.55; color: var(--muted); }
+.notes-private svg { flex: none; width: 18px; height: 18px; margin-top: 2px; }
+.notes #notes-topics { margin: 0 0 10px; }
+.notes #notes-topics[hidden] { display: none; }
+.notes-list { display: flex; flex-direction: column; }
+.notes-item { display: grid; grid-template-columns: 1fr auto; gap: 2px 14px; align-items: baseline; padding: 13px 4px; border-bottom: 1px solid var(--faint); border-radius: 0; text-align: start; }
+.notes-item strong, .notes-item span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.notes-item strong { font-weight: 400; }
+.notes-item small { grid-row: 1; grid-column: 2; font-size: 0.78rem; color: var(--muted); }
+.notes-item span { grid-column: 1 / -1; font-size: 0.86rem; color: var(--muted); }
+.notes-item span:empty { display: none; }
+.notes-keep { margin: 14px 4px 10px; }
+.notes-keep p { margin: 0 0 8px; color: var(--muted); }
+.notes-copies { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+/* a page: it takes whatever room there is */
+.notes-burn-line { margin: 4px 6px 12px; font-size: 0.9rem; line-height: 1.5; text-align: center; color: var(--muted); }
+.notes-asked { display: flex; flex-wrap: wrap; gap: 0 18px; margin: 2px 6px 8px; transition: opacity 0.6s; }
+.notes-asked[hidden] { display: none; }
+.notes-asked p { flex: 1 0 100%; margin: 0; font-size: 1.15rem; font-weight: 300; line-height: 1.5; }
+.notes-sheet { position: relative; flex: 1; display: flex; min-height: 190px; }
+.notes-paper { flex: 1; display: flex; flex-direction: column; padding: 14px 18px 10px; border-radius: 6px; background: var(--sheet); box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07); }
+.notes-page-title { width: 100%; padding: 2px 0 8px; border: 0; background: none; color: var(--text); font: inherit; font-size: 1.1rem; font-weight: 500; }
+.notes-text {
+    flex: 1;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    resize: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.08rem;
+    line-height: 32px;
+    /* ruled like a notebook; the lines move with the words */
+    background: repeating-linear-gradient(transparent 0 31px, var(--faint) 31px 32px) local;
+}
+.notes-page-title:focus, .notes-text:focus { outline: none; }
+.notes-text::placeholder { color: var(--muted); opacity: 0.8; }
+.notes-fire { position: absolute; inset: -60px auto auto -60px; pointer-events: none; }   /* 60px: ROOM in js/notes.js */
+.notes-topic-row { display: flex; gap: 8px; margin-top: 10px; }
+.notes-topic-row[hidden] { display: none; }
+.notes-topic-row .text-input { margin: 0; }
+.notes-topic-row select { flex: 0 1 11em; }
+.notes-foot { display: flex; align-items: center; gap: 14px; min-height: 48px; }
+.notes-saved { flex: 1; font-size: 0.82rem; color: var(--muted); text-align: center; }
+#btn-notes-burn-now { flex: none; }
+#btn-notes-burn-now:disabled { opacity: 0.45; }
+.notes.typing .notes-burn-line { display: none; }   /* the keyboard is up: the room goes to the page */
+.notes.typing { padding-bottom: 8px; }
+.notes.burning .notes-foot, .notes.burning #btn-notes-burn-now, .notes.burning .notes-asked, .notes.burning .notes-burn-line, .notes.burning .notes-topic-row { opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.notes-gone { justify-content: center; align-items: center; text-align: center; gap: 22px; animation: fade-in 0.8s ease; }
+.notes-gone p { margin: 0; font-size: 1.25rem; font-weight: 300; line-height: 1.6; }
+.notes-gone .secondary-btn { width: auto; padding-inline: 26px; }
+@media (max-height: 640px) { .notes-invite { padding-block: 14px 18px; } }
+@media (prefers-reduced-motion: reduce) { .notes.burning .notes-paper { opacity: 0; transition: opacity 0.6s; } }
+@media (max-height: 600px) { .welcome-dot { display: none; } }   /* a very short screen: the words and the button come first */
