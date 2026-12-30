@@ -38,7 +38,7 @@ The icon is a sun setting into a calm violet sea, with its ring and a small lave
 ## What you see
 
 The main screen is kept minimal:
-- **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew), the app name in the middle, and a 🔊 **Sounds** button on the other side that opens just the sounds, in a small panel that grows out of the button. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
+- **At the top:** the ☰ **Menu** button on the left (on the right in Hebrew) with a 🌐 **language** button beside it, the app name in the middle, and a 🔊 **Sounds** button on the other side that opens just the sounds, in a small panel that grows out of the button. Below them: what to do now ("Breathe in", "Hold", "Breathe out"…) and the seconds left.
 - **In the middle:** the shape and the moving dot. The side you're on now lights up. Breathing sides are blue, holding sides are lilac. Two small buttons under it switch between the two views: **shape** and **wave**. Behind them, a **soft light** swells as you breathe in and dims as you breathe out (it can be switched off in Options).
 - **Nose or mouth:** under the countdown, a small face in profile with air flowing in or out, and the words "through your nose" or "through your mouth". It only appears where the technique's own instructions say so (for example, Let the stress go: in through the nose, out through the mouth). It can be switched off in Options.
 - **At the bottom:**

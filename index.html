@@ -85,7 +85,10 @@
 
     <div class="app" id="app">
         <header class="topbar fade-ui">
-            <button class="menu-btn" id="btn-settings"><svg><use href="#i-menu"/></svg><span data-i18n="menu.title">Menu</span></button>
+            <div class="top-start">
+                <button class="menu-btn" id="btn-settings"><svg><use href="#i-menu"/></svg><span data-i18n="menu.title">Menu</span></button>
+                <button class="icon-btn" id="btn-lang-top" aria-haspopup="dialog" data-i18n-aria="aria.language" aria-label="Language"><svg><use href="#i-globe"/></svg></button>
+            </div>
             <div class="brand" data-i18n="brand">Sha</div>
             <div class="top-actions">
                 <!-- TEMPORARY: one-tap shortcut to the owner's notebook. Delete with notes.html before the public release. -->
@@ -368,6 +371,12 @@
     <section class="sounds-pop" id="sheet-sounds" role="dialog" aria-modal="true" data-i18n-aria="sounds.title" aria-label="Sounds" hidden>
         <button class="icon-btn sounds-tab" data-close data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-sound" id="mute-icon-tab"/></svg></button>
         <div class="sheet-body" id="sounds-pop-body"></div>
+    </section>
+
+    <!-- Languages, growing out of the globe button in the same way -->
+    <section class="sounds-pop lang-panel" id="sheet-lang" role="dialog" aria-modal="true" data-i18n-aria="aria.language" aria-label="Language" hidden>
+        <button class="icon-btn sounds-tab" data-close data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-globe"/></svg></button>
+        <div class="sheet-body" id="lang-panel-body"></div>
     </section>
 
     <section class="sheet" id="sheet-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
