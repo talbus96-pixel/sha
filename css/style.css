@@ -615,8 +615,26 @@ html[lang="he"] .quote blockquote { font-style: normal; }
 .quote figcaption { margin-top: 8px; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
 .complete-card .quote { margin: 30px 4px; }
 .complete-card .quote blockquote { font-size: 1.1rem; }
-.notice-link { font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); padding: 6px 12px; margin-top: -6px; }
-.notice-link:hover { color: var(--text); }
+/* a real button, but not a second "Start": tinted and outlined, where the play button is filled */
+.notice-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 44px;
+    padding: 8px 18px;
+    margin-top: -6px;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    font-size: 0.9rem;
+    line-height: 1.3;
+    color: var(--text);
+}
+.notice-link svg { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.notice-link:active { background: var(--surface-strong); }
+/* quieter while breathing: only the outline */
+.notice-link.in-session { border-color: var(--faint); background: none; padding-inline: 14px; font-size: 0.8rem; color: var(--muted); }
+.notice-link.in-session svg { display: none; }
 .notice-link .when-session, .notice-link.in-session .when-idle { display: none; }
 .notice-link.in-session .when-session { display: inline; }
 
