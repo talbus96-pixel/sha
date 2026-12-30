@@ -88,7 +88,7 @@ const Stats = (() => {
     }
 
     // How a technique was set up, in the same short form shown elsewhere in the app.
-    // Box: seconds per side. Cyclic sighing / Wim Hof / Coherent / Wind Down: their usual summary.
+    // Box: seconds per side. Cyclic sighing / Coherent / Wind Down: their usual summary.
     // Custom: the quick-pattern name if it matches one, otherwise the stage lengths.
     function formatDetail(id, detail) {
         if (detail === undefined) return '';
@@ -131,7 +131,9 @@ const Stats = (() => {
 
     function techName(id) {
         if (id === 'notice') return t('notice.title');
-        return id === 'custom' ? t('custom') : Programs.text(id, 'name');
+        if (id === 'custom') return t('custom');
+        // the last one: an exercise this version doesn't have (the journal is shared with the personal version)
+        return Programs.text(id, 'name') || t('stats.otherTech');
     }
 
     // Draws the whole screen into `root`.

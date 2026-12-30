@@ -3,8 +3,9 @@
 // There is no server and no sign-up. An invitation is the approved email address, signed with the
 // owner's private key; the app holds only the public key, so it can check an invitation but nobody can
 // make one. The link doesn't contain the address: the person types it, and it must match the signature.
-//   …/sha/#owner=<private key>   the owner's own link. NEVER put it in this repository or share it.
-//   …/sha/#invite=<signature>    an invitation, made in the app by the owner (menu → Personal invitation)
+//   …/sha/my.html#owner=<private key>   the owner's own link. NEVER put it in this repository or share it.
+//   …/sha/my.html#invite=<signature>    an invitation, made in the app by the owner (menu → Personal invitation)
+// All of this is only in the personal version (my.html); the public one has no Wim Hof and no invitations.
 // What this does and doesn't protect: it decides what the app shows. The app's code is public, so
 // a programmer could still read about the technique there. See docs/HOW-IT-WORKS.md.
 const Access = (() => {

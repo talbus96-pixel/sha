@@ -52,7 +52,8 @@ The main screen is kept minimal:
 - **My practices:** the first tab of the Breathing sheet (far left in English, far right in Hebrew), with Techniques in the middle and Custom on the other side. Under Breathing → Techniques, **Repeat last practice** and up to five saved practices (method, pace, length and sounds) start in one tap.
 - **Notice your surroundings:** a short exercise with no breathing to follow, for moments when focusing on the breath doesn't feel right. It's an outlined button with an eye, always under the play button on the main screen (quieter, with no eye, during a session): it reads "Notice your surroundings", and during a session "Prefer not to focus on your breath?" (tapping it then pauses the session first). It fills the whole screen. First come two quick choices, remembered for next time: the sound between prompts (**Bowl**, **Soft bell** or **No sound**) and the **background sounds**, a closed line that says what will play and opens only if you want to change it (this choice is separate from the breathing's). Then four gentle prompts, one at a time; each new one rings the chosen sound and gives a short vibration, so you can look up from the phone. A pause button stops the clock, and tapping outside never closes it by accident (only the ✕ does). At the end: a wisdom quote, **Done**, and **Continue to breathing** (or **Back to breathing** if a session was paused).
 - **Finished screen:** when time is up, the app waits for your last breath out, rings a soft closing bell, and shows your time, number of breaths, and a **wisdom quote** with its source. As the card opens, a small sun sets into the sea, the numbers count up, and the quote fades in.
-- **Wisdom quotes:** 46 hand-picked quotes from Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, the Stoics and modern psychology, in Hebrew, English and Russian (`js/quotes.js`). One is picked completely at random at the end of every practice, breathing or "Notice your surroundings". The checked wording and full sources are in `docs/wisdom-quotes-picks-corrected.docx` and `docs/wisdom-quotes-he-en-ru.docx`. **Before a public release, check copyright** for the quotes from modern works and modern translations (see docs/ROADMAP.md).
+- **Wisdom quotes:** 46 hand-picked quotes from Judaism, Buddhism, Hinduism and yoga, Taoism, Confucius, Islam, the Stoics and a few poets and thinkers, in Hebrew, English and Russian (`js/quotes.js`). One is picked completely at random at the end of every practice, breathing or "Notice your surroundings". The checked wording and full sources are in `docs/wisdom-quotes-picks-corrected.docx` and `docs/wisdom-quotes-he-en-ru.docx`. Five quotes by modern authors were later replaced by older ones that are free to use; see part 7 of docs/REVIEW.md.
+- **Notebook** (the pencil at the top, or ☰ Menu → Notebook): a page to write on, with a question to think about for those who want one. Pages are kept only on the phone. A **page to burn** is never kept: when you’re done, it goes up in flames and is gone. Kept pages can be burned too, and the whole notebook can be saved to a file.
 
 ## Techniques
 
@@ -66,7 +67,7 @@ Tap the technique name at the bottom → **Techniques**. Each technique has an e
 | Wind down for sleep · להירגע לפני השינה · Успокоиться перед сном | 4-7-8 breathing |
 | Clear your head · לנקות את הראש · Прояснить голову | Alternate nostril breathing (nadi shodhana) |
 | Wake up gently · להתעורר בעדינות · Мягко проснуться | Long breath in, short breath out (brahmana breathing) |
-| Fill up with energy · להתמלא באנרגיה · Зарядиться энергией | The Wim Hof method (only for people the owner approved) |
+| Fill up with energy · להתמלא באנרגיה · Зарядиться энергией | The Wim Hof method (personal version only) |
 | My own rhythm · הקצב שלי · Мой ритм (a pattern you set yourself) | Custom |
 
 In the list, each technique shows what it does for you, what you do in a few words (including whether there are breath holds), and its own colour: sky blue for relief, amber for focus, green for balance, violet for sleep, moss for clearing the head, rose for waking up, ember for energy. The colour also marks the technique on the main screen, on its page and in My practices. Its page shows the professional name, one short sentence, and the rest under "How to do it". Techniques with breath holds carry a word of caution, and so does the Custom tab when a pattern has holds or is very fast.
@@ -81,23 +82,32 @@ The table below uses the professional names. **Cyclic sighing** is marked **Reco
 | **4-7-8 breathing** | Breathe in, hold, then breathe out for even longer. A short exercise: it stops by itself after a few rounds, about a minute. The "Well done" card then offers to go on with coherent breathing, which has no holds. | Pace: Gentle, Steady (4-7-8 s) or Deep. Rounds: 2 to 6 (4 to start with) |
 | **Alternate nostril breathing** | In through one nostril, out through the other, then switch. The screen says which nostril each time. No breath holds. | The length of each side |
 | **Long breath in, short breath out** | A breath in twice as long as the breath out, at a steady rhythm. Yoga considers it energising. No holds, at most 10 breaths a minute, never completely full lungs. | Pace: Steady (4 · 2 s) or Slow (6 · 3 s) |
-| **Wim Hof** (only for people the owner approved, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
+| **Wim Hof** (personal version only, see below) | Rounds of quick, deep breaths, then a hold on empty lungs (you tap anywhere on the breathing area, or the **Out of air? Tap to breathe in** button, the moment you need air), then a deep breath in and a 15-second recovery hold. While you wait, the shape view keeps gliding the dot with a soft ring, and the wave view rolls gentle swells and previews the breath in to come. Includes a safety note, and the first 3 times you open it, a short safety question (pregnancy, epilepsy, heart problems, high blood pressure, fainting). Answering that one applies greys Wim Hof out; a small "ask me again" link under it unlocks it later. Your hold times are shown at the end. | Breaths per round, number of rounds, pace |
 
 **Before sleep** there is more than one breath to choose from. In the list, coherent breathing and cyclic sighing carry a small moon and "Also suits bedtime", the page of 4-7-8 links to both, and Learn has an article about it ("Which breath suits bedtime?").
 
-## Who can see Wim Hof
+## Two versions: public and personal
 
-The Wim Hof method is hidden from everyone except the owner and the people the owner approves by email. There are no accounts and no server:
+There are two versions of the app, made from the same files:
+
+| | Address | What it has |
+|---|---|---|
+| **Public** | https://talbus96-pixel.github.io/sha/ | Everything except the Wim Hof method. This is the one to share and to offer in an app store. |
+| **Personal** | https://talbus96-pixel.github.io/sha/my.html | The same app plus the Wim Hof method, for the owner and the people the owner approves by email. |
+
+On the same phone and browser both share the settings, the journal and the notebook. The Wim Hof parts are all in the `my/` folder. `my.html` is made from `index.html` by itself, so the two never drift apart.
+
+In the personal version there are no accounts and no server:
 
 1. **The owner** opens a private owner's link once on each device. It must never be shared or put in this project.
 2. **To approve someone:** ☰ Menu → **Personal invitation** (at the bottom) → type their email address → **Create an invitation** → **Send by email**.
-3. **The person** opens the link and types that email address. The link works only together with that address. If the app is already on their home screen, they paste the link in Menu → Personal invitation there.
+3. **The person** opens the link and types that email address. The link works only together with that address. To keep it, they add that page to their home screen.
 
 This decides what the app *shows*. The code of this project is public, so a programmer could still find the technique in it.
 
 ## Custom patterns
 
-The **Custom** tab lets you set **Breathe in, Hold, Breathe out, Hold** yourself, in half-second steps (holds can be off). A small preview shows the shape your pattern makes. Quick picks: 4‑2‑4‑2 (like box breathing with shorter holds), Relax (4 · 6), Triangle (4 · 4 · 4). (Coherent breathing and the 4-7-8 "Wind Down" pattern are now full techniques of their own — see the table above.)
+The **Custom** tab lets you set **Breathe in, Hold, Breathe out, Hold** yourself, in half-second steps (holds can be off). The fastest it goes is 15 breaths a minute. A small preview shows the shape your pattern makes. Quick picks: 4‑2‑4‑2 (like box breathing with shorter holds), Relax (4 · 6), Triangle (4 · 4 · 4). (Coherent breathing and the 4-7-8 "Wind Down" pattern are now full techniques of their own — see the table above.)
 
 How the shape follows the timings:
 - All four steps equal → **square**
@@ -173,15 +183,16 @@ It can come back later if you miss it.
 | `js/programs.js` | The techniques (texts and settings), custom patterns, the timing of each step, and the shape each pattern makes. |
 | `js/visual.js` | Draws the two views (shape, wave), the soft light behind them, and the small rhythm lines in the technique list. |
 | `js/figure.js` | The person breathing on each technique's page (the belly, and air at the nose or mouth). |
-| `js/access.js` | Personal invitations: who can see the Wim Hof method. |
 | `js/i18n.js` | All the app's text in English, Hebrew and Russian. |
 | `js/survey.js` | The short questionnaire (its texts are in `i18n.js` under `survey.*`). |
 | `js/tour.js` | The short tour of the main screen (its texts are in `i18n.js` under `tour.*`). |
 | `js/notice.js` | The "Notice your surroundings" exercise (its prompts are in `i18n.js` under `notice.*`). |
+| `js/notes.js` | The notebook: its pages, the page to burn and the fire (its texts and questions are in `i18n.js` under `notes.*`). |
 | `js/quotes.js` | The 46 wisdom quotes in three languages, shown at the end of every practice. |
 | `js/dialogs.js` | Moves keyboard and screen-reader focus into a pop-up window when it opens, keeps Tab inside it, and returns focus to the opening button when it closes. |
 | `js/reminders.js` | Builds the calendar reminders (Google Calendar links and the .ics calendar file). |
 | `js/app-settings.js`, `app-session.js`, `app-sheets.js`, `app-breathing.js`, `app-menu.js`, `app.js` | The app itself, in six files by topic (settings; the breathing session; panels; the Breathing panel; the menu; start-up). They load in that order and share their names; see docs/HOW-IT-WORKS.md. |
+| `my.html`, `my/`, `manifest-my.webmanifest` | The personal version: what it adds to the public one (the Wim Hof method and personal invitations). `my.html` is made by `tools/make-personal.mjs`; don't edit it by hand. |
 | `js/audio.js` | All the sound: the bowl, chime, plucked and tone cues, their ring length, and playing the nature recordings. |
 | `sounds/` | The nature recordings. |
 | `design/` | The saved logo options and an icon preview. |

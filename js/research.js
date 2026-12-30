@@ -33,25 +33,11 @@ const Research = (() => {
         bedtime: ['Eide et al., Sleep Medicine Reviews, 2026', doi('10.1016/j.smrv.2026.102284')],
         evening: ['Laborde et al., Journal of Clinical Medicine, 2019', doi('10.3390/jcm8020193')],
         nam: ['Nam et al., Complementary Medicine Research, 2024', doi('10.1159/000539707')],
-        telles: ['Telles et al., International Journal of Yoga, 2023', doi('10.4103/ijoy.ijoy_53_23')],
-        kox: ['Kox et al., PNAS, 2014', doi('10.1073/pnas.1322174111')]
+        telles: ['Telles et al., International Journal of Yoga, 2023', doi('10.4103/ijoy.ijoy_53_23')]
     };
 
     const ARTICLES = {
         // ---------- questions ----------
-        calm: { kind: 'q', sources: ['laborde', 'vandiest'], related: ['pace', 'brain', 'coherent'],
-            en: { title: 'Why does slow breathing calm us?',
-                short: 'When you breathe slowly, your heartbeat speeds up and slows down more, along with your breath. That is a common sign that the part of the nervous system that helps the body rest is more active.',
-                tested: 'A large 2022 review brought together 223 studies of slow breathing and what it does to the heart.',
-                found: 'The heartbeat varied more during the practice, right after it, and also after a longer period of practising. In a small separate experiment, people felt more relaxed when the breath out was longer than the breath in, as in the exercise [[sigh]].' },
-            he: { title: 'למה נשימה איטית מרגיעה?',
-                short: 'כשנושמים לאט, הדופק עולה ויורד יותר, יחד עם הנשימה. זה סימן מקובל לכך שהחלק במערכת העצבים שעוזר לגוף לנוח פעיל יותר.',
-                tested: 'סקירה גדולה מ־2022 איחדה 223 מחקרים על נשימה איטית ועל מה שהיא עושה ללב.',
-                found: 'הדופק השתנה יותר בזמן התרגול, מיד אחריו, וגם אחרי תקופה של תרגול. בניסוי קטן אחר אנשים הרגישו רגועים יותר כשהנשיפה הייתה ארוכה מהשאיפה, כמו בתרגיל [[sigh]].' },
-            ru: { title: 'Почему медленное дыхание успокаивает?',
-                short: 'Когда вы дышите медленно, пульс сильнее ускоряется и замедляется вместе с дыханием. Это известный признак того, что активнее работает часть нервной системы, помогающая телу отдыхать.',
-                tested: 'Большой обзор 2022 года объединил 223 исследования медленного дыхания и его влияния на сердце.',
-                found: 'Пульс менялся сильнее во время практики, сразу после неё и после более долгого периода занятий. В другом небольшом эксперименте люди чувствовали себя спокойнее, когда выдох был длиннее вдоха, как в упражнении [[sigh]].' } },
         stress: { kind: 'q', sources: ['finchamMeta'], related: ['time', 'pace', 'sigh'],
             en: { title: 'Do breathing exercises really reduce stress?',
                 short: 'Yes. On average, people who did breathing exercises felt less stressed.',
@@ -65,6 +51,35 @@ const Research = (() => {
                 short: 'Да. В среднем те, кто делал дыхательные упражнения, чувствовали меньше стресса.',
                 tested: 'Учёные объединили 12 испытаний с участием 785 взрослых. Одни делали дыхательные упражнения, другие нет.',
                 found: 'Те, кто делал упражнения, сообщали о меньшем стрессе. Разница была от небольшой до средней. Похожие результаты были для тревоги и подавленности.' } },
+        safe: { kind: 'q', sources: ['laborde', 'cramer', 'drowning'], related: ['box', 'windDown', 'coherent'],
+            en: { title: 'Is it safe?',
+                short: 'Slow, comfortable breathing is considered safe for most people. Holding the breath and fast or forceful breathing need care.',
+                tested: 'One review collected reports of people harmed while doing yoga. Another report looked at drownings linked to holding the breath under water.',
+                found: 'The advice for beginners is to avoid forceful breathing. Never practise in water or while driving. If you are pregnant, or have a breathing or heart condition or high blood pressure, choose a technique without holds, such as [[coherent]].',
+                note: 'If you have a medical condition, ask your doctor first. If something feels wrong, stop and breathe normally.' },
+            he: { title: 'זה בטוח?',
+                short: 'נשימה איטית ונוחה נחשבת בטוחה לרוב האנשים. עצירות נשימה ונשימה מהירה או מאומצת דורשות זהירות.',
+                tested: 'סקירה אחת אספה דיווחים על אנשים שנפגעו בזמן יוגה. דוח אחר בדק מקרי טביעה שקשורים לעצירת נשימה מתחת למים.',
+                found: 'ההמלצה למתחילים היא להימנע מנשימה מאומצת. לעולם אל תתרגלו במים או בזמן נהיגה. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות, כמו [[coherent]].',
+                note: 'אם יש לכם מצב רפואי, שאלו קודם רופא. אם משהו לא מרגיש טוב, הפסיקו וחזרו לנשום כרגיל.' },
+            ru: { title: 'Это безопасно?',
+                short: 'Медленное удобное дыхание считается безопасным для большинства людей. Задержки, быстрое или усиленное дыхание требуют осторожности.',
+                tested: 'Один обзор собрал сообщения о людях, пострадавших во время йоги. Другой отчёт изучил случаи утопления, связанные с задержкой дыхания под водой.',
+                found: 'Новичкам советуют избегать усиленного дыхания. Никогда не занимайтесь в воде или за рулём. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек, например [[coherent]].',
+                note: 'Если у вас есть заболевание, сначала спросите врача. Если что-то не так, остановитесь и дышите как обычно.' } },
+        calm: { kind: 'q', sources: ['laborde', 'vandiest'], related: ['pace', 'brain', 'coherent'],
+            en: { title: 'Why does slow breathing calm us?',
+                short: 'When you breathe slowly, your heartbeat speeds up and slows down more, along with your breath. That is a common sign that the part of the nervous system that helps the body rest is more active.',
+                tested: 'A large 2022 review brought together 223 studies of slow breathing and what it does to the heart.',
+                found: 'The heartbeat varied more during the practice, right after it, and also after a longer period of practising. In a small separate experiment, people felt more relaxed when the breath out was longer than the breath in, as in the exercise [[sigh]].' },
+            he: { title: 'למה נשימה איטית מרגיעה?',
+                short: 'כשנושמים לאט, הדופק עולה ויורד יותר, יחד עם הנשימה. זה סימן מקובל לכך שהחלק במערכת העצבים שעוזר לגוף לנוח פעיל יותר.',
+                tested: 'סקירה גדולה מ־2022 איחדה 223 מחקרים על נשימה איטית ועל מה שהיא עושה ללב.',
+                found: 'הדופק השתנה יותר בזמן התרגול, מיד אחריו, וגם אחרי תקופה של תרגול. בניסוי קטן אחר אנשים הרגישו רגועים יותר כשהנשיפה הייתה ארוכה מהשאיפה, כמו בתרגיל [[sigh]].' },
+            ru: { title: 'Почему медленное дыхание успокаивает?',
+                short: 'Когда вы дышите медленно, пульс сильнее ускоряется и замедляется вместе с дыханием. Это известный признак того, что активнее работает часть нервной системы, помогающая телу отдыхать.',
+                tested: 'Большой обзор 2022 года объединил 223 исследования медленного дыхания и его влияния на сердце.',
+                found: 'Пульс менялся сильнее во время практики, сразу после неё и после более долгого периода занятий. В другом небольшом эксперименте люди чувствовали себя спокойнее, когда выдох был длиннее вдоха, как в упражнении [[sigh]].' } },
         pace: { kind: 'q', sources: ['finchamTrial'], related: ['coherent', 'calm', 'time'],
             en: { title: 'Is there a perfect breathing pace?',
                 short: 'The best pace is the one that feels comfortable to you. In a large trial, people felt less stressed with a slow pace and with an ordinary one.',
@@ -117,22 +132,6 @@ const Research = (() => {
                 short: 'Дыхание через нос задаёт ритм в областях мозга, связанных с эмоциями и памятью. Выдыхать через рот тоже совершенно нормально.',
                 tested: 'Учёные записали активность внутри мозга людей с эпилепсией, у которых уже стояли электроды, и дали здоровым людям короткие тесты на лица и память.',
                 found: 'Области, связанные с запахом, эмоциями и памятью, работали в такт дыханию через нос. На вдохе через нос люди быстрее узнавали испуганные лица и лучше запоминали.' } },
-        safe: { kind: 'q', sources: ['laborde', 'cramer', 'drowning'], related: ['box', 'windDown', 'coherent'],
-            en: { title: 'Who should be careful?',
-                short: 'Slow, comfortable breathing is considered safe for most people. Holding the breath and fast or forceful breathing need care.',
-                tested: 'One review collected reports of people harmed while doing yoga. Another report looked at drownings linked to holding the breath under water.',
-                found: 'The advice for beginners is to avoid forceful breathing. Never practise in water or while driving. If you are pregnant, or have a breathing or heart condition or high blood pressure, choose a technique without holds, such as [[coherent]].',
-                note: 'If you have a medical condition, ask your doctor first. If something feels wrong, stop and breathe normally.' },
-            he: { title: 'מי צריך להיזהר?',
-                short: 'נשימה איטית ונוחה נחשבת בטוחה לרוב האנשים. עצירות נשימה ונשימה מהירה או מאומצת דורשות זהירות.',
-                tested: 'סקירה אחת אספה דיווחים על אנשים שנפגעו בזמן יוגה. דוח אחר בדק מקרי טביעה שקשורים לעצירת נשימה מתחת למים.',
-                found: 'ההמלצה למתחילים היא להימנע מנשימה מאומצת. לעולם אל תתרגלו במים או בזמן נהיגה. בהיריון, או אם יש לכם בעיית נשימה או לב או לחץ דם גבוה, בחרו טכניקה בלי עצירות, כמו [[coherent]].',
-                note: 'אם יש לכם מצב רפואי, שאלו קודם רופא. אם משהו לא מרגיש טוב, הפסיקו וחזרו לנשום כרגיל.' },
-            ru: { title: 'Кому стоит быть осторожнее?',
-                short: 'Медленное удобное дыхание считается безопасным для большинства людей. Задержки, быстрое или усиленное дыхание требуют осторожности.',
-                tested: 'Один обзор собрал сообщения о людях, пострадавших во время йоги. Другой отчёт изучил случаи утопления, связанные с задержкой дыхания под водой.',
-                found: 'Новичкам советуют избегать усиленного дыхания. Никогда не занимайтесь в воде или за рулём. При беременности, проблемах с дыханием или сердцем и высоком давлении выберите технику без задержек, например [[coherent]].',
-                note: 'Если у вас есть заболевание, сначала спросите врача. Если что-то не так, остановитесь и дышите как обычно.' } },
 
         // ---------- stories ----------
         sighs: { kind: 'story', sources: ['li'], related: ['sigh', 'brain'],
@@ -264,21 +263,7 @@ const Research = (() => {
                 found: 'בגדול מביניהם אנשים הרגישו אחר כך ערניים יותר ופחות חרדים, בכל קצב שבדקו. בשני, נשיפה ארוכה הייתה המרגיעה יותר. אז בחרו לפי מה שאתם צריכים: כדי להירגע, נסו את [[sigh]].' },
             ru: { short: 'В йоге долгий вдох и короткий выдох считаются бодрящими.',
                 tested: 'Два небольших эксперимента, с 30 и 40 участниками, сравнили долгий вдох с долгим выдохом.',
-                found: 'В большем из них люди потом чувствовали себя бодрее и спокойнее при любом ритме. В другом долгий выдох расслаблял сильнее. Выбирайте по тому, что вам нужно: чтобы успокоиться, попробуйте [[sigh]].' } },
-        // shown only to people the owner approved, like the technique itself
-        wimhof: { kind: 'tech', level: 2, sources: ['kox', 'drowning'], related: ['safe', 'brain'],
-            en: { short: 'In the laboratory, people trained in this method raised their adrenaline by themselves, and their bodies reacted with less inflammation.',
-                tested: '24 healthy volunteers. Half trained for 10 days in breathing, meditation and cold. Then everyone was given a substance that causes a short flu-like reaction, under supervision.',
-                found: 'The trained group had much more adrenaline, less inflammation and milder symptoms.',
-                note: 'The training also included cold and meditation. Always sit or lie down, and never do it in or near water.' },
-            he: { short: 'במעבדה, אנשים שהתאמנו בשיטה העלו בעצמם את האדרנלין, והגוף שלהם הגיב בפחות דלקת.',
-                tested: '24 מתנדבים בריאים. חצי מהם התאמנו 10 ימים בנשימה, במדיטציה ובקור. אחר כך כולם קיבלו, בהשגחה, חומר שגורם לתגובה קצרה שדומה לשפעת.',
-                found: 'לקבוצה שהתאמנה היה הרבה יותר אדרנלין, פחות דלקת ותסמינים קלים יותר.',
-                note: 'האימון כלל גם קור ומדיטציה. תמיד בישיבה או בשכיבה, ולעולם לא במים או לידם.' },
-            ru: { short: 'В лаборатории люди, обученные этому методу, сами повышали уровень адреналина, а воспаление у них было слабее.',
-                tested: '24 здоровых добровольца. Половина 10 дней тренировалась в дыхании, медитации и холоде. Затем всем под наблюдением ввели вещество, вызывающее короткую реакцию, похожую на грипп.',
-                found: 'У обученной группы было намного больше адреналина, меньше воспаления и слабее симптомы.',
-                note: 'Тренировка включала также холод и медитацию. Всегда сидя или лёжа и никогда в воде или рядом с ней.' } }
+                found: 'В большем из них люди потом чувствовали себя бодрее и спокойнее при любом ритме. В другом долгий выдох расслаблял сильнее. Выбирайте по тому, что вам нужно: чтобы успокоиться, попробуйте [[sigh]].' } }
     };
 
     const t = (key, vars) => I18n.t(key, vars);
@@ -425,5 +410,11 @@ const Research = (() => {
         else renderHome(root, nav);
     }
 
-    return { render, has: id => !!ARTICLES[id], ARTICLES, SOURCES };
+    // Adds an article, and the sources it needs, from outside this file (the personal version does, in my/).
+    function add(id, article, sources) {
+        ARTICLES[id] = article;
+        Object.assign(SOURCES, sources);
+    }
+
+    return { render, add, has: id => !!ARTICLES[id], ARTICLES, SOURCES };
 })();

@@ -10,7 +10,6 @@ js/audio.js           the sound engine                       (global: Sound)
 js/programs.js        techniques, step timeline, shapes      (global: Programs)
 js/visual.js          draws the two views: shape and wave     (global: Visual)
 js/figure.js          the breathing person on a technique's page (global: Figure)
-js/access.js          personal invitations: who sees Wim Hof (global: Access)
 js/reminders.js       calendar reminders (Google link, .ics)  (global: Reminders)
 js/stats.js           practice history and the Breath journal page  (global: Stats)
 js/research.js        the Learn page: articles and their sources (global: Research)
@@ -18,13 +17,15 @@ js/survey.js          the short questionnaire                 (global: Survey)
 js/tour.js            the short tour of the main screen       (global: Tour)
 js/quotes.js          the wisdom quotes, picked at random       (global: Quotes)
 js/notice.js          the "Notice your surroundings" exercise  (global: Notice)
+js/notes.js           the notebook, and pages to burn        (global: Notes)
 js/dialogs.js         keyboard / screen-reader focus for pop-up windows  (global: Dialogs)
 js/app-settings.js    the app, part 1: settings, constants, helpers   ┐
 js/app-session.js     part 2: session clock, drawing, vibration, calm mode │ the app itself: six files that
 js/app-sheets.js      part 3: panels, menu folds, mute, keys            │ share their names and load
-js/app-breathing.js   part 4: techniques, Custom, Wim Hof check, My practices │ in this order
+js/app-breathing.js   part 4: techniques, Custom, My practices       │ in this order
 js/app-menu.js        part 5: sounds, look, options, language, reminders │ (see "The app's six files")
 js/app.js             part 6: welcome, Notice, survey offer, start-up   ┘
+my.html, my/          the personal version: what it adds (see "Two versions from the same files")
 sounds/*.mp3          ambient recordings (MP3, 96 kbps, loudness-matched)
 service-worker.js     offline cache
 manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed id)
@@ -49,11 +50,11 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
   - `secs`: how long it lasts
   - `from` / `to`: the lung level it moves between (0 = empty, 1 = full)
   - a `label`, the text shown on screen
-- `TECHNIQUES` holds the controls for Cyclic sighing, Box and Wim Hof. Their texts are in `i18n.js` (`sigh.intro`, `box.steps`…) and are read with `Programs.text(id, field)`. A step's `label` is a translation key, looked up when it's shown. Cyclic sighing uses fixed paces (`SIGH_PACES`), which keep the breath out twice as long as the breaths in. Their settings are stored as `settings.sigh`, `settings.box` and `settings.wimhof`. `QUICK_PATTERNS` are the quick picks on the Custom tab.
+- `TECHNIQUES` holds each technique's controls. Their texts are in `i18n.js` (`sigh.intro`, `box.steps`…) and are read with `Programs.text(id, field)`. A step's `label` is a translation key, looked up when it's shown. Cyclic sighing uses fixed paces (`SIGH_PACES`), which keep the breath out twice as long as the breaths in. Their settings are stored as `settings.sigh`, `settings.box` and so on. `QUICK_PATTERNS` are the quick picks on the Custom tab.
 - `build(settings)` turns the chosen technique into a program:
   - `{ cycle }`: steps that repeat until the session time runs out
   - `{ cycle, rounds }`: the same, but it ends by itself after that many rounds (4-7-8). `roundsOf(id, params)` says how many rounds a practice has, or `null` when it goes by minutes; `hasFixedEnd()` in `app-settings.js` says it for the running program. `WINDDOWN_ROUNDS` keeps 4-7-8 between 2 and 6 rounds, as in the sources of its Learn article, and `tests/check.mjs` checks it.
-  - `{ list, rounds }`: a fixed list with an end (Wim Hof). Wim Hof's breath hold has `secs: Infinity` and `open: true`. It lasts until the person taps the breathing area or the "Out of air? Tap to breathe in" button, which calls `endOpenHold()` and `timeline.close()`. While it waits, `openHoldProgress()` glides the dot back and forth along the hold edge (`HOLD_SWEEP`) and `drawShape` adds a spreading ring (`pulse`); in the wave view `waveLevel()` replaces the flat line with low swells and previews the breath in that follows. `holdSpan` and `dotBlend` keep the picture continuous at the moment of the tap.
+  - `{ list, rounds }`: a fixed list with an end (only Wim Hof, in `my/technique.js`). Wim Hof's breath hold has `secs: Infinity` and `open: true`. It lasts until the person taps the breathing area or the "Out of air? Tap to breathe in" button, which calls `endOpenHold()` and `timeline.close()`. While it waits, `openHoldProgress()` glides the dot back and forth along the hold edge (`HOLD_SWEEP`) and `drawShape` adds a spreading ring (`pulse`); in the wave view `waveLevel()` replaces the flat line with low swells and previews the breath in that follows. `holdSpan` and `dotBlend` keep the picture continuous at the moment of the tap.
 - `timeline(program)` lays the steps out in time:
   - `stepAt(t)`: the step running at time t (`null` once a fixed program has ended)
   - `progress(step, t)`: how far through that step, with a smooth ease for breaths
@@ -69,12 +70,20 @@ manifest-sha.webmanifest  home-screen install info (name, icons, the app's fixed
 ## js/figure.js (`Figure`)
 - `Figure.show(canvas, caption, settings, id)` starts the breathing person on a technique's page; `Figure.update(settings, id)` follows a new pace without starting over. It draws in a 200 × 160 design space (`bodyPath(c, b)` pushes the chest a little and the belly a lot; `bellyLine()` is the coloured front of the belly) and flips itself for Hebrew. The loop stops by itself once the page is hidden, and with "reduce motion" it shows one still picture.
 - `figureProgram()` adds a 0.7-second stop (`turn`) between breathing in and out, in the picture only, so the change of direction is clear.
-- `demoProgram(settings, id)` is the technique's own steps, shortened for Wim Hof (5 quick breaths and a 5-second hold). The technique list's rhythm lines use it too.
+- `demoProgram(settings, id)` is the technique's own steps, or the short version a technique brings (`demo`; Wim Hof shows 5 quick breaths and a 5-second hold). The technique list's rhythm lines use it too.
 
 - It sits in a `<details>` (`#tech-figure-box`) that is closed each time a technique's page opens; opening it calls `Figure.show()`.
 
-## js/access.js (`Access`): who can see Wim Hof
-- `techAllowed(id)` in `app-breathing.js` hides `wimhof` from the technique list and from My practices unless `Access.unlocked`.
+## Two versions from the same files
+- **Public** = `index.html`. It has no trace of the Wim Hof method (`tests/check.mjs` checks this). **Personal** = `my.html`: the same page plus the files in `my/`. A separate git branch was considered and rejected: every change would have to be made twice.
+- **`my.html` is made, not written:** `tools/make-personal.mjs` copies `index.html` and adds the `my/` files (`tools/bump-version.mjs` runs it too). `tests/check.mjs` fails if it is out of date. `manifest-my.webmanifest` lets it be installed next to the public one.
+- **The files, in loading order:** `my/texts.js` (texts, joined with `I18n.add`), `my/access.js` (invitations), `my/technique.js` (the technique and its article, joined with `Programs.add` and `Research.add`), `my/page.js` (pieces of the page, put in before the app starts), and, after `app.js`, `my/my.js` (the safety question, the "Out tone" button, the invitations section, the notebook's topics). Styles: `my/my.css`.
+- **Where the public code leaves room for them:** `T[id].gate` (who sees a technique and what is asked first; see `gateOf` in `app-breathing.js`), `T[id].settings` (its first settings), `T[id].build`, `rounds` and `demo`, a program's `idleText`, `readyText` and `minutes`, `Notes.useTopics()`, and two events: `sha:chip` (the chosen exercise is shown again) and `sha:menu` (the menu is filled).
+- **Shared on the phone:** both versions use the same `localStorage`. So the public one keeps settings and practices it doesn't know, without showing them, and calls an exercise it doesn't have "Another exercise" in the journal.
+- **Offline:** `MY_FILES` in `service-worker.js` are kept only on phones that have opened `my.html` (it sends `keep-my`), and are then renewed with every version.
+
+## my/access.js (`Access`): who can see Wim Hof in the personal version
+- The technique's `gate.allowed()` is `Access.unlocked`; `techAllowed(id)` in `app-breathing.js` uses it for the technique list, My practices and Learn.
 - An invitation is the approved email address signed with the owner's private key (ECDSA P-256, built into the browser). The app holds only the public key (`PUBLIC`), so it can check invitations but not make them. `#invite=<signature>` doesn't contain the address: the person types it, and `redeem()` checks that the two match. `#owner=<private key>` turns on the "Approve someone" part of the menu. What a phone keeps is in `localStorage` (`sha.access.v1`) and is checked again at every start (`init()`).
 - **Never commit the private key** (`tests/check.mjs` looks for it). If the owner's link leaks or is lost, make a new pair and replace `PUBLIC`; all earlier invitations then stop working and must be sent again.
 - **Taking an approval back:** run `await Access.revokedId('their@email')` in the browser's console and add the result to `REVOKED`. Only that scrambled form goes into the public code, not the address.
@@ -100,7 +109,7 @@ The app used to be one long `js/app.js`. It is now six files, each about one are
 | `app-settings.js` | `DEFAULTS`, loading/saving `settings`, constants (`THEMES`, `AMBIENTS`, `LENGTHS`, `ZEN_DELAY`…), the `$`/`t` helpers, the main screen's elements. |
 | `app-session.js` | `program`, `session`, `start()` / `pause()` / `resume()` / `stopSession()`, `tick()`, `render()` and the wave/shape helpers, vibration, the screen wake lock, calm mode. |
 | `app-sheets.js` | `openSheet()` / `closeSheet()`, the menu's folds and summaries, the ambience gate, mute, swipe-to-close and keyboard shortcuts. |
-| `app-breathing.js` | The Breathing panel: technique list and page, Custom, the Wim Hof safety question, My practices. |
+| `app-breathing.js` | The Breathing panel: technique list and page, Custom, My practices. |
 | `app-menu.js` | The menu sections: sounds, look (themes, dark mode, dot color), options, language picker, reminders, sharing (`shareText()`), opening the questionnaire. |
 | `app.js` | The first-visit welcome, "Notice your surroundings", offering the questionnaire (`offerSurvey()`), start-up, offline support and updates. |
 
@@ -116,7 +125,7 @@ The app used to be one long `js/app.js`. It is now six files, each about one are
 | Breathing sheet | The Techniques tab is a list leading to a detail page (`showTechnique`, controls built by `renderTechControls`). The Custom tab is the steppers plus a live shape preview (`renderCustom`, `drawPreview`). |
 | Updates | The page looks for a new version when it comes back on screen and every hour (`registration.update()`), and reloads once when one takes over, only while idle (`reloadIfIdle`). |
 | Theme and view | `settings.theme`; the moon/sun button in the top bar switches between the last light and the last dark theme (`lastLight`, `lastDark`). The two small buttons under the visual set `settings.visual` (`VISUALS`: shape, wave; anything else, such as the removed sunset and bloom, falls back to shape on load). |
-| Wim Hof safety check (`#safety`) | `openWimhof()` asks the safety question until it has been answered "none apply" `SAFETY_ASKS` (3) times. "One applies" sets `settings.wimhofCheck.blocked`, which greys the row out; tapping it shows an "ask me again" link (`askSafety()`). Closing without answering doesn't count. |
+| Wim Hof safety check (`#safety`, in `my/`) | `enterTechnique()` finds the technique's `gate`, which asks the safety question until it has been answered "none apply" `SAFETY_ASKS` (3) times. "One applies" sets `settings.wimhofCheck.blocked`, which greys the row out; tapping it shows an "ask me again" link (`askSafety()`). Closing without answering doesn't count. |
 | Wake lock, vibration, calm mode | As the names say. Switching apps pauses the session, because a web page can't keep accurate time in the background. |
 
 ## Which note means what
@@ -175,11 +184,16 @@ Toggling a sound on in the Sounds menu (`settings.ambient`) only adds it to your
 - **Technique names**: `<id>.name` is the everyday name ("Let the stress go"), `<id>.line` says what you do in a few words and is shown under the name in the technique list, and `<id>.pro` is the professional one ("Cyclic sighing"), shown under the title on a technique's page (`#tech-pro`). `<id>.intro` is one sentence; background goes in `<id>.more`, inside "How to do it".
 - **Technique colours**: `color` on each entry of `TECHNIQUES`; `techColor(id)` passes it to CSS as `--tech` for the little rhythm drawing and the `.tech-dot`. During a session the theme's own colours are used, because there blue means breathing and lilac means holding.
 - **Before sleep** (`ALSO_BEDTIME` in `app-breathing.js`): the breaths besides 4-7-8 that suit bedtime. They get a moon in the list and links on 4-7-8's page. `BEDTIME_NEXT` in `app-session.js` is the one offered on the "Well done" card after 4-7-8; it runs for the usual session length.
-- **Cautions**: any technique with a hold must have `<id>.caution` (`tests/check.mjs` checks). The Custom tab shows `caution.holds` and `caution.fast` (cycle under `FAST_CYCLE` seconds) as needed.
+- **Cautions**: any technique with a hold must have `<id>.caution` (`tests/check.mjs` checks). The Custom tab shows `caution.holds` when needed, and never goes faster than 15 breaths a minute (`FASTEST_CYCLE` and `slowEnough()` in `programs.js`; `tests/check.mjs` checks).
+- **Safety for everyone**: one line on the welcome card (`welcome.safe`), "Is it safe?" as the second article in Learn, and a sentence in About that the app is not a medical device.
 
-## notes.html (temporary owner's notebook)
-- A single self-contained page for the owner's notes about the app and for collecting scientific material (title, topic, text, source link; search; backup to a file or as text). Notes live only in the browser (`localStorage` key `sha.notes.v1`), so nothing is shared, and the page is marked `noindex`. It is opened from a temporary "Notes" card in the menu (`#btn-open-notes`, with the `i-note` icon and `notes.*` texts) and from a pencil button in the top bar (`#btn-notes`), and has a link back to the app. The page follows the app's language: its own words are in English, Hebrew and Russian (a table at the top of its script), the layout reads right-to-left only in Hebrew, and each note's text lines up with the language it is written in (picked from its first letter). The "New note" button floats at the end side of the screen.
-- **Delete before the public release:** remove `notes.html`, the menu card and the top-bar `#btn-notes` button marked TEMPORARY in `index.html` (and their click handler in `app-sheets.js`, the `notes.*` texts and the `i-note` icon), and this section. If part of it turns out useful to users, it can be reworked instead. (Anything still wanted should be saved first with the page's backup button.)
+## js/notes.js (`Notes`): the notebook
+- A full-screen overlay (`#notes`, sharing `.notice`'s look) with three stages: **home** (`#notes-home`: a question to think about, a blank page, a page to burn, my pages), **a page** (`#notes-page`) and **after the fire** (`#notes-gone`). `openNotes()` in `app.js` opens it and pauses a session.
+- **The question** is an offer, never a form: a different one each day (`notes.questions` in `i18n.js`, the same number in each language), and it can be swapped, removed or ignored. A page keeps the question it answers in `q`.
+- **Kept pages** are in `localStorage` (`sha.notes.v1`), as `{ id, title, body, q, cat, src, created, updated }`. They save themselves while you write (`touch()`, `flush()`). `title`, `cat` and `src` come from the earlier notebook and from the personal version's topics; they are always preserved. Nothing is sent anywhere. If that ever changes, the privacy line (`notes.private`) must change first.
+- **A page to burn** (`{ burn: true }`) lives only in memory: `touch()` returns before anything is stored. Leaving it asks first, because the words will be gone.
+- **The fire** (`fire()`): the page is cut along an uneven line that climbs (`clip-path`), and a canvas draws the glowing edge and the sparks. With "reduce motion" the page fades. A kept page is deleted from the phone before the first flame.
+- **A copy:** save to a file, bring back from a file (pages that are already there are skipped), copy everything.
 
 ## js/audio.js (`Sound`)
 - `Sound.ensure()` creates the audio system. Browsers only allow this after a tap or click, so it's called from button handlers. On iPhone it also asks to play even when the silent switch is on (Safari 17+).

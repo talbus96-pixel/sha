@@ -167,17 +167,16 @@ const Figure = (() => {
 
     // ---------- the breathing loop ----------
 
-    // The technique's own steps, made short enough to watch: Wim Hof gets 5 quick breaths and a
-    // 5-second hold instead of 30 breaths and an open-ended one.
+    // The technique's own steps. One that is too long to watch brings a short version of itself (`demo`).
     function demoProgram(settings, id) {
-        if (id !== 'wimhof') return { cycle: Programs.build({ ...settings, technique: id }).cycle };   // without its rounds: the picture never ends
-        const p = Programs.build({ ...settings, technique: 'wimhof', wimhof: { ...settings.wimhof, breaths: 5, rounds: 1 } });
-        return { list: p.list.map(s => (s.open ? { ...s, secs: 5, open: false } : s)) };
+        const demo = Programs.TECHNIQUES[id] && Programs.TECHNIQUES[id].demo;
+        if (demo) return demo(settings);
+        return { cycle: Programs.build({ ...settings, technique: id }).cycle };   // without its rounds: the picture never ends
     }
 
     // For the picture only: a short stop between breathing in and breathing out, so the change of direction
     // is easy to see. The practice itself has no such stop. Techniques that already hold there don't need
-    // it, and Wim Hof's quick breaths have no room for it.
+    // it.
     const TURN_SECONDS = 0.7;
     function figureProgram(settings, id) {
         const prog = demoProgram(settings, id);

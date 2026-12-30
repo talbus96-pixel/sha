@@ -241,19 +241,6 @@ document.querySelectorAll('#view-toggle button').forEach(b => {
 });
 renderViewToggle();
 
-// Wim Hof: the low sound on each quick breath out, on or off
-function renderExhaleTone() {
-    $('btn-exhale-tone').setAttribute('aria-pressed', String(settings.wimhofExhale));
-}
-$('btn-exhale-tone').addEventListener('click', () => {
-    settings.wimhofExhale = !settings.wimhofExhale;
-    Sound.setLowExhale(settings.wimhofExhale);
-    saveSettings();
-    renderExhaleTone();
-    if (settings.wimhofExhale) Sound.previewLowExhale();   // a sample, so you hear what you switched on
-});
-renderExhaleTone();
-
 // Calm mode fades out everything marked .fade-ui; #session-meta carries that class only
 // when the person has chosen to hide the time, so it can be excluded on its own.
 function applyZenShowTime() {
@@ -351,7 +338,7 @@ function setLanguage(code) {
 
 const MAX_REMINDERS = 4;
 const reminderMinutes = () => {
-    if (program.list) return 10;   // Wim Hof
+    if (program.minutes) return program.minutes;
     if (program.rounds) return Math.ceil(program.rounds * Programs.cycleSeconds(program) / 60);
     return settings.minutes || 5;
 };
@@ -479,68 +466,3 @@ function openSurvey() {
     Survey.render($('survey-body'), { share: shareText });
 }
 $('btn-open-survey').addEventListener('click', openSurvey);
-
-// ---------- personal invitations (js/access.js) ----------
-
-let accessNote = '';   // the key of the line at the top of the section, e.g. 'access.wrong'
-function renderAccess() {
-    const note = accessNote || (Access.isOwner ? 'access.isOwner' : Access.unlocked ? 'access.isOpen' : '');
-    $('access-status').textContent = note ? t(note, { email: Access.email }) : '';
-    $('access-redeem').hidden = Access.unlocked;
-    $('access-owner').hidden = !Access.isOwner;
-    $('access-approved').hidden = !Access.invited.length;
-    $('access-approved-list').replaceChildren(...Access.invited.map(email => {
-        const li = document.createElement('li');
-        li.textContent = email;
-        return li;
-    }));
-}
-
-function accessChanged(note) {
-    accessNote = note;
-    renderAccess();
-}
-
-// Handles an owner's or invitation link, from the address bar or pasted by hand.
-async function useAccessCode(found, email) {
-    if (!found) return accessChanged('access.noLink');
-    if (found.kind === 'owner') return accessChanged(await Access.becomeOwner(found.code) ? '' : 'access.wrongOwner');
-    if (!Access.validEmail(email)) return accessChanged('access.needEmail');
-    accessChanged(await Access.redeem(found.code, email) ? '' : 'access.wrong');
-}
-
-$('btn-access-redeem').addEventListener('click', () => useAccessCode(Access.parse($('access-link').value), $('access-email').value));
-
-$('btn-access-invite').addEventListener('click', async () => {
-    const email = $('access-invite-email').value.trim();
-    $('access-result').hidden = true;
-    if (!Access.validEmail(email)) return accessChanged('access.badEmail');
-    const link = await Access.invite(email);
-    $('access-result-link').value = link;
-    $('access-mail').href = `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(t('access.mailSubject'))}&body=${encodeURIComponent(t('access.mailBody', { link }))}`;
-    $('btn-access-copy').textContent = t('access.copy');
-    $('access-result').hidden = false;
-    accessChanged('');
-    $('access-result').scrollIntoView({ block: 'nearest' });
-});
-
-$('btn-access-copy').addEventListener('click', async () => {
-    const field = $('access-result-link');
-    try { await navigator.clipboard.writeText(field.value); } catch (e) { field.select(); document.execCommand('copy'); }
-    $('btn-access-copy').textContent = t('access.copied');
-});
-
-// The app was opened from an owner's or invitation link. Returns true if it was.
-function openAccessLink() {
-    const found = Access.parse(location.hash);
-    if (!found) return false;
-    const link = location.href;
-    history.replaceState(null, '', location.pathname + location.search);   // don't leave the code in the address bar
-    openSheet('sheet-settings', 'access');
-    if (found.kind === 'owner') useAccessCode(found);
-    else if (!Access.unlocked) {
-        $('access-link').value = link;
-        accessChanged('access.welcome');
-    }
-    return true;
-}

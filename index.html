@@ -79,7 +79,7 @@
         <symbol id="i-speech" viewBox="0 0 24 24"><path d="M5 5h14a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 19 16h-7l-4.5 4v-4H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
         <symbol id="i-book" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.5 4.5 4.5v13c3 0 5.5.5 7.5 2 2-1.5 4.5-2 7.5-2v-13c-3 0-5.5.5-7.5 2zM12 6.5v13"/></g></symbol>
         <symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20l1-4.5L16.5 5a2 2 0 0 1 3 3L9 18.5z"/><path d="M14.5 7l3 3"/></g></symbol>
-        <symbol id="i-exhale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v10.5M7.5 10.5l4.5 4.5 4.5-4.5"/><path d="M5.5 19.5h13"/><path class="slash" d="M4.5 4.5l15 15"/></g></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="10.5" width="13" height="9" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></g></symbol>
         <symbol id="i-noise" viewBox="0 0 24 24"><path d="M3 12h2.5l1.5-4 2.5 9 2.5-12 2.5 13 2-8 1.5 4H21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     </svg>
 
@@ -91,8 +91,7 @@
             </div>
             <div class="brand" data-i18n="brand">Sha</div>
             <div class="top-actions">
-                <!-- TEMPORARY: one-tap shortcut to the owner's notebook. Delete with notes.html before the public release. -->
-                <button class="icon-btn" id="btn-notes" data-i18n-aria="notes.cardTitle" aria-label="Notes"><svg><use href="#i-note"/></svg></button>
+                <button class="icon-btn" id="btn-notes" data-i18n-aria="notes.title" aria-label="Notebook"><svg><use href="#i-note"/></svg></button>
                 <button class="icon-btn" id="btn-theme" data-i18n-aria="aria.themeDark" aria-label="Dark mode"><svg><use href="#i-moon" id="theme-icon"/></svg></button>
                 <button class="icon-btn" id="btn-mute" aria-haspopup="dialog" data-i18n-aria="aria.sounds" aria-label="Sounds"><svg><use href="#i-sound" id="mute-icon"/></svg></button>
             </div>
@@ -114,11 +113,6 @@
             </div>
             <canvas id="visual" aria-hidden="true"></canvas>
             <button class="next-btn" id="btn-next" data-i18n="next" hidden>Out of air? Tap to breathe in</button>
-            <!-- Wim Hof only: the low sound on each quick breath out, on or off -->
-            <button class="tone-toggle fade-ui" id="btn-exhale-tone" data-i18n-aria="aria.exhaleTone" aria-label="Low sound on each breath out" aria-pressed="true" hidden>
-                <svg aria-hidden="true"><use href="#i-exhale"/></svg>
-                <span data-i18n="exhaleTone">Out tone</span>
-            </button>
             <div class="view-toggle fade-ui" id="view-toggle">
                 <button data-value="shape" data-i18n-aria="visual.shape" aria-label="Shape" aria-pressed="true">
                     <svg class="shapes-icon" viewBox="0 0 48 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><rect x="2" y="3" width="10" height="10" rx="1.2"/><circle cx="24" cy="8" r="5.2"/><path d="M42 2.8l5 9.4H37z"/></g></svg>
@@ -204,6 +198,7 @@
                 <circle cx="20" cy="62" r="6"/>
             </svg>
             <p class="welcome-text" data-i18n="welcome.text">Follow the dot: breathe in as it rises, and out slowly as it falls.</p>
+            <p class="welcome-safe" data-i18n="welcome.safe">Practise sitting or lying down, never in water or while driving. Dizzy? Go back to breathing normally.</p>
             <button class="primary-btn" id="btn-welcome-start" data-i18n="welcome.start">Start a 1-minute practice</button>
             <div class="welcome-more">
                 <button class="quiet-btn" id="btn-welcome-tour" data-i18n="welcome.tour">Take a short tour</button>
@@ -261,17 +256,85 @@
         </div>
     </div>
 
-    <!-- Wim Hof safety check -->
-    <div class="complete safety" id="safety" role="dialog" aria-modal="true" aria-labelledby="safety-title" hidden>
-        <div class="complete-card safety-card">
-            <div class="safety-title" id="safety-title" data-i18n="safety.title">Before you try Wim Hof</div>
-            <p data-i18n="safety.question">This technique isn’t safe for everyone. Do any of these apply to you?</p>
-            <ul id="safety-list"></ul>
-            <p class="safety-rules" data-i18n="safety.rules">Always sit or lie down, and never practise in or near water or while driving.</p>
-            <div class="safety-actions">
-                <button class="secondary-btn" id="btn-safety-yes" data-i18n="safety.yes">One of these applies to me</button>
-                <button class="primary-btn" id="btn-safety-no" data-i18n="safety.no">None of these apply to me</button>
+    <!-- The notebook: pages kept only on this phone, and pages to burn (js/notes.js) -->
+    <div class="notice notes" id="notes" role="dialog" aria-modal="true" aria-labelledby="notes-title" hidden>
+        <header class="notice-head">
+            <button class="icon-btn notice-close" id="btn-notes-close" data-i18n-aria="aria.close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+            <button class="icon-btn back-btn notice-close" id="btn-notes-back" data-i18n-aria="aria.back" aria-label="Back" hidden><svg><use href="#i-back"/></svg></button>
+            <div class="notice-title" id="notes-title">Notebook</div>
+        </header>
+
+        <!-- 1. A question to think about, a new page, and the pages so far -->
+        <div class="notes-stage" id="notes-home">
+            <div class="notes-invite">
+                <p class="notes-question" id="notes-question" aria-live="polite"></p>
+                <button class="secondary-btn" id="btn-notes-answer" data-i18n="notes.answer">Write about this</button>
+                <button class="quiet-btn" id="btn-notes-other" data-i18n="notes.other">Another question</button>
             </div>
+            <div class="menu-links notes-kinds">
+                <button class="menu-link" id="btn-notes-new">
+                    <svg aria-hidden="true"><use href="#i-note"/></svg>
+                    <span class="menu-link-text"><strong data-i18n="notes.blank">Blank page</strong><small data-i18n="notes.blankText">Kept on this phone</small></span>
+                </button>
+                <button class="menu-link" id="btn-notes-burn">
+                    <svg aria-hidden="true"><use href="#i-fire"/></svg>
+                    <span class="menu-link-text"><strong data-i18n="notes.burnPage">Page to burn</strong><small data-i18n="notes.burnText">Never kept</small></span>
+                </button>
+            </div>
+            <p class="notes-private"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-i18n="notes.private">What you write stays on this phone. It isn’t sent to anyone, not even to whoever made the app.</span></p>
+            <div id="notes-mine" hidden>
+                <h3 class="section-title" data-i18n="notes.mine">My pages</h3>
+                <div class="chip-row" id="notes-topics" hidden></div>
+                <input class="text-input" id="notes-search" type="search" dir="auto" autocomplete="off" data-i18n-aria="notes.search" aria-label="Search my pages" hidden>
+                <div class="notes-list" id="notes-list"></div>
+                <p class="hint" id="notes-none" data-i18n="notes.none" hidden>No page like that.</p>
+            </div>
+            <details class="how notes-keep" id="notes-keep">
+                <summary data-i18n="notes.how">How are the pages kept?</summary>
+                <p data-i18n="notes.howText"></p>
+                <p data-i18n="notes.howCopy"></p>
+                <div class="notes-copies">
+                    <button class="quiet-btn" id="btn-notes-export" data-i18n="notes.export">Save to a file</button>
+                    <button class="quiet-btn" id="btn-notes-import" data-i18n="notes.import">Bring back from a file</button>
+                    <button class="quiet-btn" id="btn-notes-copy" data-i18n="notes.copy">Copy everything</button>
+                </div>
+                <input type="file" id="notes-file" accept=".json,application/json" hidden>
+                <p class="hint" id="notes-copy-status" role="status"></p>
+            </details>
+        </div>
+
+        <!-- 2. A page -->
+        <div class="notes-stage" id="notes-page" hidden>
+            <p class="notes-burn-line" id="notes-burn-line" data-i18n="notes.burnLine" hidden>Nothing written here is saved. When you’re done, burn it.</p>
+            <div class="notes-asked" id="notes-asked" hidden>
+                <p id="notes-asked-text" aria-live="polite"></p>
+                <button class="quiet-btn" id="btn-notes-ask-other" data-i18n="notes.other">Another question</button>
+                <button class="quiet-btn" id="btn-notes-ask-none" data-i18n="notes.noQuestion">No question</button>
+            </div>
+            <div class="notes-sheet">
+                <div class="notes-paper" id="notes-paper">
+                    <input class="notes-page-title" id="notes-page-title" type="text" dir="auto" autocomplete="off" data-i18n-aria="notes.pageTitle" aria-label="Title" hidden>
+                    <textarea class="notes-text" id="notes-text" dir="auto" autocomplete="off" data-i18n-aria="notes.page" aria-label="The page"></textarea>
+                </div>
+                <canvas class="notes-fire" id="notes-fire" aria-hidden="true"></canvas>
+            </div>
+            <!-- topics and a source: the personal version only (my/) -->
+            <div class="notes-topic-row" id="notes-topic-row" hidden>
+                <select class="text-input" id="notes-topic"></select>
+                <input class="text-input" id="notes-source" type="url" dir="ltr" autocomplete="off" placeholder="https://">
+            </div>
+            <div class="notes-foot">
+                <button class="quiet-btn" id="btn-notes-ask" data-i18n="notes.ask">Want a question?</button>
+                <span class="notes-saved" id="notes-saved" role="status"></span>
+                <button class="quiet-btn" id="btn-notes-burn-kept" data-i18n="notes.burnThis" hidden>Burn this page</button>
+            </div>
+            <button class="primary-btn" id="btn-notes-burn-now" data-i18n="notes.burn">Burn</button>
+        </div>
+
+        <!-- 3. After the fire -->
+        <div class="notes-stage notes-gone" id="notes-gone" hidden>
+            <p data-i18n="notes.gone">The page has burned. The app kept no copy of it.</p>
+            <button class="secondary-btn" id="btn-notes-gone" data-i18n="notes.backHome">Back to the notebook</button>
         </div>
     </div>
 
@@ -412,11 +475,10 @@
                 </button>
             </div>
 
-            <!-- TEMPORARY: link to the owner's notebook. Delete this block together with notes.html before the public release. -->
             <div class="menu-links">
                 <button class="menu-link" id="btn-open-notes">
                     <svg><use href="#i-note"/></svg>
-                    <span class="menu-link-text"><strong data-i18n="notes.cardTitle">Notes</strong><small data-i18n="notes.cardText">Private notebook</small></span>
+                    <span class="menu-link-text"><strong data-i18n="notes.title">Notebook</strong><small data-i18n="notes.cardText">Stays on this phone</small></span>
                 </button>
             </div>
 
@@ -570,36 +632,6 @@
                     </button>
                 </div>
                 <p class="hint share-status" id="share-status" role="status"></p>
-                <!-- a personal invitation opens Wim Hof for approved emails; the owner also creates invitations here (js/access.js) -->
-                <section class="fold quiet" data-fold="access">
-                    <button class="fold-head" aria-expanded="false">
-                        <span class="fold-title" data-i18n="access.title"></span>
-                    </button>
-                    <div class="fold-body" hidden>
-                        <p id="access-status" role="status"></p>
-                        <div id="access-redeem">
-                            <p data-i18n="access.intro">Did you get a personal invitation? Paste the link from it here, and type the email address it was sent to.</p>
-                            <input class="text-input" id="access-link" type="text" dir="ltr" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria="access.linkLabel" aria-label="Invitation link">
-                            <input class="text-input" id="access-email" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com" data-i18n-aria="access.emailLabel" aria-label="Your email address">
-                            <button class="secondary-btn" id="btn-access-redeem" data-i18n="access.redeem">Open my invitation</button>
-                        </div>
-                        <div id="access-owner" hidden>
-                            <h3 class="section-title" data-i18n="access.ownerTitle">Approve someone</h3>
-                            <p data-i18n="access.ownerIntro">Type the email address of the person you approve. You get a personal link that works only together with that address.</p>
-                            <input class="text-input" id="access-invite-email" type="email" dir="ltr" autocomplete="off" placeholder="name@example.com" data-i18n-aria="access.inviteLabel" aria-label="Email address to approve">
-                            <button class="secondary-btn" id="btn-access-invite" data-i18n="access.invite">Create an invitation</button>
-                            <div id="access-result" hidden>
-                                <input class="text-input" id="access-result-link" type="text" dir="ltr" readonly data-i18n-aria="access.linkLabel" aria-label="Invitation link">
-                                <a class="primary-btn" id="access-mail" data-i18n="access.mail">Send by email</a>
-                                <button class="secondary-btn" id="btn-access-copy" data-i18n="access.copy">Copy the link</button>
-                            </div>
-                            <div id="access-approved" hidden>
-                                <h3 class="section-title" data-i18n="access.approved">Approved from this phone</h3>
-                                <ul id="access-approved-list" dir="ltr"></ul>
-                            </div>
-                        </div>
-                    </div>
-                </section>
                 <section class="fold quiet" data-fold="about">
                     <button class="fold-head" aria-expanded="false">
                         <svg class="fold-icon"><use href="#i-info"/></svg>
@@ -608,7 +640,7 @@
                         <svg class="fold-chev"><use href="#i-chevron"/></svg>
                     </button>
                     <div class="fold-body" hidden>
-                        <p data-i18n="about.text">Sha is a calm paced-breathing guide. Follow the moving dot: it rises as you breathe in, falls as you breathe out, and travels sideways while you hold. Everything runs on your device. This app is not medical advice.</p>
+                        <p data-i18n="about.text">Sha is a calm paced-breathing guide. Follow the moving dot: it rises as you breathe in, falls as you breathe out, and travels sideways while you hold. Everything runs on your device. Sha is not a medical device, and it doesn’t diagnose, treat, cure or prevent any medical condition. If you have a health concern, talk to a doctor.</p>
                         <p data-i18n-html="about.recordings">Ambient recordings (via the open-source <a href="https://github.com/rafaelmardojai/blanket" target="_blank" rel="noopener">Blanket</a> project):</p>
                         <ul>
                             <li><a href="https://freesound.org/people/alex36917/sounds/524605/" target="_blank" rel="noopener" data-i18n="amb.rain">Rain</a> — alex36917 (CC BY)</li>
@@ -631,7 +663,6 @@
     <script src="js/programs.js"></script>
     <script src="js/visual.js"></script>
     <script src="js/figure.js"></script>
-    <script src="js/access.js"></script>
     <script src="js/reminders.js"></script>
     <script src="js/stats.js"></script>
     <script src="js/research.js"></script>
@@ -639,6 +670,7 @@
     <script src="js/tour.js"></script>
     <script src="js/quotes.js"></script>
     <script src="js/notice.js"></script>
+    <script src="js/notes.js"></script>
     <script src="js/dialogs.js"></script>
     <!-- the app itself, in six parts that must load in this order -->
     <script src="js/app-settings.js"></script>

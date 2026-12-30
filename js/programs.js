@@ -4,7 +4,8 @@
 //   in, pause (a short stop between two breaths in), top (an extra sip of air), holdIn (hold with full lungs), out, holdOut (hold with empty lungs)
 // plus its length in seconds and the lung level it goes from and to (0 = empty, 1 = full).
 // Repeating programs give a `cycle`, which goes on until the session's time is up. A program with `rounds` ends by
-// itself: 4-7-8 is a `cycle` repeated that many times, and Wim Hof is one long `list` of steps.
+// itself: 4-7-8 is a `cycle` repeated that many times. A program can also be one long `list` of steps, and a step
+// with `open: true` lasts until the person taps. (Only the personal version has such an exercise, in my/.)
 const Programs = (() => {
     const t = (key, vars) => I18n.t(key, vars);
     // numbers with signs between them (4-7-8, 2 + 1 · 6) keep their left-to-right order inside Hebrew text
@@ -21,8 +22,7 @@ const Programs = (() => {
     }
     // How many rounds a practice has, or null when it goes by minutes instead.
     function roundsOf(id, params) {
-        if (id === 'wimhof') return params.rounds;
-        return id === 'windDown' ? windDownRounds(params) : null;
+        return TECHNIQUES[id] && TECHNIQUES[id].rounds ? TECHNIQUES[id].rounds(params) : null;
     }
 
     // Texts come from i18n.js under '<id>.name' (what it does for you), '<id>.line' (what you do, in a few words),
@@ -62,6 +62,7 @@ const Programs = (() => {
         },
         windDown: {
             color: '#7a6bd6',   // dusk violet: sleep
+            rounds: windDownRounds,
             controls: [
                 { key: 'pace', label: 'control.pace', options: [['gentle', 'pace.gentle'], ['steady', 'pace.steady'], ['deep', 'pace.deep']] },
                 { key: 'rounds', label: 'control.rounds', min: WINDDOWN_ROUNDS.min, max: WINDDOWN_ROUNDS.max, step: 1 }
@@ -98,15 +99,6 @@ const Programs = (() => {
                 const w = wakeTimes(p);
                 return ltr(`${fmt(w.inhale)} · ${fmt(w.exhale)}`);
             }
-        },
-        wimhof: {
-            color: '#de5a35',   // ember: energy
-            controls: [
-                { key: 'breaths', label: 'control.breaths', min: 20, max: 50, step: 5 },
-                { key: 'rounds', label: 'control.rounds', min: 1, max: 5, step: 1 },
-                { key: 'pace', label: 'control.pace', options: [['slow', 'pace.slow'], ['medium', 'pace.medium'], ['fast', 'pace.fast']] }
-            ],
-            summary: p => t('roundsCount', { n: p.rounds })
         }
     };
 
@@ -143,8 +135,6 @@ const Programs = (() => {
         { id: 'triangle', pattern: [4, 4, 4, 0] }
     ];
 
-    const PACE_SECONDS = { slow: 3.5, medium: 2.6, fast: 1.9 };
-
     // Wind-down breathing keeps the classic 4:7:8 ratio; the pace scales all three sides together.
     const WINDDOWN_PACES = {
         gentle: { inhale: 3, hold: 5.25, exhale: 6 },
@@ -162,7 +152,6 @@ const Programs = (() => {
         deep: { inhale: 4, pause: 1.2, top: 1, exhale: 10 }
     };
     function sighTimes(p) { return SIGH_PACES[p.pace] || SIGH_PACES.steady; }
-    const RECOVERY_HOLD = 15;
 
     function fmt(n) { return String(Math.round(n * 10) / 10); }
 
@@ -190,9 +179,18 @@ const Programs = (() => {
         return finishCycle(kinds.map((kind, i) => ({ kind, secs: p[i] })).filter(s => s.secs > 0));
     }
 
+    // "My own rhythm" goes up to 15 breaths a minute and no faster: quicker breathing can make people dizzy. A pattern
+    // saved before this limit gets a longer breath out. tests/check.mjs checks this.
+    const FASTEST_CYCLE = 4;   // seconds
+    function slowEnough(pattern) {
+        const missing = FASTEST_CYCLE - pattern.reduce((a, b) => a + b, 0);
+        return missing > 0 ? pattern.map((v, i) => (i === 2 ? v + missing : v)) : pattern;
+    }
+
     // Returns { cycle }, { cycle, rounds } or { list, rounds } for the chosen technique (see the top of this file).
     function build(settings) {
         const t = settings.technique;
+        if (TECHNIQUES[t] && TECHNIQUES[t].build) return TECHNIQUES[t].build(settings[t]);   // a technique added from outside (see add)
         if (t === 'sigh') {
             const p = sighTimes(settings.sigh);
             return {
@@ -210,7 +208,6 @@ const Programs = (() => {
         }
         if (t === 'nostril') return { cycle: withAir('nostril', buildNostril(settings.nostril)) };
         if (t === 'wake') return { cycle: withAir('wake', buildWake(settings.wake)) };
-        if (t === 'wimhof') return buildWimHof(settings.wimhof);
         if (t === 'coherent') {
             const c = settings.coherent.seconds;
             return { cycle: withAir('coherent', cycleFromPattern([c, 0, c, 0])) };
@@ -219,7 +216,7 @@ const Programs = (() => {
             const w = windDownTimes(settings.windDown);
             return { cycle: withAir('windDown', cycleFromPattern([w.inhale, w.hold, w.exhale, 0])), rounds: windDownRounds(settings.windDown) };
         }
-        return { cycle: cycleFromPattern(settings.custom.pattern) };
+        return { cycle: cycleFromPattern(slowEnough(settings.custom.pattern)) };
     }
 
     // A long breath in and a short breath out, twice as long in as out (yoga's "brahmana" breathing; the long-in,
@@ -247,31 +244,6 @@ const Programs = (() => {
         const steps = [...pair('left', 'right'), ...pair('right', 'left')];
         steps.forEach(s => { s.shape = steps[0].shape; });   // each breath goes once round the same loop
         return steps;
-    }
-
-    function buildWimHof(p) {
-        const pace = PACE_SECONDS[p.pace] || PACE_SECONDS.medium;
-        const list = [];
-        for (let r = 1; r <= p.rounds; r++) {
-            for (let b = 1; b <= p.breaths; b++) {
-                const pair = finishCycle([
-                    { kind: 'in', secs: pace * 0.55, cueKind: 'powerIn' },
-                    { kind: 'out', secs: pace * 0.45, cueKind: 'powerOut', label: 'step.letGo' }
-                ]);
-                pair.forEach(s => { s.count = `${b} / ${p.breaths}`; s.round = r; });
-                list.push(...pair);
-            }
-            const recovery = finishCycle([
-                // the hold on empty lungs lasts until the person taps "Breathe in"
-                { kind: 'holdOut', secs: Infinity, vis: RECOVERY_HOLD, open: true, cueKind: 'retain', label: 'step.retain' },
-                { kind: 'in', secs: 2, label: 'step.deepIn' },
-                { kind: 'holdIn', secs: RECOVERY_HOLD },
-                { kind: 'out', secs: 2.5, label: 'step.letGo' }
-            ]);
-            recovery.forEach(s => { s.round = r; });
-            list.push(...recovery);
-        }
-        return { list, rounds: p.rounds };
     }
 
     // ---------- timeline: steps laid out in time ----------
@@ -383,5 +355,10 @@ const Programs = (() => {
         return { type: 'poly', edges, kinds: steps.map(s => s.kind), minX: Math.min(...xs), maxX: Math.max(...xs) };
     }
 
-    return { TECHNIQUES, QUICK_PATTERNS, text, officialName, roundsOf, build, timeline, cycleSeconds, fmt, ltr };
+    // Adds a technique from outside this file (the personal version does, in my/). Besides the fields above it brings
+    // `build(params)`, and may bring `rounds(params)`, `demo(settings)`, `settings` (its first settings) and `gate`
+    // (who sees it, and a question before the first time; see gateOf in app-breathing.js).
+    function add(id, technique) { TECHNIQUES[id] = technique; }
+
+    return { TECHNIQUES, FASTEST_CYCLE, slowEnough, add, finishCycle, QUICK_PATTERNS, text, officialName, roundsOf, build, timeline, cycleSeconds, fmt, ltr };
 })();
