@@ -94,7 +94,8 @@ const Tour = (() => {
         const step = STEPS[index];
         const el = step.target && document.querySelector(step.target);
         const vw = window.innerWidth, vh = window.innerHeight;
-        const cw = card.offsetWidth, ch = card.offsetHeight;
+        card.style.maxWidth = '';
+        let cw = card.offsetWidth, ch = card.offsetHeight;
 
         if (!el) {
             Object.assign(spot.style, { left: vw / 2 + 'px', top: vh / 2 + 'px', width: '0px', height: '0px' });
@@ -111,7 +112,10 @@ const Tour = (() => {
         const fits = box.y + box.h + GAP + ch <= vh - MARGIN || box.y - GAP - ch >= MARGIN;
         if (!fits && vw > vh) {   // a phone on its side: beside the target, on the side with more room
             const roomLeft = box.x - GAP - MARGIN, roomRight = vw - box.x - box.w - GAP - MARGIN;
-            if (Math.max(roomLeft, roomRight) >= cw) {
+            const room = Math.max(roomLeft, roomRight);
+            if (room >= 240) {
+                card.style.maxWidth = room + 'px';
+                cw = card.offsetWidth; ch = card.offsetHeight;
                 card.style.left = (roomRight >= roomLeft ? box.x + box.w + GAP : box.x - GAP - cw) + 'px';
                 card.style.top = Math.max(MARGIN, Math.min(vh - ch - MARGIN, box.y + box.h / 2 - ch / 2)) + 'px';
                 return;
